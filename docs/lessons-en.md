@@ -1,4 +1,4 @@
-# Método lessons (English): draft for approval
+# Método lessons (English)
 
 This page holds the exact English text of the nine lessons in the Método wizard, so you can read and approve them in one place before they go into the app. Each lesson has a **short panel** (the "Why experts do this" box on a wizard step, kept to 2–3 sentences for phones) and a **Learn more** page (opened from that box) with a few points and a weak-versus-strong example. Mark anything that sounds wrong, too long or not like you'd say it. Once approved, this text is copied into `content/en/ui.json` and becomes the source for the Spanish translation in Phase 4.
 
@@ -164,6 +164,6 @@ Voice: warm coach, talking about what "experts" do. Plain words, no jargon witho
 ---
 
 Page metadata
-- Status: draft for approval
+- Status: approved by Gawain on 2026-12-12
 - Source of truth after approval: `content/en/ui.json` (`lessons`)
 - Next: Spanish translation (Phase 4)

@@ -21,7 +21,7 @@ let showErrors = false;
 
 // ---------- helpers ----------
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>');
 const fill = (s, vars) => s.replace(/\{(\w+)\}/g, (_, k) => (k in vars ? vars[k] : `{${k}}`));
 const save = () => store.set(LS.draft, state);
 
@@ -96,9 +96,20 @@ async function copyText(text) {
 }
 
 // ---------- rendering ----------
-function lessonBlock(text, extra = '') {
+// Lessons for a step: a short panel each, with a "Learn more" section that expands in place.
+// `extra` maps a lesson id to HTML shown under its short panel (e.g. the method shortlist).
+function lessonBlock(step, extra = {}) {
+  const ids = C.ui[step].lessons || [];
   if (!showLessons) return '';
-  return `<details class="lesson" open><summary>${esc(C.ui.why)}</summary><p>${md(text)}</p>${extra}</details>`;
+  return ids.map((id) => {
+    const l = C.ui.lessons[id];
+    const ex = l.example ? `<table class="example-table"><thead><tr>${l.example.head.map((h) => `<th scope="col">${md(h)}</th>`).join('')}</tr></thead>
+      <tbody>${l.example.rows.map((r) => `<tr>${r.map((c) => `<td>${md(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>` : '';
+    return `<details class="lesson" open data-lesson="${id}"><summary>${esc(C.ui.why)}: ${esc(l.title)}</summary>
+      <p>${md(l.short)}</p>${extra[id] || ''}
+      <details class="more"><summary>${esc(C.ui.learnMore)}</summary><ul>${l.more.map((m) => `<li>${md(m)}</li>`).join('')}</ul>${ex}</details>
+    </details>`;
+  }).join('');
 }
 
 function exampleLine(key) {
@@ -111,7 +122,7 @@ function fieldStep(key, required = false) {
   const u = C.ui[key];
   const err = required && showErrors && !state.answers[key].trim()
     ? `<p class="error" role="alert">${esc(u.required)}</p>` : '';
-  return `<h1>${esc(u.title)}</h1>${lessonBlock(u.lesson)}
+  return `<h1>${esc(u.title)}</h1>${lessonBlock(key)}
     <label class="field" for="f-${key}">${esc(u.label)}</label>
     <textarea id="f-${key}" data-field="${key}" rows="4">${esc(state.answers[key])}</textarea>
     ${exampleLine(key)}${err}`;
@@ -137,7 +148,7 @@ const views = {
     const list = `<p>${esc(u.shortlistIntro)}</p><ul class="methods">${p.methods.map((m) =>
       `<li><strong>${esc(m.name)}</strong><span>${esc(C.parts.fitsWhen)}: ${esc(m.fitsWhen)}</span></li>`).join('')}</ul>`;
     const has = !!state.answers.method;
-    return `<h1>${esc(u.title)}</h1>${lessonBlock(u.lesson, list)}
+    return `<h1>${esc(u.title)}</h1>${lessonBlock('method', { l3: list })}
       <fieldset style="border:0;padding:0;margin:0"><legend class="field" style="font-weight:600">${esc(u.question)}</legend>
       <label class="radio"><input type="radio" name="m" value="no" ${has ? '' : 'checked'}> <span>${esc(u.no)}</span></label>
       <label class="radio"><input type="radio" name="m" value="yes" ${has ? 'checked' : ''}> <span>${esc(u.yes)}</span></label>
@@ -148,12 +159,12 @@ const views = {
   wanted: () => fieldStep('wanted'),
   repeatable() {
     const u = C.ui.repeatable;
-    return `<h1>${esc(u.title)}</h1>${lessonBlock(u.lesson)}<p>${md(u.note)}</p>`;
+    return `<h1>${esc(u.title)}</h1>${lessonBlock('repeatable')}<p>${md(u.note)}</p>`;
   },
   prompt() {
     const u = C.ui.prompt;
     upsertSaved();
-    return `<h1>${esc(u.title)}</h1>${lessonBlock(u.lesson)}
+    return `<h1>${esc(u.title)}</h1>${lessonBlock('prompt')}
       <pre class="prompt-box" id="finalPrompt" tabindex="0">${esc(currentPrompt())}</pre>
       <div class="row"><button type="button" class="btn primary" data-action="copy">${esc(u.copy)}</button></div>
       <p class="status" id="copyStatus" role="status"></p>
@@ -166,7 +177,7 @@ const views = {
     const table = `<table class="tools"><tbody>${t.categories.map((c) =>
       `<tr><th scope="row">${esc(c.name)}</th><td>${esc(c.bestFor)}<br><span class="muted">${esc(c.examples.join(', '))}</span></td></tr>`).join('')}</tbody></table>
       <p class="muted">${esc(fill(u.toolsChecked, { date: t.checked }))}</p>`;
-    return `<h1>${esc(u.title)}</h1>${lessonBlock(u.lesson, `<h2 style="margin-top:1rem">${esc(u.toolsTitle)}</h2>${table}`)}
+    return `<h1>${esc(u.title)}</h1>${lessonBlock('done', { l8: `<h2 style="margin-top:1rem">${esc(u.toolsTitle)}</h2>${table}` })}
       <p>${md(u.reuse)}</p>
       <div class="row"><button type="button" class="btn primary" data-action="another">${esc(u.another)}</button>
       <button type="button" class="btn" data-action="saved">${esc(u.seeSaved)}</button></div>`;

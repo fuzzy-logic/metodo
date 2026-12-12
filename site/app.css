@@ -43,6 +43,13 @@ p { margin: .6rem 0; }
 .lesson { background: var(--soft); border-radius: var(--radius); padding: .9rem 1rem; margin: 0 0 1.25rem; }
 .lesson summary { cursor: pointer; font-weight: 600; font-size: .95rem; min-height: 32px; }
 .lesson p { margin: .5rem 0 0; }
+.lesson .more { margin-top: .75rem; border-top: 1px solid var(--line); padding-top: .5rem; }
+.lesson .more summary { font-weight: 600; color: var(--accent); min-height: 32px; }
+.lesson .more ul { margin: .5rem 0; padding-left: 1.25rem; }
+.lesson .more li { margin: .35rem 0; }
+.example-table { width: 100%; border-collapse: collapse; margin: .5rem 0 .25rem; font-size: .95rem; background: var(--card, #fff); border-radius: 8px; overflow: hidden; }
+.example-table th, .example-table td { text-align: left; vertical-align: top; padding: .5rem .6rem; border-bottom: 1px solid var(--line); }
+.example-table th { font-size: .85rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
 
 label.field { display:block; font-weight: 600; margin: .75rem 0 .35rem; }
 textarea, input[type=text] { width: 100%; border: 1px solid var(--line); border-radius: 10px; background: var(--card);

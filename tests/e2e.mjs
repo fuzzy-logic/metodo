@@ -45,6 +45,10 @@ for (const [sizeName, viewport] of Object.entries(sizes)) {
     await page.getByRole('button', { name: 'Use this' }).click();      // example
     check(`${tag} example fills field`, (await page.inputValue('#f-have')).length > 10);
     await page.getByRole('button', { name: 'Next' }).click();          // -> method
+    check(`${tag} method step shows lessons 2 and 3`, (await page.locator('[data-lesson]').evaluateAll((els) => els.map((e) => e.dataset.lesson).join())) === 'l2,l3');
+    const more = page.locator('[data-lesson="l2"] details.more');
+    await more.locator('summary').click();
+    check(`${tag} Learn more opens with example`, await more.locator('.example-table').isVisible());
     const shortlist = await page.locator('.methods li').count();
     check(`${tag} method shortlist shown`, shortlist >= 3, `${shortlist} methods`);
     if (path === 'business') {                                          // named method branch
