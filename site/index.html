@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Método: use AI like an expert</title>
+<meta name="description" content="A free, step-by-step guide to using AI like an expert. Coming soon in English and Spanish.">
+<style>
+  :root { --bg:#faf7f2; --ink:#1f1d1a; --muted:#6b645b; --accent:#c4532d; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#191715; --ink:#f2ede6; --muted:#a69d92; --accent:#e9774f; } }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100dvh; display:grid; place-items:center; background:var(--bg); color:var(--ink);
+         font:18px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; padding:24px; }
+  main { max-width:32rem; }
+  h1 { font-size:2.4rem; margin:0 0 .25rem; letter-spacing:-.02em; }
+  h1 span { color:var(--accent); }
+  p { margin:.75rem 0; }
+  .muted { color:var(--muted); font-size:.95rem; }
+  button { font:inherit; font-size:.9rem; background:none; border:1px solid var(--muted); color:var(--ink);
+           border-radius:999px; padding:.35rem .9rem; cursor:pointer; min-height:44px; }
+  [hidden] { display:none; }
+</style>
+</head>
+<body>
+<main>
+  <button id="lang" type="button" aria-label="Cambiar a español">Español</button>
+  <div data-lang="en">
+    <h1>Método<span>.</span></h1>
+    <p><strong>Use AI like an expert, even if you've never used it.</strong></p>
+    <p>A free, step-by-step guide that helps you build one great prompt for your own goal: starting a business, automating a chore, or finding and looking after customers.</p>
+    <p class="muted">Coming soon, in English and Spanish.</p>
+  </div>
+  <div data-lang="es" hidden>
+    <h1>Método<span>.</span></h1>
+    <p><strong>Usa la IA como un experto, aunque nunca la hayas usado.</strong></p>
+    <p>Una guía gratuita, paso a paso, que te ayuda a crear un gran prompt para tu propio objetivo: empezar un negocio, automatizar una tarea o conseguir y atender clientes.</p>
+    <p class="muted">Muy pronto, en inglés y en español.</p>
+  </div>
+</main>
+<script>
+  const btn = document.getElementById('lang');
+  const setLang = (l) => {
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-lang]').forEach(el => el.hidden = el.dataset.lang !== l);
+    btn.textContent = l === 'en' ? 'Español' : 'English';
+    btn.setAttribute('aria-label', l === 'en' ? 'Cambiar a español' : 'Switch to English');
+    try { localStorage.setItem('metodo.lang', l); } catch {}
+  };
+  let saved = null; try { saved = localStorage.getItem('metodo.lang'); } catch {}
+  const browserLang = (navigator.language || 'en').toLowerCase().startsWith('es') ? 'es' : 'en';
+  setLang(saved === 'en' || saved === 'es' ? saved : browserLang);
+  btn.addEventListener('click', () => setLang(document.documentElement.lang === 'en' ? 'es' : 'en'));
+</script>
+</body>
+</html>
