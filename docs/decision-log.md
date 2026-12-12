@@ -1,0 +1,23 @@
+# Decision log
+
+This page lists every product decision for the course, newest last, with the reason and any trigger that would reopen it. Read it before changing the product's direction, and add a row whenever a decision is made or reversed, so the reasoning isn't lost. The full discovery write-up is in [discovery-and-plan.md](discovery-and-plan.md).
+
+| ID | Date | Decision | Why | Reopen if |
+|---|---|---|---|---|
+| DEC-001 | 2026-12-12 | Public-good, personal project; no commercial goal | Gawain's intent (Q1) | A commercial use emerges |
+| DEC-002 | 2026-12-12 | Learner: new to AI, with a goal to pursue | Bridges "never used AI" and "do sophisticated things" (Q2→Q4) | Tests show newcomers without a goal are the main users |
+| DEC-003 | 2026-12-12 | Teach the expert method: AI interviews you using a method, structured output, hand-off prompts, code for repeatable work | Casual users get inconsistent results and stop trusting AI (Q3) | — |
+| DEC-004 | 2026-12-12 | Product is a meta-prompt building wizard with explanations at each step | Learning and doing in one flow (Q5) | — |
+| DEC-005 | 2026-12-12 | Repeatable work: AI writes and runs code in the chat, learner keeps the script | No install for newcomers (Q6); refined by DEC-016 | — |
+| DEC-006 | 2026-12-12 | v1 hand-off is copy and paste to any chat tool; no AI backend, no sign-in | Third-party use of subscriptions is barred (Claude), partner-only (ChatGPT) or unavailable (Gemini) (Q7) | "Sign in with ChatGPT" (or an equivalent) opens to all apps |
+| DEC-007 | 2026-12-12 | Three paths: business, automate, customers | Covers the high-value goals named in Q3 (Q8) | — |
+| DEC-008 | 2026-12-12 | One measure: learners come back to reuse it | Behaviour change is the goal (Q9) | — |
+| DEC-009 | 2026-12-12 | Spanish: neutral Latin American, AI draft plus native review | Widest reach (Q10) | — |
+| DEC-010 | 2026-12-12 | Designed not to date: no screenshots or vendor menus | No business reason to fund upkeep (Q11) | — |
+| DEC-011 | 2026-12-12 | Not in v1: accounts, tool tutorials, certificates, regulated advice | Scope and safety (Q12) | — |
+| DEC-012 | 2026-12-12 | Trust: rules built into the prompt, plus a "before you paste" card | Q13 | — |
+| DEC-013 | 2026-12-12 | Personal and warm, under Gawain's name | Q14 | — |
+| DEC-014 | 2026-12-12 | Public repo on fuzzy-logic; folder ~/Agents/ai-course | Q15 | — |
+| DEC-015 | 2026-12-12 | English ⇄ Spanish switch; mobile-first | Stated requirements | — |
+| DEC-016 | 2026-12-12 | Lesson 8 "right tool for the job"; every prompt ends with the AI recommending where to build next | Chat is the first step; repeatable or live work moves to tools that build things (Q16) | — |
+| DEC-017 | 2026-12-12 | Every prompt opens with method selection from a path shortlist, explained, and confirmed by the learner | A goal deserves a suitable method (e.g. a digital product → product operating model) (Q17) | — |

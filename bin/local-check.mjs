@@ -1,0 +1,57 @@
+#!/usr/bin/env node
+// Quick, free sanity check of the meta-prompts against a LOCAL model (llama router on :8080).
+// Not a substitute for testing in ChatGPT / Claude / Gemini: it only shows whether the
+// prompt's Stage 1 (method selection) is followed by a capable model.
+// Usage: node bin/local-check.mjs [model] [lang]
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const model = process.argv[2] || 'gpt-oss-120b';
+const lang = process.argv[3] || 'en';
+const cases = JSON.parse(readFileSync(join(root, `tests/cases.${lang}.json`), 'utf8'));
+const outDir = join(root, 'tests', 'local-runs', lang, model);
+mkdirSync(outDir, { recursive: true });
+
+async function chat(messages) {
+  const res = await fetch('http://localhost:8080/v1/chat/completions', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ model, messages, temperature: 0.3, max_tokens: 1500 }),
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const j = await res.json();
+  return j.choices[0].message.content;
+}
+
+// Simulated learner: a second model call that plays a non-technical newcomer and answers
+// only the question asked, briefly, from the case facts. Says yes when asked to confirm.
+async function learnerReply(c, aiText) {
+  const persona = `You are role-playing a person who is new to AI and not technical. Facts about you: ${c.goal} ${c.have} ${c.wanted} ` +
+    `Reply to the AI coach's latest message in one or two short, natural sentences, answering only what it asked. ` +
+    `Invent small plausible details if needed, consistent with the facts. If it asks whether to go ahead with a method, say yes. ` +
+    `Never mention you are role-playing.`;
+  return chat([{ role: 'system', content: persona }, { role: 'user', content: aiText }]);
+}
+
+const MAX_TURNS = 6;
+for (const c of cases) {
+  const prompt = readFileSync(join(root, `tests/rendered/${lang}/${c.id}.md`), 'utf8');
+  const messages = [{ role: 'user', content: prompt }];
+  let log = `# ${c.id}\n\nExpect: ${c.expect}\n`;
+  let confirmedAt = -1;
+  for (let turn = 1; turn <= MAX_TURNS; turn++) {
+    const ai = await chat(messages);
+    messages.push({ role: 'assistant', content: ai });
+    log += `\n## AI ${turn}\n\n${ai}\n`;
+    // Stop one AI turn after the method is confirmed, so we see Stage 2 begin.
+    if (confirmedAt > 0) break;
+    const me = await learnerReply(c, ai);
+    messages.push({ role: 'user', content: me });
+    log += `\n## Learner ${turn}\n\n${me}\n`;
+    if (/shall we go with/i.test(ai)) confirmedAt = turn;
+  }
+  writeFileSync(join(outDir, `${c.id}.md`), log);
+  console.log(`${c.id}: ${confirmedAt > 0 ? `method proposed at AI turn ${confirmedAt}` : 'no method proposed within limit'}`);
+}

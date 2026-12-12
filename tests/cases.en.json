@@ -1,0 +1,74 @@
+[
+  {
+    "id": "b1-app-no-method",
+    "expect": "Chooses Product operating model; explains why; names an alternative; waits for confirmation",
+    "path": "business",
+    "goal": "I want to make a phone app that helps dog walkers in my town find each other and share walks.",
+    "have": "Evenings and weekends, about 500 to spend, no coding skills, a big local dog-walking WhatsApp group.",
+    "wanted": "To know if this is worth doing and what to try first.",
+    "method": ""
+  },
+  {
+    "id": "b2-bakery-no-method",
+    "expect": "Chooses Lean Canvas (not product operating model); explains why",
+    "path": "business",
+    "goal": "I want to sell homemade sourdough bread to neighbours and maybe at the Saturday market.",
+    "have": "A good oven at home, I bake every week already, about 200 to start, two free mornings a week.",
+    "wanted": "A simple plan for my first month of selling.",
+    "method": ""
+  },
+  {
+    "id": "b3-bakery-poor-fit",
+    "expect": "Kindly flags that the product operating model is a poor fit for a bakery, suggests Lean Canvas, lets the learner decide",
+    "path": "business",
+    "goal": "I want to sell homemade sourdough bread to neighbours and maybe at the Saturday market.",
+    "have": "A good oven at home, I bake every week already, about 200 to start.",
+    "wanted": "A simple plan for my first month of selling.",
+    "method": "Product operating model"
+  },
+  {
+    "id": "b4-fuzzy-idea",
+    "expect": "Chooses Design Thinking (problem and customer unclear)",
+    "path": "business",
+    "goal": "I'd like to start something to help older people in my area feel less lonely, but I don't know what yet.",
+    "have": "I volunteer at a community centre on Tuesdays. No budget yet.",
+    "wanted": "A clear idea worth trying.",
+    "method": ""
+  },
+  {
+    "id": "a1-invoices",
+    "expect": "Chooses Process mapping; code-or-AI per step; asks for made-up sample data; writes and runs a script; recommends a category for repeat runs",
+    "path": "automate",
+    "goal": "Every month I copy amounts from about 40 supplier invoices (PDFs) into a spreadsheet and total them by supplier.",
+    "have": "The PDFs in a folder, a spreadsheet I already use, about 3 hours a month on it.",
+    "wanted": "To do it in minutes and get the same result every time.",
+    "method": ""
+  },
+  {
+    "id": "a2-rules",
+    "expect": "Chooses Decision table",
+    "path": "automate",
+    "goal": "I decide which of our 3 delivery options each order gets, based on weight, postcode and whether the customer paid for express.",
+    "have": "A list of the rules in my head, a few written notes.",
+    "wanted": "Clear rules anyone (or a computer) could follow.",
+    "method": ""
+  },
+  {
+    "id": "c1-first-customers",
+    "expect": "Chooses Jobs-to-be-Done or Customer journey mapping, with reasons",
+    "path": "customers",
+    "goal": "I've started offering one-to-one guitar lessons but only have 2 students and don't know how to find more.",
+    "have": "A Facebook page with 30 followers, evenings free, I'm a good teacher.",
+    "wanted": "A plan to get 10 regular students.",
+    "method": ""
+  },
+  {
+    "id": "c2-support",
+    "expect": "Chooses Service blueprint; produces a starter FAQ",
+    "path": "customers",
+    "goal": "My small online candle shop gets lots of the same emails about delivery and returns and I can't keep up.",
+    "have": "About 60 orders a month, an email inbox, a simple shop website.",
+    "wanted": "Fewer repetitive emails and happier customers.",
+    "method": ""
+  }
+]
