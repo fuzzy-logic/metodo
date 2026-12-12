@@ -8,5 +8,6 @@
   "repeatable": {
     "full": "- **Repeatable parts (important):** for each step, decide **code, AI or person**. Use code when the step runs many times on tidy, structured data (lists, tables, numbers) and must come out the same every time. Use AI when it needs judgement on messy material (emails, notes, conversations). Leave it to a person when it needs a human decision or relationship.\n- For the code steps: first ask me for a small sample of my data, using made-up values, never real customer or personal data. Then write a short script, run it in this chat if you can, show me the result, and fix it until it's right. Then give me the finished script with plain instructions for running it again next time.\n- Ask me to keep my data in a consistent table (same columns every time), so the script keeps working.",
     "light": "- If any part of this will need doing again and again, point it out and say whether it's a job for **code** (runs many times on tidy data and must come out the same) or **AI** (needs judgement on messy material). If it's code, offer to write and run a small script in this chat, using made-up sample data."
-  }
+  },
+  "notSure": "Not sure yet. Please ask me."
 }

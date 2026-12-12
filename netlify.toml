@@ -1,5 +1,6 @@
 [build]
-  publish = "site"
+  command = "node bin/build.mjs"
+  publish = "dist"
 
 [[headers]]
   for = "/*"
