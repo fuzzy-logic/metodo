@@ -12,7 +12,8 @@
     "hidePrompt": "Ocultar instrucción",
     "hideLessons": "Ocultar explicaciones",
     "showLessons": "Mostrar explicaciones",
-    "step": "Paso {n} de {total}"
+    "step": "Paso {n} de {total}",
+    "done": "Ya terminé"
   },
   "why": "Por qué lo hacen los expertos",
   "learnMore": "Saber más",
@@ -150,7 +151,9 @@
       }
     ],
     "lessons": [
-      "l7"
+      "l7",
+      "l8",
+      "l9"
     ],
     "next": {
       "title": "Qué pasa después",
@@ -261,19 +264,10 @@
           "text": "Pégala aquí para la próxima vez"
         }
       ]
-    }
-  },
-  "done": {
-    "title": "Guardada en este dispositivo",
+    },
+    "saved": "**Guardada en este dispositivo.** Después de tu chat, vuelve para pegar la actualización de tu IA o crear otra instrucción.",
     "toolsTitle": "Dónde construir",
-    "toolsChecked": "Ejemplos revisados el {date}. Cambian seguido; los tipos de herramienta no.",
-    "reuse": "Vuelve y reutilízala. Tu instrucción guardada es una herramienta: ajústala, úsala otra vez y crea la siguiente.",
-    "another": "Crear otra instrucción",
-    "seeSaved": "Ver instrucciones guardadas",
-    "lessons": [
-      "l8",
-      "l9"
-    ]
+    "toolsChecked": "Ejemplos revisados el {date}. Cambian seguido; los tipos de herramienta no."
   },
   "saved": {
     "title": "Tus instrucciones guardadas",
@@ -287,7 +281,9 @@
     "export": "Descargar todas",
     "import": "Cargar desde un archivo",
     "imported": "Se cargaron {n} instrucciones.",
-    "back": "Volver al inicio"
+    "back": "Volver al inicio",
+    "intro": "Vuelve aquí después de tu chat: pega la actualización que te dio tu IA, copia otra vez una instrucción o crea una nueva.",
+    "another": "Crear otra instrucción"
   },
   "reviewBanner": "Vista previa para revisión: esta traducción todavía no está publicada.",
   "footer": "Hecho con cariño por Gawain. Gratis, sin registro y sin cookies. Las visitas se cuentan de forma anónima.",

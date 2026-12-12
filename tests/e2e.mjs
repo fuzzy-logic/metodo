@@ -108,8 +108,11 @@ for (const [sizeName, viewport] of Object.entries(sizes)) {
     // No sideways scrolling on any step we visited last
     check(`${tag} no horizontal overflow`, !(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)));
 
-    await page.getByRole('button', { name: 'Next' }).click();          // -> done
-    check(`${tag} done step lists tool categories`, (await page.locator('table.tools tr').count()) === 4);
+    check(`${tag} prompt is the last step (no Next)`, (await page.getByRole('button', { name: 'Next' }).count()) === 0 && (await page.locator('progress.bar').evaluate((e) => e.value === e.max)));
+    if (!(await page.locator('[data-lesson="l8"]').count())) await page.click('[data-action="lessons"]');
+    check(`${tag} where-to-build table on the prompt step`, (await page.locator('table.tools tr').count()) === 4);
+    await page.getByRole('button', { name: "I'm done" }).click();
+    check(`${tag} I'm done opens saved prompts`, (await page.locator('h1').textContent()) === 'Your saved prompts' && await page.getByRole('button', { name: 'Build another prompt' }).isVisible());
 
     // Saved list persists across reload, and edit works
     await page.reload();
@@ -205,8 +208,8 @@ for (const [sizeName, viewport] of Object.entries(sizes)) {
   await page.locator('[data-path="business"]').click();
   await page.getByRole('button', { name: 'Next' }).click();
   await page.fill('#f-goal', 'Sell bread');
-  for (let i = 0; i < 5; i++) await page.getByRole('button', { name: 'Next' }).click();
-  check('[update] done step offers the update box', await page.getByRole('button', { name: 'Paste an update from your AI' }).isVisible());
+  for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'Next' }).click();
+  check('[update] prompt step offers the update box', await page.getByRole('button', { name: 'Paste an update from your AI' }).isVisible());
   await page.getByRole('button', { name: 'Paste an update from your AI' }).click();
   await page.fill('.update-form textarea', 'not an update');
   await page.getByRole('button', { name: 'Update my prompt' }).click();
@@ -214,7 +217,7 @@ for (const [sizeName, viewport] of Object.entries(sizes)) {
   await page.fill('.update-form textarea', 'Sure! Here it is:\n```\nMETODO\ngoal: Sell sourdough to 20 neighbours every week\nhave: Oven, 200, Saturday stall booked\nwanted: A 4-week test plan\nmethod: Lean Canvas with Lean Startup\n```');
   await page.getByRole('button', { name: 'Update my prompt' }).click();
   check('[update] confirms the update', (await page.textContent('.update > .status')).startsWith('Updated'));
-  await page.getByRole('button', { name: 'See saved prompts' }).click();
+  await page.getByRole('button', { name: "I'm done" }).click();
   check('[update] saved list shows the new goal', (await page.textContent('.saved-item strong')) === 'Sell sourdough to 20 neighbours every week');
   await page.locator('[data-saved="edit"]').click();
   for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'Next' }).click();

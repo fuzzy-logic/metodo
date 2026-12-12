@@ -203,3 +203,7 @@ table.tools th, table.tools td { text-align: left; vertical-align: top; padding:
 .ai-links .btn.ai { display: flex; flex-direction: column; align-items: center; gap: .25rem; padding: .7rem .25rem; font-weight: 600; text-align: center; }
 .ai-links .btn.ai .icon { color: var(--accent); }
 .prompt-box { max-height: 14rem; overflow: auto; }
+
+.saved-note { display: flex; gap: .5rem; align-items: flex-start; color: var(--muted); margin: 0 0 .75rem; }
+.saved-note .icon { flex: none; color: var(--ok); margin-top: .15rem; }
+.status:empty { display: none; }

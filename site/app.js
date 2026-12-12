@@ -31,7 +31,7 @@ function steps() {
   if (C?.paths[state.answers.path]?.profile?.length) s.push('profile');
   s.push('goal', 'have', 'method', 'wanted');
   if (state.answers.path === 'automate') s.push('repeatable');
-  s.push('prompt', 'done');
+  s.push('prompt');
   return s;
 }
 
@@ -215,25 +215,22 @@ const views = {
         <div class="handoff-step"><span class="num" aria-hidden="true">2</span><p class="strong">${esc(u.openIntro)}</p></div>
         <div class="ai-links">${u.tools.map((t) => `<a class="btn ai" href="${esc(t.url)}" target="_blank" rel="noopener" data-open="1">${icon('chat')}<span>${esc(t.name)}</span></a>`).join('')}</div>
       </div>
+      <p class="saved-note">${icon('l7', 'icon')}<span>${md(u.saved)}</span></p>${updateBox(state.editingId)}
       <div class="card"><h2>${esc(u.beforeTitle)}</h2><ol>${u.before.map((b) => `<li>${esc(b)}</li>`).join('')}</ol></div>
       <pre class="prompt-box" id="finalPrompt" tabindex="0">${esc(currentPrompt())}</pre>
       ${nextCard()}
-      ${lessonBlock('prompt')}`;
-  },
-  done() {
-    const u = C.ui.done; const t = C.tools;
-    const table = `<table class="tools"><tbody>${t.categories.map((c) =>
-      `<tr><th scope="row">${esc(c.name)}</th><td>${esc(c.bestFor)}<br><span class="muted">${esc(c.examples.join(', '))}</span></td></tr>`).join('')}</tbody></table>
-      <p class="muted">${esc(fill(u.toolsChecked, { date: t.checked }))}</p>`;
-    return `<h1>${esc(u.title)}</h1>
-      <p>${md(u.reuse)}</p>${updateBox(state.editingId)}
-      <div class="row"><button type="button" class="btn primary" data-action="another">${esc(u.another)}</button>
-      <button type="button" class="btn" data-action="saved">${esc(u.seeSaved)}</button></div>
-      ${lessonBlock('done', { l8: `<h2 class="spaced">${esc(u.toolsTitle)}</h2>${table}` })}`;
+      ${lessonBlock('prompt', { l8: toolsTable() })}`;
   },
 };
 
 // What happens after pasting: a short sample of the interview, so the prompt doesn't feel like the end.
+function toolsTable() {
+  const u = C.ui.prompt; const t = C.tools;
+  return `<h2 class="spaced">${esc(u.toolsTitle)}</h2><table class="tools"><tbody>${t.categories.map((c) =>
+    `<tr><th scope="row">${esc(c.name)}</th><td>${esc(c.bestFor)}<br><span class="muted">${esc(c.examples.join(', '))}</span></td></tr>`).join('')}</tbody></table>
+    <p class="muted">${esc(fill(u.toolsChecked, { date: t.checked }))}</p>`;
+}
+
 function nextCard() {
   const n = C.ui.prompt.next; const ex = n.examples[state.answers.path] || [];
   const j = C.ui.prompt.journey;
@@ -276,7 +273,8 @@ function savedView() {
         <button type="button" class="btn small" data-saved="delete-no">${esc(u.confirmNo)}</button></div></div>
       <p class="status" role="status"></p>${updateBox(s.id)}</div>`;
   }).join('') : `<p>${esc(u.empty)}</p>`;
-  return `<h1>${esc(u.title)}</h1>${items}
+  return `<h1>${esc(u.title)}</h1><p>${esc(u.intro)}</p>
+    <div class="row"><button type="button" class="btn primary" data-action="another">${esc(u.another)}</button></div>${items}
     <div class="row">${list.length ? `<button type="button" class="btn small" data-action="export">${esc(u.export)}</button>` : ''}
     <label class="btn small">${esc(u.import)}<input type="file" accept="application/json" id="importFile" hidden></label></div>
     <p class="status" id="importStatus" role="status"></p>
@@ -286,6 +284,7 @@ function savedView() {
 function render() {
   if (!C) return;
   const list = steps();
+  if (state.step === 'done') state.step = 'prompt';   // drafts saved before the last screen was removed
   if (!list.includes(state.step)) state.step = 'welcome';
   const i = list.indexOf(state.step);
   const u = C.ui;
@@ -297,11 +296,13 @@ function render() {
     html = progress + views[state.step]();
   }
   // Bottom navigation
-  const navHtml = view === 'saved' || state.step === 'done' ? '' : `<nav class="navbar" aria-label="Steps"><div class="navbar-inner">
+  const navHtml = view === 'saved' ? '' : `<nav class="navbar" aria-label="Steps"><div class="navbar-inner">
     ${i > 0 ? `<button type="button" class="btn" data-action="back">${esc(u.nav.back)}</button>` : ''}
-    ${state.step === 'path' ? '' : `<button type="button" class="btn grow${state.step === 'prompt' ? '' : ' primary'}" data-action="next">${esc(state.step === 'welcome' ? u.nav.start : u.nav.next)}</button>`}
+    ${state.step === 'path' ? '' : state.step === 'prompt'
+      ? `<button type="button" class="btn grow" data-action="finish">${icon('check')}<span>${esc(u.nav.done)}</span></button>`
+      : `<button type="button" class="btn grow primary" data-action="next">${esc(state.step === 'welcome' ? u.nav.start : u.nav.next)}</button>`}
     </div></nav>`;
-  const lessonsToggle = view === 'wizard' && !['welcome', 'path', 'profile', 'done'].includes(state.step)
+  const lessonsToggle = view === 'wizard' && !['welcome', 'path', 'profile'].includes(state.step)
     ? `<p><button type="button" class="chip" data-action="lessons">${esc(showLessons ? u.nav.hideLessons : u.nav.showLessons)}</button></p>` : '';
   // Review trigger (Q11): a prefilled GitHub issue naming the step. Carries no answers the learner typed.
   const where = view === 'saved' ? 'saved' : state.step;
@@ -430,7 +431,7 @@ document.addEventListener('click', async (e) => {
   if (a === 'next') { if (state.step === 'welcome') count('started'); go(1); }
   else if (a === 'back') go(-1);
   else if (a === 'home') { view = 'wizard'; state.step = 'welcome'; save(); render(); }
-  else if (a === 'saved') { view = 'saved'; render(); window.scrollTo(0, 0); }
+  else if (a === 'finish' || a === 'saved') { view = 'saved'; render(); window.scrollTo(0, 0); }
   else if (a === 'another') { state = { step: 'path', answers: blank(), editingId: null }; view = 'wizard'; save(); render(); window.scrollTo(0, 0); }
   else if (a === 'lessons') { showLessons = !showLessons; store.set(LS.lessons, showLessons); render(); }
   else if (a === 'copy') {

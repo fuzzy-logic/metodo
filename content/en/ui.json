@@ -12,7 +12,8 @@
     "hidePrompt": "Hide prompt",
     "hideLessons": "Hide explanations",
     "showLessons": "Show explanations",
-    "step": "Step {n} of {total}"
+    "step": "Step {n} of {total}",
+    "done": "I'm done"
   },
   "why": "Why experts do this",
   "privacy": "Nothing you type leaves this device. It's saved only in this browser.",
@@ -147,7 +148,9 @@
       }
     ],
     "lessons": [
-      "l7"
+      "l7",
+      "l8",
+      "l9"
     ],
     "next": {
       "title": "What happens next",
@@ -258,19 +261,10 @@
           "text": "Paste it back here for next time"
         }
       ]
-    }
-  },
-  "done": {
-    "title": "Saved on this device",
+    },
+    "saved": "**Saved on this device.** After your chat, come back to paste your AI's update or build another prompt.",
     "toolsTitle": "Where to build",
-    "toolsChecked": "Examples checked {date}. They change often; the kinds of tool don't.",
-    "reuse": "Come back and reuse it. Your saved prompt is a tool: adjust it, use it again, and build the next one.",
-    "another": "Build another prompt",
-    "seeSaved": "See saved prompts",
-    "lessons": [
-      "l8",
-      "l9"
-    ]
+    "toolsChecked": "Examples checked {date}. They change often; the kinds of tool don't."
   },
   "saved": {
     "title": "Your saved prompts",
@@ -284,7 +278,9 @@
     "export": "Download all",
     "import": "Load from file",
     "imported": "Loaded {n} prompts.",
-    "back": "Back to start"
+    "back": "Back to start",
+    "intro": "Come back here after your chat: paste the update your AI gave you, copy a prompt again, or build a new one.",
+    "another": "Build another prompt"
   },
   "spanishSoon": "La versión en español llega pronto. Por ahora se muestra en inglés.",
   "footer": "Made with care by Gawain. Free, no sign-up, no cookies. Visits are counted anonymously.",
