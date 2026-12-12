@@ -21,3 +21,4 @@ This page lists every product decision for the course, newest last, with the rea
 | DEC-015 | 2026-12-12 | English ⇄ Spanish switch; mobile-first | Stated requirements | — |
 | DEC-016 | 2026-12-12 | Lesson 8 "right tool for the job"; every prompt ends with the AI recommending where to build next | Chat is the first step; repeatable or live work moves to tools that build things (Q16) | — |
 | DEC-017 | 2026-12-12 | Every prompt opens with method selection from a path shortlist, explained, and confirmed by the learner | A goal deserves a suitable method (e.g. a digital product → product operating model) (Q17) | — |
+| DEC-018 | 2026-12-12 | Name: **Método** (same word in EN and ES); repo fuzzy-logic/metodo; site metodo-ai.netlify.app | Bilingual by nature, the method is the centre | — |
