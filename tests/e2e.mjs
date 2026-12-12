@@ -106,6 +106,33 @@ for (const [sizeName, viewport] of Object.entries(sizes)) {
   }
 }
 
+// Spanish, opened with the review link (hidden from normal visitors until a native speaker approves it)
+for (const [sizeName, viewport] of Object.entries(sizes)) {
+  const ctx = await browser.newContext({ viewport, locale: 'es-MX', permissions: ['clipboard-read', 'clipboard-write'] });
+  const page = await ctx.newPage();
+  const errors = []; page.on('pageerror', (e) => errors.push(e.message));
+  const tag = `[${sizeName} es-review]`;
+  await page.goto(base + '/?review');
+  check(`${tag} Spanish shown with review note`, await page.getByRole('button', { name: 'Empezar' }).isVisible() && await page.locator('#banner').isVisible());
+  await page.getByRole('button', { name: 'Empezar' }).click();
+  await page.locator('[data-path="automate"]').click();
+  await page.getByRole('button', { name: 'Usar este' }).click();
+  for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'Siguiente' }).click();
+  check(`${tag} code-or-AI step in Spanish`, (await page.textContent('h1')).includes('¿Código o IA?'));
+  await page.getByRole('button', { name: 'Siguiente' }).click();
+  const prompt = await page.textContent('#finalPrompt');
+  check(`${tag} prompt in Spanish`, prompt.includes('## Etapa 1: Elegir un método') && prompt.includes('escribe en español') && !prompt.includes('Stage '));
+  check(`${tag} no horizontal overflow`, !(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)));
+  check(`${tag} no page errors`, errors.length === 0, errors.join(' | '));
+  await ctx.close();
+  // Without the review link, a Spanish browser still gets English plus the 'coming soon' note
+  const ctx2 = await browser.newContext({ viewport, locale: 'es-MX' });
+  const p2 = await ctx2.newPage();
+  await p2.goto(base);
+  check(`[${sizeName} es-public] Spanish hidden without review link`, await p2.getByRole('button', { name: 'Start' }).isVisible() && await p2.locator('#banner').isVisible());
+  await ctx2.close();
+}
+
 await browser.close();
 server?.close();
 console.log(failures ? `\n${failures} check(s) failed` : '\nAll checks passed');

@@ -1,0 +1,349 @@
+{
+  "_about": "Todo el texto del asistente en español (latinoamericano neutro, tuteo). Borrador hecho con IA: pendiente de revisión por una persona nativa.",
+  "langName": "Español",
+  "switchTo": "English",
+  "switchLabel": "Switch to English",
+  "tagline": "Usa la IA como un experto",
+  "nav": {
+    "back": "Atrás",
+    "next": "Siguiente",
+    "start": "Empezar",
+    "showPrompt": "Tu instrucción",
+    "hidePrompt": "Ocultar instrucción",
+    "hideLessons": "Ocultar explicaciones",
+    "showLessons": "Mostrar explicaciones",
+    "step": "Paso {n} de {total}"
+  },
+  "why": "Por qué lo hacen los expertos",
+  "learnMore": "Saber más",
+  "exampleLabel": "Ejemplo",
+  "useExample": "Usar este",
+  "privacy": "Nada de lo que escribes sale de este dispositivo. Solo se guarda en este navegador.",
+  "welcome": {
+    "title": "Usa la IA como un experto, aunque nunca la hayas usado",
+    "body": [
+      "La mayoría de la gente le pide algo a la IA una vez, recibe una respuesta vaga y se rinde.",
+      "Los expertos trabajan distinto. Hacen que la IA **los entreviste primero**, con un método probado, y piden resultados que pueden revisar y reutilizar.",
+      "En unos 10 minutos, esta guía te ayuda a crear **una instrucción poderosa** para tu propio objetivo. La pegas en ChatGPT, Claude o Gemini (el que tengas; la versión gratuita sirve) y la IA se encarga desde ahí."
+    ],
+    "savedLink": "Tus instrucciones guardadas ({n})"
+  },
+  "path": {
+    "title": "¿Qué quieres hacer?",
+    "options": {
+      "business": {
+        "title": "Empezar un negocio",
+        "text": "Convierte una idea en algo por lo que la gente pague."
+      },
+      "automate": {
+        "title": "Automatizar una tarea",
+        "text": "Deja de hacer a mano el mismo trabajo aburrido."
+      },
+      "customers": {
+        "title": "Conseguir y atender clientes",
+        "text": "Encuentra clientes, consérvalos y atiéndelos bien."
+      }
+    }
+  },
+  "goal": {
+    "title": "Tu objetivo, en una frase",
+    "label": "Mi objetivo es…",
+    "required": "Escribe una frase sobre tu objetivo para continuar.",
+    "examples": {
+      "business": "Quiero vender pan de masa madre hecho en casa a mis vecinos y en la feria del sábado.",
+      "automate": "Cada mes copio los montos de unas 40 facturas de proveedores a una hoja de cálculo.",
+      "customers": "Doy clases de guitarra y quiero conseguir más alumnos regulares."
+    },
+    "lessons": [
+      "l1"
+    ]
+  },
+  "have": {
+    "title": "¿Qué tienes ya?",
+    "label": "Ya tengo…",
+    "examples": {
+      "business": "Dos mañanas libres a la semana, unos 200 para invertir, un buen horno, sin sitio web.",
+      "automate": "Las facturas en PDF en una carpeta, una hoja de Excel, unas 3 horas al mes dedicadas a esto.",
+      "customers": "Dos alumnos, una página de Facebook con 30 seguidores, las tardes libres."
+    },
+    "lessons": [
+      "l1"
+    ]
+  },
+  "method": {
+    "title": "¿Cómo debería trabajar contigo la IA?",
+    "shortlistIntro": "Para tu objetivo, la IA elegirá entre estos métodos:",
+    "question": "¿Ya tienes un método que quieras usar?",
+    "no": "No, que la IA elija y explique por qué",
+    "yes": "Sí, quiero usar:",
+    "yesPlaceholder": "Nombre del método",
+    "lessons": [
+      "l2",
+      "l3"
+    ]
+  },
+  "wanted": {
+    "title": "¿Qué quieres tener al final?",
+    "label": "Al final quiero…",
+    "examples": {
+      "business": "Un plan sencillo para mi primer mes de ventas.",
+      "automate": "Hacerlo en minutos y obtener el mismo resultado cada vez.",
+      "customers": "Un plan para conseguir 10 alumnos regulares."
+    },
+    "lessons": [
+      "l4",
+      "l5"
+    ]
+  },
+  "repeatable": {
+    "title": "¿Código o IA?",
+    "note": "No necesitas saber programar. La IA escribe el código y te explica cómo usarlo.",
+    "lessons": [
+      "l6"
+    ]
+  },
+  "prompt": {
+    "title": "Tu instrucción está lista",
+    "copy": "Copiar instrucción",
+    "copied": "¡Copiada! Ahora pégala en un chat nuevo y envíala.",
+    "copyFailed": "No se pudo copiar automáticamente. Selecciona el texto de arriba y cópialo.",
+    "openIntro": "Cópiala y luego abre tu IA:",
+    "beforeTitle": "Antes de pegar",
+    "before": [
+      "Nunca pegues contraseñas, números de identificación ni datos bancarios.",
+      "No pegues información privada de otras personas.",
+      "Revisa todo lo importante. La IA marca sus suposiciones, pero aun así puede equivocarse."
+    ],
+    "tools": [
+      {
+        "name": "ChatGPT",
+        "url": "https://chatgpt.com/"
+      },
+      {
+        "name": "Claude",
+        "url": "https://claude.ai/new"
+      },
+      {
+        "name": "Gemini",
+        "url": "https://gemini.google.com/app"
+      }
+    ],
+    "lessons": [
+      "l7"
+    ]
+  },
+  "done": {
+    "title": "Guardada en este dispositivo",
+    "toolsTitle": "Dónde construir",
+    "toolsChecked": "Ejemplos revisados el {date}. Cambian seguido; los tipos de herramienta no.",
+    "reuse": "Vuelve y reutilízala. Tu instrucción guardada es una herramienta: ajústala, úsala otra vez y crea la siguiente.",
+    "another": "Crear otra instrucción",
+    "seeSaved": "Ver instrucciones guardadas",
+    "lessons": [
+      "l8",
+      "l9"
+    ]
+  },
+  "saved": {
+    "title": "Tus instrucciones guardadas",
+    "empty": "Todavía no hay nada guardado.",
+    "copy": "Copiar",
+    "edit": "Editar",
+    "delete": "Borrar",
+    "deleteConfirm": "¿Borrar esta instrucción? No se puede deshacer.",
+    "confirmYes": "Sí, borrar",
+    "confirmNo": "Conservarla",
+    "export": "Descargar todas",
+    "import": "Cargar desde un archivo",
+    "imported": "Se cargaron {n} instrucciones.",
+    "back": "Volver al inicio"
+  },
+  "reviewBanner": "Vista previa para revisión: esta traducción todavía no está publicada.",
+  "footer": "Hecho con cariño por Gawain. Gratis, sin registro y sin cookies de seguimiento.",
+  "lessons": {
+    "l1": {
+      "title": "La IA no sabe nada de ti",
+      "short": "Piensa en la IA como un colega brillante en su primer día. Es rápido y capaz, pero no sabe nada de ti, de tu situación ni de cómo se ve un buen resultado. Los expertos empiezan dándole ese contexto.",
+      "more": [
+        "La IA llena con una suposición cada hueco en lo que le cuentas. Menos huecos, menos suposiciones.",
+        "El contexto más útil suele ser: tu objetivo, lo que ya tienes (tiempo, dinero, habilidades, herramientas) y para quién es.",
+        "Una frase clara vale más que un párrafo vago. Siempre puedes agregar más después."
+      ],
+      "example": {
+        "head": [
+          "Débil",
+          "Fuerte"
+        ],
+        "rows": [
+          [
+            "\"Ayúdame a vender pan.\"",
+            "\"Hago pan de masa madre en casa y quiero venderlo a mis vecinos y en la feria del sábado. Tengo unos 200 para invertir y dos mañanas libres a la semana.\""
+          ]
+        ]
+      }
+    },
+    "l2": {
+      "title": "No le digas qué construir. Pídele que te entreviste",
+      "short": "Este es el mayor salto. En lugar de pedirle a la IA que produzca algo de inmediato, pídele que **primero te entreviste**, una pregunta a la vez. Sus preguntas reemplazan sus suposiciones con tus datos.",
+      "more": [
+        "Si pides algo terminado (\"escríbeme un plan de negocios\"), recibes algo genérico, hecho de suposiciones.",
+        "Si pides que te entreviste, la IA averigua lo que importa antes de construir nada, y el resultado se ajusta a ti.",
+        "\"Una pregunta a la vez\" importa. Diez preguntas juntas abruman, y la gente se salta las difíciles.",
+        "Tú sigues al mando: en cualquier momento puedes decir \"No lo sé, ¿qué me sugieres?\"."
+      ],
+      "example": {
+        "head": [
+          "Débil",
+          "Fuerte"
+        ],
+        "rows": [
+          [
+            "\"Escríbeme un plan de negocios para una panadería.\"",
+            "\"Antes de escribir nada, hazme una pregunta a la vez hasta que entiendas mi situación. Luego escribe el plan.\""
+          ]
+        ]
+      }
+    },
+    "l3": {
+      "title": "Usa un método que encaje con el trabajo",
+      "short": "Los expertos no inventan las preguntas sobre la marcha. Usan un **método probado**: las preguntas correctas en el orden correcto. Si no tienes uno, la IA elegirá uno para tu objetivo y te explicará por qué.",
+      "more": [
+        "Un método es como una receta que miles de personas ya probaron. Evita que se olviden preguntas importantes.",
+        "Cada objetivo pide un método distinto. Una app de teléfono encaja con el *descubrimiento de producto*, una panadería con un *lean canvas* y una tarea repetitiva con el *mapeo de procesos*.",
+        "Tu instrucción le da a la IA una lista corta para elegir, así no elige algo al azar.",
+        "Cuando la IA explique su elección, lee la razón. La próxima vez podrás elegir tú."
+      ],
+      "example": {
+        "head": [
+          "Débil",
+          "Fuerte"
+        ],
+        "rows": [
+          [
+            "\"Hazme algunas preguntas sobre mi idea.\"",
+            "\"Elige un método que encaje con un pequeño negocio local de comida, dime por qué lo elegiste y luego entrevístame siguiendo sus pasos.\""
+          ]
+        ]
+      }
+    },
+    "l4": {
+      "title": "Pide estructura, no ensayos",
+      "short": "Pide **tablas, listas de verificación y pasos numerados**, no párrafos largos. Las respuestas estructuradas son fáciles de revisar, comparar y reutilizar, y en ellas es mucho más difícil que se escondan errores.",
+      "more": [
+        "Los párrafos se leen bien pero esconden huecos. En una tabla, un número que falta o una suposición rara salta a la vista.",
+        "La estructura se puede reutilizar: una tabla se pega directo en una hoja de cálculo, y una lista de verificación se vuelve tu lista de pendientes.",
+        "Pide una columna que diga si cada dato es conocido o una suposición."
+      ],
+      "example": {
+        "head": [
+          "Débil",
+          "Fuerte"
+        ],
+        "rows": [
+          [
+            "\"Háblame de mis costos.\"",
+            "\"Haz una tabla de mis costos mensuales con tres columnas: concepto, costo y si es un dato conocido o una suposición.\""
+          ]
+        ]
+      }
+    },
+    "l5": {
+      "title": "Guarda un resumen para continuar",
+      "short": "Tu instrucción le pide a la IA que termine con un **resumen para continuar**: un resumen corto de todo lo decidido hasta ahora. Guárdalo. Te permite seguir más adelante, en un chat nuevo o en otra herramienta, sin empezar de cero.",
+      "more": [
+        "Los chats de IA no recuerdan para siempre. Los chats largos se desvían, y un chat nuevo empieza de cero.",
+        "El resumen para continuar es tu memoria: el objetivo, las decisiones, las preguntas abiertas y los próximos pasos.",
+        "Al pegar el resumen en un chat nuevo obtienes resultados consistentes, porque la IA parte de los mismos datos cada vez.",
+        "Guarda los resúmenes donde los encuentres: una app de notas, un correo a ti mismo o un documento."
+      ],
+      "example": {
+        "head": [
+          "Débil",
+          "Fuerte"
+        ],
+        "rows": [
+          [
+            "Cerrar el chat y esperar acordarte.",
+            "\"Resume todo lo que decidimos en un resumen que pueda pegar en un chat nuevo para continuar.\""
+          ]
+        ]
+      }
+    },
+    "l6": {
+      "title": "¿Código o IA?",
+      "short": "Si un trabajo se repite una y otra vez con información ordenada (listas, tablas, números), debería hacerlo el **código**, para que dé siempre el mismo resultado. Si necesita criterio sobre material desordenado (correos, notas, ideas), ahí es donde brilla la **IA**.",
+      "more": [
+        "La IA es creativa, por eso puede dar una respuesta un poco distinta cada vez. Genial para ideas, arriesgado para totales.",
+        "El código hace exactamente lo mismo cada vez. Perfecto para sumar facturas u ordenar una hoja de cálculo.",
+        "No necesitas saber programar. Pídele a la IA que escriba un programa pequeño para la parte repetitiva, y pruébalo primero con datos inventados.",
+        "Muchos trabajos son una mezcla: código para los pasos ordenados y repetidos, IA para el criterio y tú para la decisión final."
+      ],
+      "example": {
+        "head": [
+          "Trabajo",
+          "Mejor lo hace"
+        ],
+        "rows": [
+          [
+            "Sumar 40 facturas por proveedor, cada mes",
+            "Código"
+          ],
+          [
+            "Leer el correo de un cliente molesto y redactar una respuesta amable",
+            "IA, revisada por ti"
+          ],
+          [
+            "Decidir si le devuelves el dinero a ese cliente",
+            "Tú"
+          ]
+        ]
+      }
+    },
+    "l7": {
+      "title": "Confía, pero verifica",
+      "short": "La IA puede sonar segura y aun así equivocarse. Tu instrucción le pide que marque sus suposiciones, que diga cuando no está segura y que nunca invente datos. Aun así puede fallar, así que **verifica todo lo importante**.",
+      "more": [
+        "Cuando la IA inventa algo, se dice que \"alucina\". No está mintiendo: predice lo que suena correcto.",
+        "Fíjate en todo lo marcado como **(suposición)** o **(verificar)**. Eso es lo que hay que comprobar.",
+        "Comprueba lo relacionado con dinero, leyes, salud y seguridad con una fuente real o con un profesional calificado.",
+        "Nunca pegues contraseñas, números de identificación ni datos bancarios, ni información privada de otras personas.",
+        "Si son datos del trabajo, pregunta si tu empleador lo permite y revisa la configuración de privacidad de la herramienta de IA."
+      ],
+      "example": {
+        "head": [
+          "Débil",
+          "Fuerte"
+        ],
+        "rows": [
+          [
+            "Creer un precio o una regla porque suena seguro.",
+            "\"Marca como (suposición) todo lo que no sepas con certeza, y dime dónde puedo comprobarlo.\""
+          ]
+        ]
+      }
+    },
+    "l8": {
+      "title": "La herramienta correcta para cada trabajo",
+      "short": "Las apps de chat son el lugar para pensar, planear y probar cosas. Cuando un proyecto tiene que **repetirse, publicarse o funcionar sin ti**, pasa a una herramienta que construye cosas. Al final de tu chat, la IA te recomendará qué tipo de herramienta usar y te escribirá un resumen para ella.",
+      "more": [
+        "**Señales de que es hora de cambiar:** se usará más de unas pocas veces; tiene que dar siempre el mismo resultado; involucra muchos archivos o datos reales; otras personas necesitan usarlo; tiene que funcionar sin ti; el chat se hizo tan largo que la IA olvida lo del principio.",
+        "**Apps de chat** (ChatGPT, Claude, Gemini): pensar, entrevistas, borradores, trabajos rápidos de una sola vez.",
+        "**Creadores de apps y sitios web:** un sitio web o una app sencilla que otras personas puedan usar.",
+        "**Agentes de programación:** automatizaciones repetibles que trabajan con tus propios archivos.",
+        "**Conectores y hojas de cálculo:** \"cuando pase esto, haz aquello\" entre servicios que ya usas.",
+        "Los nombres de las herramientas cambian seguido. Los tipos de herramienta no."
+      ]
+    },
+    "l9": {
+      "title": "Vuelve y reutilízala",
+      "short": "Tu instrucción guardada es una herramienta, no algo de una sola vez. Vuelve para ajustarla, usarla de nuevo o crear la siguiente. Así es como los expertos obtienen mejores resultados cada vez.",
+      "more": [
+        "La segunda vez es más rápida: ya sabes qué respuestas importan.",
+        "Los cambios pequeños tienen mucho poder. Cambia el objetivo, conserva el método y tendrás un plan nuevo en minutos.",
+        "Cada resumen que guardas mejora la siguiente conversación, porque partes de lo que ya aprendiste.",
+        "Prueba la misma instrucción en otra IA. Comparar respuestas es una de las mejores formas de detectar suposiciones."
+      ]
+    }
+  },
+  "spanishSoon": "La versión en español llega pronto. Por ahora se muestra en inglés."
+}

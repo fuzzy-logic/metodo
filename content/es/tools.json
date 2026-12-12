@@ -1,0 +1,34 @@
+{
+  "_about": "Lección 8 'Dónde construir'. Las categorías son la lección; los ejemplos tienen fecha y pueden quedar desactualizados.",
+  "checked": "2026-12-12",
+  "signsToMove": [
+    "se va a usar más de unas pocas veces",
+    "tiene que dar el mismo resultado cada vez",
+    "involucra muchos archivos o datos reales",
+    "otras personas necesitan usarlo",
+    "tiene que funcionar sin ti",
+    "el chat se hizo tan largo que la IA olvida lo del principio"
+  ],
+  "categories": [
+    {
+      "name": "Apps de chat",
+      "bestFor": "pensar, entrevistas, borradores, análisis puntuales, trabajos pequeños en los que la IA escribe y ejecuta código en el chat, prototipos rápidos",
+      "examples": ["ChatGPT", "Claude", "Gemini"]
+    },
+    {
+      "name": "Creadores de apps y sitios web",
+      "bestFor": "un sitio web, una página de presentación o una app sencilla que tiene que estar en línea para otras personas",
+      "examples": ["Lovable", "Bolt", "Replit", "v0"]
+    },
+    {
+      "name": "Agentes de programación",
+      "bestFor": "automatizaciones repetibles, trabajo con tus propios archivos y datos, todo lo que debe funcionar igual cada vez o guardar un historial",
+      "examples": ["Claude Code", "Codex", "Google Antigravity"]
+    },
+    {
+      "name": "Conectores y hojas de cálculo",
+      "bestFor": "conectar servicios que ya usas a partir de un disparador ('cuando llegue X, haz Y')",
+      "examples": ["Zapier", "Make", "n8n", "Google Sheets"]
+    }
+  ]
+}

@@ -31,7 +31,7 @@ async function learnerReply(c, aiText) {
   const persona = `You are role-playing a person who is new to AI and not technical. Facts about you: ${c.goal} ${c.have} ${c.wanted} ` +
     `Reply to the AI coach's latest message in one or two short, natural sentences, answering only what it asked. ` +
     `Invent small plausible details if needed, consistent with the facts. If it asks whether to go ahead with a method, say yes. ` +
-    `Never mention you are role-playing.`;
+    `Always reply in the same language the AI coach uses. Never mention you are role-playing.`;
   return chat([{ role: 'system', content: persona }, { role: 'user', content: aiText }]);
 }
 
@@ -50,7 +50,7 @@ for (const c of cases) {
     const me = await learnerReply(c, ai);
     messages.push({ role: 'user', content: me });
     log += `\n## Learner ${turn}\n\n${me}\n`;
-    if (/shall we go with/i.test(ai)) confirmedAt = turn;
+    if (/shall we go with|seguimos con este/i.test(ai)) confirmedAt = turn;
   }
   writeFileSync(join(outDir, `${c.id}.md`), log);
   console.log(`${c.id}: ${confirmedAt > 0 ? `method proposed at AI turn ${confirmedAt}` : 'no method proposed within limit'}`);

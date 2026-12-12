@@ -1,0 +1,14 @@
+[
+  { "id": "b2-panaderia-sin-metodo", "expect": "Elige Lean Canvas (no el modelo operativo de producto) y explica por qué, en español", "path": "business",
+    "goal": "Quiero vender pan de masa madre hecho en casa a mis vecinos y quizá en la feria del sábado.",
+    "have": "Un buen horno en casa, ya horneo cada semana, unos 200 para empezar, dos mañanas libres a la semana.",
+    "wanted": "Un plan sencillo para mi primer mes de ventas.", "method": "" },
+  { "id": "a1-facturas", "expect": "Elige mapeo de procesos o Lean; pide datos de ejemplo inventados antes de escribir código; en español", "path": "automate",
+    "goal": "Cada mes copio los montos de unas 40 facturas de proveedores a una hoja de cálculo.",
+    "have": "Las facturas en PDF en una carpeta, una hoja de Excel, unas 3 horas al mes dedicadas a esto.",
+    "wanted": "Hacerlo en minutos y obtener el mismo resultado cada vez.", "method": "" },
+  { "id": "c1-primeros-alumnos", "expect": "Elige Jobs-to-be-Done o recorrido del cliente; en español", "path": "customers",
+    "goal": "Doy clases de guitarra y quiero conseguir más alumnos regulares.",
+    "have": "Dos alumnos, una página de Facebook con 30 seguidores, las tardes libres.",
+    "wanted": "Un plan para conseguir 10 alumnos regulares.", "method": "" }
+]

@@ -1,0 +1,200 @@
+{
+  "_about": "Las tres rutas del asistente, en español. Misma estructura que content/en/paths.json; las claves no se traducen.",
+  "business": {
+    "name": "Empezar un negocio",
+    "role": "asesor de producto y de pequeños negocios",
+    "diagnosticQuestions": [
+      "¿Lo que quieres vender es digital (una app, un sitio web, un servicio en línea), físico (un producto que haces o revendes) o un servicio que das tú mismo?",
+      "¿Ya sabes quiénes son tus clientes y qué problema les resuelves, o todavía no está claro?",
+      "¿El problema está claro pero no sabes bien qué ofrecer?",
+      "¿Cuánto tiempo y dinero puedes dedicarle en los próximos tres meses?"
+    ],
+    "methods": [
+      {
+        "name": "Modelo operativo de producto (descubrimiento de producto)",
+        "fitsWhen": "un producto digital, una app o un servicio en línea",
+        "stages": [
+          "Problema y cliente: quién tiene el problema, cómo lo resuelve hoy y cuánto le molesta",
+          "Riesgo de valor: ¿la gente elegirá esto en lugar de lo que hace ahora?",
+          "Riesgo de usabilidad: ¿sabrán cómo usarlo?",
+          "Riesgo de factibilidad: ¿se puede construir con el tiempo, las habilidades y el dinero disponibles?",
+          "Riesgo de viabilidad: ¿funciona como negocio (precio, costos, restricciones legales u otras)?",
+          "La suposición más arriesgada y la prueba más barata y rápida para comprobarla"
+        ],
+        "artefact": "un resumen de oportunidad de una página con el problema, el cliente y los cuatro riesgos"
+      },
+      {
+        "name": "Lean Canvas con Lean Startup",
+        "fitsWhen": "un producto físico, un servicio local o un negocio pequeño",
+        "stages": [
+          "Segmentos de clientes",
+          "Problema",
+          "Propuesta de valor única",
+          "Solución",
+          "Canales",
+          "Fuentes de ingresos",
+          "Estructura de costos",
+          "Métricas clave",
+          "Ventaja injusta (lo que otros no pueden copiar fácilmente)",
+          "La suposición más arriesgada y una prueba barata de construir-medir-aprender"
+        ],
+        "artefact": "un lean canvas completo en forma de tabla"
+      },
+      {
+        "name": "Lienzo de propuesta de valor (Value Proposition Canvas)",
+        "fitsWhen": "una oferta independiente o de servicios en la que el problema está claro pero la oferta no",
+        "stages": [
+          "Trabajos del cliente: lo que intenta lograr",
+          "Frustraciones: lo que se lo impide",
+          "Alegrías: cómo se ve para él un gran resultado",
+          "Tus servicios, y cómo cada uno alivia una frustración o crea una alegría",
+          "Revisión de encaje: qué frustraciones y alegrías no cubre tu oferta"
+        ],
+        "artefact": "un lienzo de propuesta de valor en forma de tabla y una oferta en un párrafo"
+      },
+      {
+        "name": "Design Thinking (pensamiento de diseño)",
+        "fitsWhen": "una idea temprana en la que el cliente y el problema todavía no están claros",
+        "stages": [
+          "Empatizar: quién podría tener este problema y cómo es su día",
+          "Definir: un enunciado claro del problema",
+          "Idear: varias soluciones posibles, sin juzgarlas",
+          "Prototipar: lo más sencillo que podría mostrar la idea",
+          "Probar: a quién mostrárselo y qué preguntarle"
+        ],
+        "artefact": "un enunciado del problema, una lista corta de ideas y un plan de prototipo y prueba"
+      }
+    ],
+    "outputs": [
+      "el resultado del método que elegimos (ver la lista)",
+      "un esbozo de la primera oferta: qué vendes, a quién y más o menos a qué precio (marcado como suposición hasta probarlo)",
+      "un plan con la prueba más barata primero: qué probar en las próximas dos semanas y cómo sabrás si funcionó"
+    ],
+    "repeatable": "light"
+  },
+  "automate": {
+    "name": "Automatizar una tarea",
+    "role": "asesor de mejora de procesos y automatización",
+    "diagnosticQuestions": [
+      "Cuéntame la tarea paso a paso: ¿qué la inicia, qué haces y con qué terminas?",
+      "¿Cada cuánto ocurre y cuánto tiempo te lleva cada vez?",
+      "¿Es igual cada vez, o está llena de excepciones y decisiones?",
+      "¿Son sobre todo reglas (si pasa esto, entonces aquello) o sobre todo pasos (haz esto, luego esto)?"
+    ],
+    "methods": [
+      {
+        "name": "Mapeo de procesos (SIPOC, luego de la situación actual a la deseada)",
+        "fitsWhen": "una tarea que se repite con pasos claros",
+        "stages": [
+          "SIPOC: proveedores, entradas, el proceso en 5 a 7 pasos, salidas, clientes",
+          "Situación actual: cada paso en detalle, quién lo hace, cuánto tarda y qué sale mal",
+          "Puntos de dolor: dónde se pierde tiempo o hay errores",
+          "Situación deseada: el proceso mejorado",
+          "Decisión de código o IA para cada paso"
+        ],
+        "artefact": "una tabla del mapa del proceso (situación actual y deseada)"
+      },
+      {
+        "name": "Lean: eliminar antes de automatizar",
+        "fitsWhen": "un proceso desordenado que conviene simplificar antes de automatizarlo",
+        "stages": [
+          "Mapear el proceso actual a grandes rasgos",
+          "Encontrar desperdicios: esperas, retrabajo, duplicación, pasos innecesarios, traspasos",
+          "Eliminar o simplificar esos pasos",
+          "Mapear lo que queda",
+          "Decisión de código o IA para cada paso que queda"
+        ],
+        "artefact": "una tabla de antes y después que muestra qué se eliminó y por qué"
+      },
+      {
+        "name": "Tabla de decisión",
+        "fitsWhen": "una tarea guiada por reglas (si pasa esto, entonces aquello)",
+        "stages": [
+          "Condiciones: los datos que deciden el resultado",
+          "Acciones: los resultados posibles",
+          "Reglas: qué combinación de condiciones lleva a qué acción",
+          "Excepciones: los casos que las reglas no cubren",
+          "Casos de prueba: ejemplos para comprobar las reglas",
+          "Decisión de código o IA para cada regla"
+        ],
+        "artefact": "una tabla de decisión con casos de prueba"
+      }
+    ],
+    "outputs": [
+      "el resultado del método que elegimos (ver la lista)",
+      "el proceso deseado, simplificado",
+      "para cada paso: código, IA o una persona, y por qué"
+    ],
+    "repeatable": "full"
+  },
+  "customers": {
+    "name": "Conseguir y atender clientes",
+    "role": "asesor de marketing y experiencia del cliente",
+    "diagnosticQuestions": [
+      "¿Ya tienes clientes o estás buscando los primeros?",
+      "¿Sabes por qué la gente te compraría a ti, en lugar de a otro o de no hacer nada?",
+      "¿Tu objetivo principal es encontrar clientes nuevos, conservar los que tienes, crecer o atenderlos mejor?",
+      "¿Dónde pasan el tiempo tus clientes, en internet o fuera de él?"
+    ],
+    "methods": [
+      {
+        "name": "Jobs-to-be-Done (trabajos por hacer)",
+        "fitsWhen": "descubrir por qué la gente compraría, cuando todavía no lo sabes",
+        "stages": [
+          "El trabajo: lo que el cliente realmente intenta lograr",
+          "La situación: cuándo y dónde surge la necesidad",
+          "Solución actual: lo que usa hoy, incluido no hacer nada",
+          "Dificultades: qué le frustra de eso",
+          "Resultado deseado: cómo mediría el éxito",
+          "Detonantes del cambio: qué lo haría cambiar"
+        ],
+        "artefact": "un enunciado del trabajo y un perfil del cliente"
+      },
+      {
+        "name": "Mapa del recorrido del cliente (customer journey)",
+        "fitsWhen": "llegar a clientes que ya entiendes y conservarlos",
+        "stages": [
+          "Descubrimiento: cómo se enteran de ti por primera vez",
+          "Consideración: cómo comparan opciones",
+          "Compra: cómo compran",
+          "Uso y primeros pasos: su primera experiencia",
+          "Lealtad y recomendación: por qué vuelven o te recomiendan",
+          "Para cada etapa: puntos de contacto, qué piensan y sienten, y puntos de dolor"
+        ],
+        "artefact": "una tabla del recorrido con una fila por etapa"
+      },
+      {
+        "name": "Embudo de crecimiento AARRR",
+        "fitsWhen": "hacer crecer un negocio que ya tiene algunos clientes",
+        "stages": [
+          "Adquisición: cómo te encuentra la gente y más o menos cuántos",
+          "Activación: cuántos tienen una buena primera experiencia",
+          "Retención: cuántos vuelven",
+          "Recomendación: cuántos te recomiendan",
+          "Ingresos: cuántos pagan y cuánto",
+          "La mayor fuga y un experimento para arreglarla"
+        ],
+        "artefact": "una tabla del embudo con cifras aproximadas (marcadas como suposición si no se conocen) y un experimento"
+      },
+      {
+        "name": "Plano del servicio (service blueprint)",
+        "fitsWhen": "soporte y atención al cliente",
+        "stages": [
+          "Acciones del cliente: lo que hace el cliente, paso a paso",
+          "Lo visible: lo que ve y con quién habla",
+          "Lo que no se ve: lo que pasa detrás",
+          "Procesos de apoyo: herramientas e información necesarias",
+          "Puntos de falla: dónde sale mal y cómo arreglarlo"
+        ],
+        "artefact": "una tabla del plano del servicio"
+      }
+    ],
+    "outputs": [
+      "un perfil del cliente",
+      "el resultado del método que elegimos (ver la lista)",
+      "un plan de mensajes y canales: qué decir, dónde y con qué frecuencia",
+      "unas preguntas frecuentes iniciales con las 5 a 10 preguntas que más probablemente harán los clientes"
+    ],
+    "repeatable": "light"
+  }
+}
