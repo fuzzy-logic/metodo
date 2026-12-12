@@ -92,11 +92,13 @@ for (const [sizeName, viewport] of Object.entries(sizes)) {
       ? prompt.includes('**Lean Canvas with Lean Startup**\n') || prompt.includes(': **Lean Canvas with Lean Startup**')
       : prompt.includes(`: **${expected}**`));
     check(`${tag} prompt carries the tap answers`, prompt.includes(path === 'automate' ? 'What the task is like: The same steps every time' : path === 'business' ? "What I'm making: Something physical" : 'Customers so far: Not yet'));
+    check(`${tag} prompt asks for testing with real people`, prompt.includes('## Test with real people') && (path === 'automate' || prompt.includes('**segments**')));
+    if (path === 'business') check(`${tag} physical branch brings cheap physical tests`, prompt.includes('samples, tastings') && !prompt.includes('clickable prototype'));
     check(`${tag} prompt demands one question at a time with options`, prompt.includes('Ask exactly ONE question per reply') && prompt.includes('Something else: tell me in your own words'));
     await page.getByRole('button', { name: 'Copy prompt' }).click();
     const clip = await page.evaluate(() => navigator.clipboard.readText());
     check(`${tag} copy puts prompt on clipboard`, clip === prompt);
-    check(`${tag} example interview shown`, (await page.locator('.next .chat li').count()) === 5);
+    check(`${tag} example interview shown`, (await page.locator('.next .chat > li').count()) === 5 && (await page.locator('.next .chat .opts li').count()) >= 8);
     check(`${tag} three AI links`, (await page.locator('a[data-open]').count()) === 3);
 
     // No sideways scrolling on any step we visited last

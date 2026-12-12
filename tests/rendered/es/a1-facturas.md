@@ -91,6 +91,9 @@ Crea:
 - Para los pasos de código: primero pídeme una pequeña muestra de mis datos, con valores inventados, nunca datos reales de clientes ni datos personales. Luego escribe un programa corto, ejecútalo en este chat si puedes, muéstrame el resultado y corrígelo hasta que esté bien. Después dame el programa terminado con instrucciones sencillas para volver a usarlo la próxima vez.
 - Pídeme que mantenga mis datos en una tabla consistente (las mismas columnas cada vez), para que el programa siga funcionando.
 
+## Probar con personas reales (en todo momento)
+- Antes de depender del proceso nuevo, ayúdame a probarlo con las personas que usan sus resultados (colegas, clientes o yo mismo en una semana real), y a planear qué revisar para saber que funciona.
+
 ## Etapa 4: Dónde construir después
 Revisa mi proyecto con estas señales de que debería salir de este chat:
 - se va a usar más de unas pocas veces

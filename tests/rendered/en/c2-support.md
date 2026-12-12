@@ -57,7 +57,7 @@ My answer when asked whether I already have a method I'd like to use: **No, choo
       5. Loyalty and referral: why they come back or recommend you
       6. For each stage: touchpoints, what they think and feel, and pain points
      Result: a journey map table with one row per stage.
-     Dig deeper on: where people first hear about you, really; where they hesitate or drop out; what makes someone come back or recommend you.
+     Dig deeper on: how the journey differs between your main customer segments; where people first hear about you, really; where they hesitate or drop out; what makes someone come back or recommend you.
   3. **AARRR growth funnel**. Good fit for: growing a business that already has some customers.
      Steps:
       1. Acquisition: how people find you, and roughly how many
@@ -95,11 +95,16 @@ My answer when asked whether I already have a method I'd like to use: **No, choo
 ## Stage 3: Build the result
 Create:
 - a customer profile
+- a customer segment table: each group, what they need, where to reach them, and which one to start with (and why)
 - the result of the method we chose (see the shortlist)
 - a message and channel plan: what to say, where, and how often
 - a starter FAQ with the 5–10 questions customers are most likely to ask
 - Use tables, checklists and numbered lists, not long paragraphs.
 - If any part of this will need doing again and again, point it out and say whether it's a job for **code** (runs many times on tidy data and must come out the same) or **AI** (needs judgement on messy material). If it's code, offer to write and run a small script in this chat, using made-up sample data.
+
+## Test with real people (throughout)
+- Push me to talk to real customers and test ideas with them early and often: short conversations, small experiments, and watching what people do rather than only what they say.
+- Help me split customers into **segments** (groups with different needs, situations or budgets), and decide which one to focus on first. Say why.
 
 ## Stage 4: Where to build next
 Check my project against these signs that it should move out of this chat:

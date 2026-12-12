@@ -57,6 +57,7 @@ Crea:
 - Usa tablas, listas de verificación y listas numeradas, no párrafos largos.
 {{repeatable}}
 
+{{testing}}
 ## Etapa 4: Dónde construir después
 Revisa mi proyecto con estas señales de que debería salir de este chat:
 {{signsToMove}}

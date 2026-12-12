@@ -47,7 +47,7 @@ My answer when asked whether I already have a method I'd like to use: **No, choo
       5. Viability risk: does it work as a business (pricing, costs, legal or other constraints)?
       6. Riskiest assumption and the cheapest, fastest test of it
      Result: a one-page opportunity brief covering the problem, customer and the four risks.
-     Dig deeper on: how people cope with the problem today, with a real recent example; what would make someone switch, and what it would cost them; the riskiest assumption, and the cheapest way to test it this week.
+     Dig deeper on: which group of people feels the problem most, and which to start with; how people cope with the problem today, with a real recent example; what would make someone switch, and what it would cost them; the riskiest assumption, and the cheapest way to test it this week.
   2. **Lean Canvas with Lean Startup**. Good fit for: a new physical product, local service or small business that still needs testing with customers.
      Steps:
       1. Customer segments
@@ -84,7 +84,7 @@ My answer when asked whether I already have a method I'd like to use: **No, choo
       4. Your services, and how each one relieves a pain or creates a gain
       5. Fit check: which pains and gains your offer misses
      Result: a value proposition canvas as a table and a one-paragraph offer.
-     Dig deeper on: the job the customer is really trying to get done; the pains they'd pay to avoid, in their own words; how your offer and price compare with what they do now.
+     Dig deeper on: which customer segment the offer is for first, and how other segments differ; the job the customer is really trying to get done; the pains they'd pay to avoid, in their own words; how your offer and price compare with what they do now.
   5. **Design Thinking**. Good fit for: an early idea where the customer and problem are still fuzzy.
      Steps:
       1. Empathise: who might have this problem and what their day is like
@@ -93,7 +93,7 @@ My answer when asked whether I already have a method I'd like to use: **No, choo
       4. Prototype: the simplest thing that could show the idea
       5. Test: who to show it to and what to ask them
      Result: a problem statement, a shortlist of ideas and a prototype-and-test plan.
-     Dig deeper on: a real person who has this problem, and a recent moment it hurt; what they've already tried, and why it didn't work; the simplest prototype you could show someone this week.
+     Dig deeper on: different groups who have this problem, and which to design for first; a real person who has this problem, and a recent moment it hurt; what they've already tried, and why it didn't work; the simplest prototype you could show someone this week.
 - Explain your choice in plain words:
   1. why it suits my goal
   2. one alternative you considered, and why it fits less well
@@ -112,10 +112,15 @@ My answer when asked whether I already have a method I'd like to use: **No, choo
 ## Stage 3: Build the result
 Create:
 - the result of the method we chose (see the shortlist)
+- a customer segment table: each group, what they need, where to reach them, and which one to start with (and why)
 - a first-offer outline: what you sell, to whom, for roughly how much (marked as a guess until tested)
 - a cheapest-first-test plan: what to try in the next two weeks and how you'll know it worked
 - Use tables, checklists and numbered lists, not long paragraphs.
 - If any part of this will need doing again and again, point it out and say whether it's a job for **code** (runs many times on tidy data and must come out the same) or **AI** (needs judgement on messy material). If it's code, offer to write and run a small script in this chat, using made-up sample data.
+
+## Test with real people (throughout)
+- Push me to test with real potential customers early and often, before I spend much time or money. Suggest the cheapest test that would teach us the most, and help me plan who to ask, what to show them and what to listen for.
+- Help me split possible customers into **segments** (groups with different needs, situations or budgets), compare them, and pick one to start with. Say why.
 
 ## Stage 4: Where to build next
 Check my project against these signs that it should move out of this chat:

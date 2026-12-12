@@ -57,7 +57,7 @@ Mi respuesta cuando me preguntaron si ya tengo un método que quiero usar: **No,
       5. Lealtad y recomendación: por qué vuelven o te recomiendan
       6. Para cada etapa: puntos de contacto, qué piensan y sienten, y puntos de dolor
      Resultado: una tabla del recorrido con una fila por etapa.
-     Profundiza en: dónde se enteran de ti por primera vez, de verdad; dónde dudan o se van; qué hace que alguien vuelva o te recomiende.
+     Profundiza en: en qué cambia el recorrido entre tus principales segmentos de clientes; dónde se enteran de ti por primera vez, de verdad; dónde dudan o se van; qué hace que alguien vuelva o te recomiende.
   3. **Embudo de crecimiento AARRR**. Encaja bien con: hacer crecer un negocio que ya tiene algunos clientes.
      Pasos:
       1. Adquisición: cómo te encuentra la gente y más o menos cuántos
@@ -95,11 +95,16 @@ Mi respuesta cuando me preguntaron si ya tengo un método que quiero usar: **No,
 ## Etapa 3: Construir el resultado
 Crea:
 - un perfil del cliente
+- una tabla de segmentos de clientes: cada grupo, lo que necesita, dónde encontrarlo y con cuál empezar (y por qué)
 - el resultado del método que elegimos (ver la lista)
 - un plan de mensajes y canales: qué decir, dónde y con qué frecuencia
 - unas preguntas frecuentes iniciales con las 5 a 10 preguntas que más probablemente harán los clientes
 - Usa tablas, listas de verificación y listas numeradas, no párrafos largos.
 - Si alguna parte de esto habrá que hacerla una y otra vez, señálala y di si es trabajo para **código** (se repite muchas veces con datos ordenados y debe dar siempre el mismo resultado) o para **IA** (necesita criterio sobre material desordenado). Si es código, ofrece escribir y ejecutar un programa pequeño en este chat, usando datos de ejemplo inventados.
+
+## Probar con personas reales (en todo momento)
+- Empújame a hablar con clientes reales y a probar ideas con ellos pronto y seguido: conversaciones cortas, experimentos pequeños, y fijarse en lo que la gente hace y no solo en lo que dice.
+- Ayúdame a dividir a los clientes en **segmentos** (grupos con necesidades, situaciones o presupuestos distintos) y a decidir en cuál enfocarme primero. Explica por qué.
 
 ## Etapa 4: Dónde construir después
 Revisa mi proyecto con estas señales de que debería salir de este chat:

@@ -91,6 +91,9 @@ Create:
 - For the code steps: first ask me for a small sample of my data, using made-up values, never real customer or personal data. Then write a short script, run it in this chat if you can, show me the result, and fix it until it's right. Then give me the finished script with plain instructions for running it again next time.
 - Ask me to keep my data in a consistent table (same columns every time), so the script keeps working.
 
+## Test with real people (throughout)
+- Before I rely on the new process, help me try it with the people who use its results (colleagues, customers or myself on a real week), and plan what to check so we know it works.
+
 ## Stage 4: Where to build next
 Check my project against these signs that it should move out of this chat:
 - it will run more than a few times

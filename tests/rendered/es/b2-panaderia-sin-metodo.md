@@ -47,7 +47,7 @@ Mi respuesta cuando me preguntaron si ya tengo un método que quiero usar: **No,
       5. Riesgo de viabilidad: ¿funciona como negocio (precio, costos, restricciones legales u otras)?
       6. La suposición más arriesgada y la prueba más barata y rápida para comprobarla
      Resultado: un resumen de oportunidad de una página con el problema, el cliente y los cuatro riesgos.
-     Profundiza en: cómo lidia la gente hoy con el problema, con un ejemplo real y reciente; qué haría que alguien cambie, y cuánto le costaría; la suposición más arriesgada y la forma más barata de probarla esta semana.
+     Profundiza en: qué grupo de personas siente más el problema y con cuál empezar; cómo lidia la gente hoy con el problema, con un ejemplo real y reciente; qué haría que alguien cambie, y cuánto le costaría; la suposición más arriesgada y la forma más barata de probarla esta semana.
   2. **Lean Canvas con Lean Startup**. Encaja bien con: un producto físico, un servicio local o un negocio pequeño nuevo que todavía hay que probar con clientes.
      Pasos:
       1. Segmentos de clientes
@@ -84,7 +84,7 @@ Mi respuesta cuando me preguntaron si ya tengo un método que quiero usar: **No,
       4. Tus servicios, y cómo cada uno alivia una frustración o crea una alegría
       5. Revisión de encaje: qué frustraciones y alegrías no cubre tu oferta
      Resultado: un lienzo de propuesta de valor en forma de tabla y una oferta en un párrafo.
-     Profundiza en: el trabajo que el cliente realmente intenta lograr; las frustraciones que pagaría por evitar, en sus propias palabras; cómo se comparan tu oferta y tu precio con lo que hace ahora.
+     Profundiza en: para qué segmento de clientes es la oferta primero y en qué se diferencian los demás; el trabajo que el cliente realmente intenta lograr; las frustraciones que pagaría por evitar, en sus propias palabras; cómo se comparan tu oferta y tu precio con lo que hace ahora.
   5. **Design Thinking (pensamiento de diseño)**. Encaja bien con: una idea temprana en la que el cliente y el problema todavía no están claros.
      Pasos:
       1. Empatizar: quién podría tener este problema y cómo es su día
@@ -93,7 +93,7 @@ Mi respuesta cuando me preguntaron si ya tengo un método que quiero usar: **No,
       4. Prototipar: lo más sencillo que podría mostrar la idea
       5. Probar: a quién mostrárselo y qué preguntarle
      Resultado: un enunciado del problema, una lista corta de ideas y un plan de prototipo y prueba.
-     Profundiza en: una persona real que tiene este problema y un momento reciente en que le dolió; lo que ya intentó y por qué no funcionó; el prototipo más sencillo que podrías mostrarle a alguien esta semana.
+     Profundiza en: los distintos grupos que tienen este problema y para cuál diseñar primero; una persona real que tiene este problema y un momento reciente en que le dolió; lo que ya intentó y por qué no funcionó; el prototipo más sencillo que podrías mostrarle a alguien esta semana.
 - Explica tu elección con palabras sencillas:
   1. por qué encaja con mi objetivo
   2. una alternativa que consideraste y por qué encaja menos
@@ -112,10 +112,15 @@ Mi respuesta cuando me preguntaron si ya tengo un método que quiero usar: **No,
 ## Etapa 3: Construir el resultado
 Crea:
 - el resultado del método que elegimos (ver la lista)
+- una tabla de segmentos de clientes: cada grupo, lo que necesita, dónde encontrarlo y con cuál empezar (y por qué)
 - un esbozo de la primera oferta: qué vendes, a quién y más o menos a qué precio (marcado como suposición hasta probarlo)
 - un plan con la prueba más barata primero: qué probar en las próximas dos semanas y cómo sabrás si funcionó
 - Usa tablas, listas de verificación y listas numeradas, no párrafos largos.
 - Si alguna parte de esto habrá que hacerla una y otra vez, señálala y di si es trabajo para **código** (se repite muchas veces con datos ordenados y debe dar siempre el mismo resultado) o para **IA** (necesita criterio sobre material desordenado). Si es código, ofrece escribir y ejecutar un programa pequeño en este chat, usando datos de ejemplo inventados.
+
+## Probar con personas reales (en todo momento)
+- Empújame a probar con posibles clientes reales pronto y seguido, antes de gastar mucho tiempo o dinero. Sugiere la prueba más barata que nos enseñe más, y ayúdame a planear a quién preguntar, qué mostrarles y qué escuchar.
+- Ayúdame a dividir a los posibles clientes en **segmentos** (grupos con necesidades, situaciones o presupuestos distintos), compararlos y elegir uno para empezar. Explica por qué.
 
 ## Etapa 4: Dónde construir después
 Revisa mi proyecto con estas señales de que debería salir de este chat:

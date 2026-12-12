@@ -57,6 +57,7 @@ Create:
 - Use tables, checklists and numbered lists, not long paragraphs.
 {{repeatable}}
 
+{{testing}}
 ## Stage 4: Where to build next
 Check my project against these signs that it should move out of this chat:
 {{signsToMove}}

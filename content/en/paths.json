@@ -12,22 +12,26 @@
           {
             "value": "digital",
             "label": "Something digital",
-            "text": "an app, website or online service"
+            "text": "an app, website or online service",
+            "testing": "It's digital, so testing is cheap and fast: help me use UX and usability testing, such as a clickable prototype or a simple landing page, watching five people try it, and measuring what they actually do, before building much."
           },
           {
             "value": "physical",
             "label": "Something physical",
-            "text": "food, crafts, products you make or stock"
+            "text": "food, crafts, products you make or stock",
+            "testing": "It's physical, so every test costs materials: help me test cheaply anyway, with samples, tastings or hands-on trials, pre-orders, a small first batch or a market stall, and use what people say and buy to find the right market."
           },
           {
             "value": "service",
             "label": "A service I deliver",
-            "text": "coaching, design, repairs, cleaning…"
+            "text": "coaching, design, repairs, cleaning…",
+            "testing": "It's a service, so help me test it as a small pilot with a few real clients (for example at a launch price), and collect their feedback before I set my final offer and price."
           },
           {
             "value": "unsure",
             "label": "Not sure yet",
-            "text": "I have a problem or an idea, not a product"
+            "text": "I have a problem or an idea, not a product",
+            "testing": "It's still taking shape, so help me start by talking to people who have the problem, before deciding what to make."
           }
         ]
       },
@@ -117,6 +121,7 @@
         "artefact": "a one-page opportunity brief covering the problem, customer and the four risks",
         "id": "pom",
         "digDeeper": [
+          "which group of people feels the problem most, and which to start with",
           "how people cope with the problem today, with a real recent example",
           "what would make someone switch, and what it would cost them",
           "the riskiest assumption, and the cheapest way to test it this week"
@@ -181,6 +186,7 @@
         "artefact": "a value proposition canvas as a table and a one-paragraph offer",
         "id": "vpc",
         "digDeeper": [
+          "which customer segment the offer is for first, and how other segments differ",
           "the job the customer is really trying to get done",
           "the pains they'd pay to avoid, in their own words",
           "how your offer and price compare with what they do now"
@@ -199,6 +205,7 @@
         "artefact": "a problem statement, a shortlist of ideas and a prototype-and-test plan",
         "id": "dt",
         "digDeeper": [
+          "different groups who have this problem, and which to design for first",
           "a real person who has this problem, and a recent moment it hurt",
           "what they've already tried, and why it didn't work",
           "the simplest prototype you could show someone this week"
@@ -207,10 +214,15 @@
     ],
     "outputs": [
       "the result of the method we chose (see the shortlist)",
+      "a customer segment table: each group, what they need, where to reach them, and which one to start with (and why)",
       "a first-offer outline: what you sell, to whom, for roughly how much (marked as a guess until tested)",
       "a cheapest-first-test plan: what to try in the next two weeks and how you'll know it worked"
     ],
-    "repeatable": "light"
+    "repeatable": "light",
+    "testing": [
+      "Push me to test with real potential customers early and often, before I spend much time or money. Suggest the cheapest test that would teach us the most, and help me plan who to ask, what to show them and what to listen for.",
+      "Help me split possible customers into **segments** (groups with different needs, situations or budgets), compare them, and pick one to start with. Say why."
+    ]
   },
   "automate": {
     "name": "Automate a task",
@@ -333,7 +345,10 @@
       "the simplified to-be process",
       "for each step: code, AI, or person, and why"
     ],
-    "repeatable": "full"
+    "repeatable": "full",
+    "testing": [
+      "Before I rely on the new process, help me try it with the people who use its results (colleagues, customers or myself on a real week), and plan what to check so we know it works."
+    ]
   },
   "customers": {
     "name": "Win and support customers",
@@ -471,6 +486,7 @@
         "artefact": "a journey map table with one row per stage",
         "id": "journey",
         "digDeeper": [
+          "how the journey differs between your main customer segments",
           "where people first hear about you, really",
           "where they hesitate or drop out",
           "what makes someone come back or recommend you"
@@ -516,10 +532,15 @@
     ],
     "outputs": [
       "a customer profile",
+      "a customer segment table: each group, what they need, where to reach them, and which one to start with (and why)",
       "the result of the method we chose (see the shortlist)",
       "a message and channel plan: what to say, where, and how often",
       "a starter FAQ with the 5–10 questions customers are most likely to ask"
     ],
-    "repeatable": "light"
+    "repeatable": "light",
+    "testing": [
+      "Push me to talk to real customers and test ideas with them early and often: short conversations, small experiments, and watching what people do rather than only what they say.",
+      "Help me split customers into **segments** (groups with different needs, situations or budgets), and decide which one to focus on first. Say why."
+    ]
   }
 }

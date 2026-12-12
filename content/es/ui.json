@@ -26,7 +26,27 @@
       "Los expertos trabajan distinto. Hacen que la IA **los entreviste primero**, con un método probado, y piden resultados que pueden revisar y reutilizar.",
       "En unos 10 minutos, esta guía te ayuda a crear **una instrucción poderosa** para tu propio objetivo. La pegas en ChatGPT, Claude o Gemini (el que tengas; la versión gratuita sirve) y la IA se encarga desde ahí."
     ],
-    "savedLink": "Tus instrucciones guardadas ({n})"
+    "savedLink": "Tus instrucciones guardadas ({n})",
+    "how": {
+      "title": "Cómo funciona",
+      "steps": [
+        {
+          "icon": "tap",
+          "title": "Responde unas preguntas",
+          "text": "Toques y frases cortas, unos 10 minutos"
+        },
+        {
+          "icon": "copy",
+          "title": "Copia una instrucción",
+          "text": "Lleva dentro el método experto"
+        },
+        {
+          "icon": "chat",
+          "title": "Tu IA te entrevista",
+          "text": "Una pregunta a la vez, en ChatGPT, Claude o Gemini"
+        }
+      ]
+    }
   },
   "path": {
     "title": "¿Qué quieres hacer?",
@@ -74,7 +94,7 @@
     "title": "¿Cómo debería trabajar contigo la IA?",
     "question": "¿Qué método debería usar la IA?",
     "auto": "Que la IA elija por mí",
-    "autoText": "Recomendado. Hace algunas preguntas, elige uno de estos y explica por qué.",
+    "autoText": "Hace algunas preguntas, elige uno de estos y explica por qué.",
     "other": "Otro método",
     "otherPlaceholder": "Nombre del método",
     "lessons": [
@@ -206,6 +226,41 @@
         ]
       },
       "tip": "Una pregunta a la vez, con opciones. Responde con una letra, varias letras o tus propias palabras. Di **más a fondo** para preguntas más precisas, o **suficiente** para seguir adelante."
+    },
+    "journey": {
+      "title": "Tu conversación, paso a paso",
+      "stages": [
+        {
+          "icon": "method",
+          "title": "Elegir un método",
+          "text": "La IA revisa que el método encaje o sugiere uno mejor"
+        },
+        {
+          "icon": "interview",
+          "title": "Entrevista",
+          "text": "Una pregunta a la vez, con opciones para elegir"
+        },
+        {
+          "icon": "result",
+          "title": "Construir el resultado",
+          "text": "Tablas y listas, con las suposiciones marcadas"
+        },
+        {
+          "icon": "where",
+          "title": "Dónde construir después",
+          "text": "Quedarte en el chat o pasar a una herramienta que construye"
+        },
+        {
+          "icon": "brief",
+          "title": "Resumen para continuar",
+          "text": "Guárdalo para seguir más adelante"
+        },
+        {
+          "icon": "better",
+          "title": "Una instrucción mejor",
+          "text": "Pégala aquí para la próxima vez"
+        }
+      ]
     }
   },
   "done": {

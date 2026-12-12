@@ -23,7 +23,27 @@
       "Experts work differently. They get the AI to **interview them first**, using a proven method, and ask for results they can check and reuse.",
       "In about 10 minutes, this guide helps you build **one powerful prompt** for your own goal. You paste it into ChatGPT, Claude or Gemini (whichever you have, free is fine) and the AI takes it from there."
     ],
-    "savedLink": "Your saved prompts ({n})"
+    "savedLink": "Your saved prompts ({n})",
+    "how": {
+      "title": "How it works",
+      "steps": [
+        {
+          "icon": "tap",
+          "title": "Answer a few questions",
+          "text": "Taps and short sentences, about 10 minutes"
+        },
+        {
+          "icon": "copy",
+          "title": "Copy one prompt",
+          "text": "It carries the expert method"
+        },
+        {
+          "icon": "chat",
+          "title": "Your AI interviews you",
+          "text": "One question at a time, in ChatGPT, Claude or Gemini"
+        }
+      ]
+    }
   },
   "path": {
     "title": "What do you want to do?",
@@ -71,7 +91,7 @@
     "title": "How should the AI work with you?",
     "question": "Which method should the AI use?",
     "auto": "Let the AI choose for me",
-    "autoText": "Recommended. It asks a few questions, picks one of these and explains why.",
+    "autoText": "It asks a few questions, picks one of these and explains why.",
     "other": "Another method",
     "otherPlaceholder": "Name of the method",
     "lessons": [
@@ -203,6 +223,41 @@
         ]
       },
       "tip": "One question at a time, with options to tap. Answer with a letter, several letters or your own words. Say **go deeper** for sharper questions, or **that's enough** to move on."
+    },
+    "journey": {
+      "title": "Your conversation, step by step",
+      "stages": [
+        {
+          "icon": "method",
+          "title": "Choose a method",
+          "text": "The AI checks the method fits, or suggests a better one"
+        },
+        {
+          "icon": "interview",
+          "title": "Interview",
+          "text": "One question at a time, with options to tap"
+        },
+        {
+          "icon": "result",
+          "title": "Build the result",
+          "text": "Tables and checklists, guesses marked"
+        },
+        {
+          "icon": "where",
+          "title": "Where to build next",
+          "text": "Stay in chat, or move to a tool that builds"
+        },
+        {
+          "icon": "brief",
+          "title": "Hand-off brief",
+          "text": "Save it to carry on later"
+        },
+        {
+          "icon": "better",
+          "title": "A better prompt",
+          "text": "Paste it back here for next time"
+        }
+      ]
     }
   },
   "done": {

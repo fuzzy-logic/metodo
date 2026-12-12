@@ -1,5 +1,6 @@
 // Método wizard. Plain ES module, no framework, no network calls except loading its own content files.
 import { renderPrompt, parseUpdate, suggestMethod } from '/src/render.mjs';
+import { icon } from '/icons.js';
 
 const LS = { lang: 'metodo.lang', draft: 'metodo.draft', saved: 'metodo.saved', lessons: 'metodo.lessons' };
 const store = {
@@ -132,7 +133,7 @@ function lessonBlock(step, extra = {}, open = false) {
     const l = C.ui.lessons[id];
     const ex = l.example ? `<table class="example-table"><thead><tr>${l.example.head.map((h) => `<th scope="col">${md(h)}</th>`).join('')}</tr></thead>
       <tbody>${l.example.rows.map((r) => `<tr>${r.map((c) => `<td>${md(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>` : '';
-    return `<details class="lesson"${open ? ' open' : ''} data-lesson="${id}"><summary>${esc(C.ui.why)}: ${esc(l.title)}</summary>
+    return `<details class="lesson"${open ? ' open' : ''} data-lesson="${id}"><summary>${icon(id, 'icon lesson-icon')}<span>${esc(C.ui.why)}: ${esc(l.title)}</span></summary>
       <p>${md(l.short)}</p>${extra[id] || ''}
       <details class="more"><summary>${esc(C.ui.learnMore)}</summary><ul>${l.more.map((m) => `<li>${md(m)}</li>`).join('')}</ul>${ex}</details>
     </details>`;
@@ -158,23 +159,25 @@ function fieldStep(key, required = false) {
 const views = {
   welcome() {
     const u = C.ui.welcome; const n = allSaved().length;
-    return `<h1>${esc(u.title)}</h1>${u.body.map((p) => `<p>${md(p)}</p>`).join('')}
+    const how = `<section class="how" aria-label="${esc(u.how.title)}"><h2 class="sr-only">${esc(u.how.title)}</h2><ol>${u.how.steps.map((st, i) =>
+      `<li><span class="how-icon">${icon(st.icon, 'icon big')}</span><strong>${esc(st.title)}</strong><small>${esc(st.text)}</small></li>${i < u.how.steps.length - 1 ? `<li class="how-arrow" aria-hidden="true">${icon('arrow')}</li>` : ''}`).join('')}</ol></section>`;
+    return `<h1>${esc(u.title)}</h1>${how}${u.body.map((p) => `<p>${md(p)}</p>`).join('')}
       <p class="muted">${esc(C.ui.privacy)}</p>
       ${n ? `<p><a href="#" data-action="saved">${esc(fill(u.savedLink, { n }))}</a></p>` : ''}`;
   },
   path() {
     const u = C.ui.path;
     return `<h1>${esc(u.title)}</h1><div class="options" role="group">${Object.entries(u.options).map(([k, o]) =>
-      `<button type="button" class="option" data-path="${k}" aria-pressed="${state.answers.path === k}">
-        <strong>${esc(o.title)}</strong><span>${esc(o.text)}</span></button>`).join('')}</div>`;
+      `<button type="button" class="option with-icon" data-path="${k}" aria-pressed="${state.answers.path === k}">
+        <span class="tile">${icon(k, 'icon big')}</span><span class="option-text"><strong>${esc(o.title)}</strong><span>${esc(o.text)}</span></span></button>`).join('')}</div>`;
   },
   // Decision-tree step: one tap per question; the answers pick the suggested method.
   profile() {
     const p = C.paths[state.answers.path]; const u = C.ui.profile; const cur = state.answers.profile || {};
     return `<h1>${esc(u.titles[state.answers.path])}</h1>${p.profile.map((q) => `
       <fieldset class="plain choices taps"><legend class="field strong">${esc(q.question)}</legend>
-      ${q.options.map((o) => `<label class="choice compact"><input type="radio" name="pf-${esc(q.id)}" value="${esc(o.value)}" data-profile="${esc(q.id)}" ${cur[q.id] === o.value ? 'checked' : ''}>
-        <span><strong>${esc(o.label)}</strong><small>${esc(o.text)}</small></span></label>`).join('')}
+      <div class="tap-grid">${q.options.map((o) => `<label class="choice compact tap"><input type="radio" name="pf-${esc(q.id)}" value="${esc(o.value)}" data-profile="${esc(q.id)}" ${cur[q.id] === o.value ? 'checked' : ''}>
+        <span class="tile small">${icon(o.value)}</span><span><strong>${esc(o.label)}</strong><small>${esc(o.text)}</small></span></label>`).join('')}</div>
       </fieldset>`).join('')}
       <p class="muted">${esc(u.why)}</p>`;
   },
@@ -186,13 +189,13 @@ const views = {
     const cur = state.answers.method; const names = p.methods.map((m) => m.name);
     const other = cur !== '' && !names.includes(cur);
     const suggested = suggestMethod(p, state.answers.profile);
-    const choice = (value, title, text, checked, isSuggested) => `<label class="choice"><input type="radio" name="m" value="${esc(value)}" ${checked ? 'checked' : ''}>
-      <span>${isSuggested ? `<em class="badge">${esc(u.suggested)}</em>` : ''}<strong>${esc(title)}</strong>${text ? `<small>${esc(text)}</small>` : ''}</span></label>`;
+    const choice = (value, title, text, checked, isSuggested, ic) => `<label class="choice"><input type="radio" name="m" value="${esc(value)}" ${checked ? 'checked' : ''}>
+      ${ic ? `<span class="tile small">${icon(ic)}</span>` : ''}<span>${isSuggested ? `<em class="badge">${esc(u.suggested)}</em>` : ''}<strong>${esc(title)}</strong>${text ? `<small>${esc(text)}</small>` : ''}</span></label>`;
     return `<h1>${esc(u.title)}</h1>
       <fieldset class="plain choices"><legend class="field strong">${esc(u.question)}</legend>
-      ${choice('', u.auto, u.autoText, cur === '')}
-      ${p.methods.map((m) => choice(m.name, m.name, `${C.parts.fitsWhen}: ${m.fitsWhen}`, cur === m.name, m === suggested)).join('')}
-      ${choice('__other', u.other, '', other)}
+      ${choice('', u.auto, u.autoText, cur === '', false, 'chat')}
+      ${p.methods.map((m) => choice(m.name, m.name, `${C.parts.fitsWhen}: ${m.fitsWhen}`, cur === m.name, m === suggested, m.id)).join('')}
+      ${choice('__other', u.other, '', other, false, 'brief')}
       <input type="text" id="f-method" data-field="method" placeholder="${esc(u.otherPlaceholder)}" aria-label="${esc(u.other)}" value="${other ? esc(cur) : ''}" ${other ? '' : 'hidden'}>
       </fieldset>${lessonBlock('method')}`;
   },
@@ -206,7 +209,7 @@ const views = {
     upsertSaved();
     return `<h1>${esc(u.title)}</h1>
       <pre class="prompt-box" id="finalPrompt" tabindex="0">${esc(currentPrompt())}</pre>
-      <div class="row"><button type="button" class="btn primary" data-action="copy">${esc(u.copy)}</button></div>
+      <div class="row"><button type="button" class="btn primary" data-action="copy">${icon('copy')}<span>${esc(u.copy)}</span></button></div>
       <p class="status" id="copyStatus" role="status"></p>
       ${nextCard()}
       <div class="card"><h2>${esc(u.beforeTitle)}</h2><ol>${u.before.map((b) => `<li>${esc(b)}</li>`).join('')}</ol></div>
@@ -230,8 +233,16 @@ const views = {
 // What happens after pasting: a short sample of the interview, so the prompt doesn't feel like the end.
 function nextCard() {
   const n = C.ui.prompt.next; const ex = n.examples[state.answers.path] || [];
-  return `<div class="card next"><h2>${esc(n.title)}</h2><p>${esc(n.intro)}</p>
-    <ol class="chat">${ex.map(([who, text]) => `<li class="${who}"><span class="who">${esc(n[who])}</span> ${esc(text)}</li>`).join('')}</ol>
+  const j = C.ui.prompt.journey;
+  const journey = `<h3>${esc(j.title)}</h3><ol class="journey">${j.stages.map((st) =>
+    `<li><span class="tile small">${icon(st.icon)}</span><span><strong>${esc(st.title)}</strong><small>${esc(st.text)}</small></span></li>`).join('')}</ol>`;
+  return `<div class="card next"><h2>${esc(n.title)}</h2>${journey}<p>${esc(n.intro)}</p>
+    <ol class="chat">${ex.map(([who, text]) => {
+      // Show lettered options on their own lines, as the AI will.
+      const [q, ...opts] = text.split(/\s+(?=[A-E]\) )/);
+      const list = opts.length ? `<ul class="opts">${opts.map((o) => `<li>${esc(o)}</li>`).join('')}</ul>` : '';
+      return `<li class="${who}"><span class="who">${esc(n[who])}</span> ${esc(q)}${list}</li>`;
+    }).join('')}</ol>
     <p class="tip">${md(n.tip)}</p></div>`;
 }
 
@@ -287,7 +298,7 @@ function render() {
     ${i > 0 ? `<button type="button" class="btn" data-action="back">${esc(u.nav.back)}</button>` : ''}
     ${state.step === 'path' ? '' : `<button type="button" class="btn grow${state.step === 'prompt' ? '' : ' primary'}" data-action="next">${esc(state.step === 'welcome' ? u.nav.start : u.nav.next)}</button>`}
     </div></nav>`;
-  const lessonsToggle = view === 'wizard' && !['welcome', 'path', 'done'].includes(state.step)
+  const lessonsToggle = view === 'wizard' && !['welcome', 'path', 'profile', 'done'].includes(state.step)
     ? `<p><button type="button" class="chip" data-action="lessons">${esc(showLessons ? u.nav.hideLessons : u.nav.showLessons)}</button></p>` : '';
   // Review trigger (Q11): a prefilled GitHub issue naming the step. Carries no answers the learner typed.
   const where = view === 'saved' ? 'saved' : state.step;

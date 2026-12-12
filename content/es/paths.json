@@ -12,22 +12,26 @@
           {
             "value": "digital",
             "label": "Algo digital",
-            "text": "una app, un sitio web o un servicio en línea"
+            "text": "una app, un sitio web o un servicio en línea",
+            "testing": "Es digital, así que probar es barato y rápido: ayúdame a usar pruebas de experiencia de usuario y de usabilidad, como un prototipo en el que se pueda hacer clic o una página sencilla, ver a cinco personas usarlo y medir lo que realmente hacen, antes de construir mucho."
           },
           {
             "value": "physical",
             "label": "Algo físico",
-            "text": "comida, artesanías, productos que haces o revendes"
+            "text": "comida, artesanías, productos que haces o revendes",
+            "testing": "Es físico, así que cada prueba cuesta materiales: ayúdame a probar barato de todos modos, con muestras, degustaciones o pruebas en mano, preventas, un primer lote pequeño o un puesto en una feria, y a usar lo que la gente dice y compra para encontrar el mercado correcto."
           },
           {
             "value": "service",
             "label": "Un servicio que doy yo",
-            "text": "asesorías, diseño, reparaciones, limpieza…"
+            "text": "asesorías, diseño, reparaciones, limpieza…",
+            "testing": "Es un servicio, así que ayúdame a probarlo como un piloto pequeño con unos pocos clientes reales (por ejemplo, con un precio de lanzamiento) y a reunir su opinión antes de fijar mi oferta y precio finales."
           },
           {
             "value": "unsure",
             "label": "Todavía no lo sé",
-            "text": "tengo un problema o una idea, no un producto"
+            "text": "tengo un problema o una idea, no un producto",
+            "testing": "Todavía está tomando forma, así que ayúdame a empezar hablando con personas que tienen el problema, antes de decidir qué crear."
           }
         ]
       },
@@ -117,6 +121,7 @@
         "artefact": "un resumen de oportunidad de una página con el problema, el cliente y los cuatro riesgos",
         "id": "pom",
         "digDeeper": [
+          "qué grupo de personas siente más el problema y con cuál empezar",
           "cómo lidia la gente hoy con el problema, con un ejemplo real y reciente",
           "qué haría que alguien cambie, y cuánto le costaría",
           "la suposición más arriesgada y la forma más barata de probarla esta semana"
@@ -181,6 +186,7 @@
         "artefact": "un lienzo de propuesta de valor en forma de tabla y una oferta en un párrafo",
         "id": "vpc",
         "digDeeper": [
+          "para qué segmento de clientes es la oferta primero y en qué se diferencian los demás",
           "el trabajo que el cliente realmente intenta lograr",
           "las frustraciones que pagaría por evitar, en sus propias palabras",
           "cómo se comparan tu oferta y tu precio con lo que hace ahora"
@@ -199,6 +205,7 @@
         "artefact": "un enunciado del problema, una lista corta de ideas y un plan de prototipo y prueba",
         "id": "dt",
         "digDeeper": [
+          "los distintos grupos que tienen este problema y para cuál diseñar primero",
           "una persona real que tiene este problema y un momento reciente en que le dolió",
           "lo que ya intentó y por qué no funcionó",
           "el prototipo más sencillo que podrías mostrarle a alguien esta semana"
@@ -207,10 +214,15 @@
     ],
     "outputs": [
       "el resultado del método que elegimos (ver la lista)",
+      "una tabla de segmentos de clientes: cada grupo, lo que necesita, dónde encontrarlo y con cuál empezar (y por qué)",
       "un esbozo de la primera oferta: qué vendes, a quién y más o menos a qué precio (marcado como suposición hasta probarlo)",
       "un plan con la prueba más barata primero: qué probar en las próximas dos semanas y cómo sabrás si funcionó"
     ],
-    "repeatable": "light"
+    "repeatable": "light",
+    "testing": [
+      "Empújame a probar con posibles clientes reales pronto y seguido, antes de gastar mucho tiempo o dinero. Sugiere la prueba más barata que nos enseñe más, y ayúdame a planear a quién preguntar, qué mostrarles y qué escuchar.",
+      "Ayúdame a dividir a los posibles clientes en **segmentos** (grupos con necesidades, situaciones o presupuestos distintos), compararlos y elegir uno para empezar. Explica por qué."
+    ]
   },
   "automate": {
     "name": "Automatizar una tarea",
@@ -333,7 +345,10 @@
       "el proceso deseado, simplificado",
       "para cada paso: código, IA o una persona, y por qué"
     ],
-    "repeatable": "full"
+    "repeatable": "full",
+    "testing": [
+      "Antes de depender del proceso nuevo, ayúdame a probarlo con las personas que usan sus resultados (colegas, clientes o yo mismo en una semana real), y a planear qué revisar para saber que funciona."
+    ]
   },
   "customers": {
     "name": "Conseguir y atender clientes",
@@ -471,6 +486,7 @@
         "artefact": "una tabla del recorrido con una fila por etapa",
         "id": "journey",
         "digDeeper": [
+          "en qué cambia el recorrido entre tus principales segmentos de clientes",
           "dónde se enteran de ti por primera vez, de verdad",
           "dónde dudan o se van",
           "qué hace que alguien vuelva o te recomiende"
@@ -516,10 +532,15 @@
     ],
     "outputs": [
       "un perfil del cliente",
+      "una tabla de segmentos de clientes: cada grupo, lo que necesita, dónde encontrarlo y con cuál empezar (y por qué)",
       "el resultado del método que elegimos (ver la lista)",
       "un plan de mensajes y canales: qué decir, dónde y con qué frecuencia",
       "unas preguntas frecuentes iniciales con las 5 a 10 preguntas que más probablemente harán los clientes"
     ],
-    "repeatable": "light"
+    "repeatable": "light",
+    "testing": [
+      "Empújame a hablar con clientes reales y a probar ideas con ellos pronto y seguido: conversaciones cortas, experimentos pequeños, y fijarse en lo que la gente hace y no solo en lo que dice.",
+      "Ayúdame a dividir a los clientes en **segmentos** (grupos con necesidades, situaciones o presupuestos distintos) y a decidir en cuál enfocarme primero. Explica por qué."
+    ]
   }
 }

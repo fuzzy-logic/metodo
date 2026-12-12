@@ -22,6 +22,16 @@ function profileSection(path, profile, parts) {
   return lines.length ? `\n# ${parts.profileHeading}\n${lines.join('\n')}\n` : '';
 }
 
+// Customer and user testing (and segmentation) for this path, sharpened by the tap answers.
+function testingSection(path, profile, parts) {
+  const lines = [...(path.testing || [])];
+  for (const q of path.profile || []) {
+    const opt = q.options.find((o) => o.value === profile?.[q.id]);
+    if (opt?.testing) lines.push(opt.testing);
+  }
+  return lines.length ? `## ${parts.testingHeading}\n${lines.map((x) => `- ${x}`).join('\n')}\n` : '';
+}
+
 /** The method Método suggests for these tap answers (first matching rule), or null. */
 export function suggestMethod(path, profile) {
   for (const rule of path?.suggest || []) {
@@ -51,6 +61,7 @@ export function renderPrompt(content, answers) {
     language: parts.language,
     goal: (answers.goal || '').trim() || parts.notSure,
     profile: profileSection(path, answers.profile, parts),
+    testing: testingSection(path, answers.profile, parts),
     have: (answers.have || '').trim() || parts.notSure,
     wanted: (answers.wanted || '').trim() || parts.notSure,
     methodPreference: answers.method?.trim() || parts.noMethod,
