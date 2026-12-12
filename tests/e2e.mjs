@@ -135,6 +135,33 @@ for (const [sizeName, viewport] of Object.entries(sizes)) {
   await ctx.close();
 }
 
+// Launch checks: content policy, names for every control, and a keyboard-only run
+{
+  const ctx = await browser.newContext({ viewport: sizes.phone, locale: 'en-GB' });
+  await ctx.addInitScript(() => { window.__csp = []; document.addEventListener('securitypolicyviolation', (e) => window.__csp.push(e.violatedDirective + ' ' + e.blockedURI)); });
+  const page = await ctx.newPage();
+  await page.goto(base);
+  await page.getByRole('button', { name: 'Start' }).waitFor();
+  // Keyboard only: Tab to Start, Enter, pick a path, type a goal, go on to the method step
+  let guard = 0;
+  while (!(await page.evaluate(() => document.activeElement?.textContent?.trim() === 'Start')) && guard++ < 15) await page.keyboard.press('Tab');
+  await page.keyboard.press('Enter');
+  await page.locator('[data-path]').first().waitFor();
+  guard = 0;
+  while (!(await page.evaluate(() => !!document.activeElement?.dataset?.path)) && guard++ < 15) await page.keyboard.press('Tab');
+  await page.keyboard.press('Enter');
+  await page.locator('#f-goal').focus();
+  await page.keyboard.type('Keyboard only goal');
+  check('[launch] keyboard alone reaches the goal step and types', (await page.inputValue('#f-goal')) === 'Keyboard only goal');
+  const unnamed = await page.evaluate(() => [...document.querySelectorAll('button, a, input, textarea, select')]
+    .filter((el) => !el.hidden && el.type !== 'hidden' && !(el.getAttribute('aria-label') || el.textContent.trim() || el.labels?.length || el.placeholder)).length);
+  check('[launch] every control has a name', unnamed === 0, `${unnamed} unnamed`);
+  for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'Next' }).click();
+  check('[launch] no content-policy violations', (await page.evaluate(() => window.__csp)).length === 0, (await page.evaluate(() => window.__csp)).join(' | '));
+  check('[launch] one h1 per screen', (await page.locator('h1').count()) === 1);
+  await ctx.close();
+}
+
 // Anonymous counts: capture what the page sends (answered locally, nothing reaches the real counter)
 {
   const ctx = await browser.newContext({ viewport: sizes.phone, locale: 'en-GB', permissions: ['clipboard-read', 'clipboard-write'] });

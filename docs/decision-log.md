@@ -23,3 +23,6 @@ This page lists every product decision for the course, newest last, with the rea
 | DEC-017 | 2026-12-12 | Every prompt opens with method selection from a path shortlist, explained, and confirmed by the learner | A goal deserves a suitable method (e.g. a digital product → product operating model) (Q17) | — |
 | DEC-018 | 2026-12-12 | Name: **Método** (same word in EN and ES); repo fuzzy-logic/metodo; site metodo-ai.netlify.app | Bilingual by nature, the method is the centre | — |
 | DEC-019 | 2026-12-12 | Spanish published in the language toggle before native review | Gawain: low risk; a native review is still welcome and can be applied any time (docs/spanish-review.md). Replaces the 'review before launch' part of Q10 | — |
+| DEC-020 | 2026-12-12 | Anonymous counts: one empty blob per event, private view via `npm run stats`; no public stats page | Q9 measure with no personal data and no new secret | — |
+| DEC-021 | 2026-12-12 | "Report a broken step" opens a prefilled GitHub issue (step, language, path only) | Q11 review trigger. Known cost: needs a GitHub account | — |
+| DEC-022 | 2026-12-12 | Launch: strict content-security policy, sharing tags, 404 page, README | Phase 6 | — |

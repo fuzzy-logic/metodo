@@ -142,6 +142,8 @@ Every meta-prompt ends with the **where to build next** step (lesson 8): the AI 
 
 ## 7. Build phases
 
+**Status, 2026-12-12:** all phases done and live. Still open: a native-speaker review of the Spanish (published early, DEC-019), the five-person test, and re-testing the latest prompt fixes in the three real AI tools.
+
 | Phase | What | Done when |
 |---|---|---|
 | 0. Setup | `~/Agents/ai-course`, git, public repo `fuzzy-logic/<name>`, Netlify site | Empty page deployed |
