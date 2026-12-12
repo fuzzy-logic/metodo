@@ -38,7 +38,14 @@ p { margin: .6rem 0; }
 .muted { color: var(--muted); font-size: .92rem; }
 .progress { font-size: .85rem; color: var(--muted); margin-bottom: .25rem; }
 .bar { height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; margin-bottom: 1rem; }
-.bar > i { display:block; height:100%; background: var(--accent); transition: width .25s ease; }
+progress.bar { display: block; width: 100%; appearance: none; -webkit-appearance: none; border: 0; }
+progress.bar::-webkit-progress-bar { background: var(--line); border-radius: 99px; }
+progress.bar::-webkit-progress-value { background: var(--accent); border-radius: 99px; transition: width .25s ease; }
+progress.bar::-moz-progress-bar { background: var(--accent); border-radius: 99px; }
+fieldset.plain { border: 0; padding: 0; margin: 0; }
+.strong { font-weight: 600; }
+h2.spaced { margin-top: 1rem; }
+.btn.grow { flex: 1; }
 
 .lesson { background: var(--soft); border-radius: var(--radius); padding: .9rem 1rem; margin: 0 0 1.25rem; }
 .lesson summary { cursor: pointer; font-weight: 600; font-size: .95rem; min-height: 32px; }
@@ -109,3 +116,4 @@ table.tools th, table.tools td { text-align: left; vertical-align: top; padding:
 
 .report { font-size: .85rem; margin: 1rem 0 0; }
 .report a { color: var(--muted); }
+.notfound { max-width: 40rem; margin: 0 auto; padding: 2rem 1rem; }

@@ -174,7 +174,7 @@ const views = {
       `<li><strong>${esc(m.name)}</strong><span>${esc(C.parts.fitsWhen)}: ${esc(m.fitsWhen)}</span></li>`).join('')}</ul>`;
     const has = !!state.answers.method;
     return `<h1>${esc(u.title)}</h1>${lessonBlock('method', { l3: list })}
-      <fieldset style="border:0;padding:0;margin:0"><legend class="field" style="font-weight:600">${esc(u.question)}</legend>
+      <fieldset class="plain"><legend class="field strong">${esc(u.question)}</legend>
       <label class="radio"><input type="radio" name="m" value="no" ${has ? '' : 'checked'}> <span>${esc(u.no)}</span></label>
       <label class="radio"><input type="radio" name="m" value="yes" ${has ? 'checked' : ''}> <span>${esc(u.yes)}</span></label>
       <input type="text" id="f-method" data-field="method" placeholder="${esc(u.yesPlaceholder)}" value="${esc(state.answers.method)}" ${has ? '' : 'hidden'} list="method-names">
@@ -202,7 +202,7 @@ const views = {
     const table = `<table class="tools"><tbody>${t.categories.map((c) =>
       `<tr><th scope="row">${esc(c.name)}</th><td>${esc(c.bestFor)}<br><span class="muted">${esc(c.examples.join(', '))}</span></td></tr>`).join('')}</tbody></table>
       <p class="muted">${esc(fill(u.toolsChecked, { date: t.checked }))}</p>`;
-    return `<h1>${esc(u.title)}</h1>${lessonBlock('done', { l8: `<h2 style="margin-top:1rem">${esc(u.toolsTitle)}</h2>${table}` })}
+    return `<h1>${esc(u.title)}</h1>${lessonBlock('done', { l8: `<h2 class="spaced">${esc(u.toolsTitle)}</h2>${table}` })}
       <p>${md(u.reuse)}</p>
       <div class="row"><button type="button" class="btn primary" data-action="another">${esc(u.another)}</button>
       <button type="button" class="btn" data-action="saved">${esc(u.seeSaved)}</button></div>`;
@@ -240,13 +240,13 @@ function render() {
   if (view === 'saved') html = savedView();
   else {
     const progress = i > 0 ? `<div class="progress">${esc(fill(u.nav.step, { n: i, total: list.length - 1 }))}</div>
-      <div class="bar"><i style="width:${Math.round((i / (list.length - 1)) * 100)}%"></i></div>` : '';
+      <progress class="bar" max="${list.length - 1}" value="${i}"></progress>` : '';
     html = progress + views[state.step]();
   }
   // Bottom navigation
   const navHtml = view === 'saved' || state.step === 'done' ? '' : `<nav class="navbar" aria-label="Steps"><div class="navbar-inner">
     ${i > 0 ? `<button type="button" class="btn" data-action="back">${esc(u.nav.back)}</button>` : ''}
-    ${state.step === 'path' ? '' : `<button type="button" class="btn${state.step === 'prompt' ? '' : ' primary'}" style="flex:1" data-action="next">${esc(state.step === 'welcome' ? u.nav.start : u.nav.next)}</button>`}
+    ${state.step === 'path' ? '' : `<button type="button" class="btn grow${state.step === 'prompt' ? '' : ' primary'}" data-action="next">${esc(state.step === 'welcome' ? u.nav.start : u.nav.next)}</button>`}
     </div></nav>`;
   const lessonsToggle = view === 'wizard' && !['welcome', 'path', 'done'].includes(state.step)
     ? `<p><button type="button" class="chip" data-action="lessons">${esc(showLessons ? u.nav.hideLessons : u.nav.showLessons)}</button></p>` : '';
