@@ -1,10 +1,10 @@
 # Spanish review pack
 
-Método's Spanish version was drafted with AI and is waiting for a native speaker to review it before it goes public. This page is for that reviewer. It tells you how to see the Spanish site, what the text is meant to sound like, and which word choices most need your judgement.
+Método's Spanish version was drafted with AI and is already public (see DEC-019). A native speaker's review is still welcome. This page is for that reviewer. It tells you how to see the Spanish site, what the text is meant to sound like, and which word choices most need your judgement.
 
 ## How to see it
 
-Open **https://metodo-ai.netlify.app/?review** on your phone. The `?review` part unlocks the Spanish version for that browser tab; without it, visitors still see English. A strip at the top says "Vista previa para revisión" so you know you're in the preview.
+Open **https://metodo-ai.netlify.app** on your phone and tap **Español** at the top. A phone set to Spanish opens in Spanish straight away.
 
 Walk through all three paths (Empezar un negocio, Automatizar una tarea, Conseguir y atender clientes), open each "Saber más", and read the finished prompt on the last steps. The prompt is what learners paste into ChatGPT, Claude or Gemini, so it matters as much as the screens.
 
@@ -43,10 +43,9 @@ Otherwise, notes in any form (comments on screenshots, a list in an email) are f
 
 1. Apply the corrections in `content/es/`.
 2. Run `npm test`: it checks that Spanish has every piece the English has and that the prompt renders with no English left in it.
-3. In `content/languages.json`, move `"es"` from `review` to `available`. That publishes Spanish for everyone.
-4. Deploy.
+3. Deploy.
 
 Page metadata
-- Status: waiting for a reviewer (not yet named)
+- Status: public since 2026-12-12; review welcome (reviewer not yet named)
 - Drafted: 2026-12-12, AI translation of the approved English
 - Model check: 3 Spanish cases run through a local model with a simulated learner; all answered in Spanish and chose the expected method (tests/local-runs/es/)
