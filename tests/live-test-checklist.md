@@ -34,4 +34,11 @@ This page is the checklist for the Phase 1 "done when" test. Each test prompt is
 
 | Date | Tool / plan | Case | Failed checks | Notes |
 |---|---|---|---|---|
-| | | | | |
+| 2026-12-12 | ChatGPT (logged out, free) | b3 | — | Pass |
+| 2026-12-12 | ChatGPT (logged out, free) | a1 | 7~, 10~, 13~ | Interview too long (7 Qs in SIPOC); claimed it "tested" the script, unverifiable |
+| 2026-12-12 | Claude (incognito, Fable 5.2) | b3 | — | Pass |
+| 2026-12-12 | Claude (incognito, Fable 5.2) | a1 | 10~ | Script before sample data; said plainly it can't run code |
+| 2026-12-12 | Gemini (temporary, Work) | b3 | — | Pass |
+| 2026-12-12 | Gemini (temporary, Work) | a1 | 14 N | Said a coding agent keeps PDFs on your machine (false) |
+
+Details: `tests/live-runs/2026-12-12-*.md`. Not yet run live: b1, b2, b4, a2, c1, c2 (covered only by the local check).

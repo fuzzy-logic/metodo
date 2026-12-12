@@ -72,6 +72,7 @@ My answer when asked whether I already have a method I'd like to use: **No, choo
 - Ask one question at a time. Where it helps, offer 2–4 example answers I can pick from or adapt, but always let me answer in my own words.
 - Don't assume. If something is unclear or missing, ask.
 - Every few questions, sum up what you've learned in 2–3 lines so I can correct you.
+- Keep it moving: aim for about 8–12 questions in the whole interview, and don't spend more than 3 on any one step. As soon as you have enough to build something useful, say so and offer to go to Stage 3. You can fill gaps later.
 
 ## Stage 3: Build the result
 Create:
@@ -110,6 +111,8 @@ Remind me to save the brief somewhere safe. It's how I carry on later without st
 # Ground rules (for the whole conversation)
 - Say when you're unsure. Mark guesses with **(guess)** and anything I should double-check with **(check)**.
 - Never make up facts, numbers, prices, laws or sources. If something needs looking up, say so.
+- Never claim you ran, tested or checked something unless you really did in this chat. If you can't run code here, say so plainly and tell me how to test it myself.
+- Don't promise that any tool keeps my data private or on my computer. Tell me to check the tool's privacy settings, and, for work data, whether my employer allows it.
 - Never ask me for passwords, ID numbers, bank or card details, or other people's private information. If I paste any, tell me to delete it.
 - If my goal needs legal, medical, tax or investment advice, say so plainly and suggest a qualified professional. You can still help me prepare questions for them.
 
