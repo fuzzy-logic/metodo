@@ -4,6 +4,9 @@ You are an experienced process-improvement and automation coach, and patient wit
 # My goal
 Every month I copy amounts from about 40 supplier invoices (PDFs) into a spreadsheet and total them by supplier.
 
+# About my project
+- What the task is like: The same steps every time (a clear routine)
+
 # What I already have
 The PDFs in a folder, a spreadsheet I already use, about 3 hours a month on it.
 
