@@ -208,13 +208,16 @@ const views = {
     const u = C.ui.prompt;
     upsertSaved();
     return `<h1>${esc(u.title)}</h1>
-      <pre class="prompt-box" id="finalPrompt" tabindex="0">${esc(currentPrompt())}</pre>
-      <div class="row"><button type="button" class="btn primary" data-action="copy">${icon('copy')}<span>${esc(u.copy)}</span></button></div>
-      <p class="status" id="copyStatus" role="status"></p>
-      ${nextCard()}
+      <div class="handoff">
+        <div class="handoff-step"><span class="num" aria-hidden="true">1</span>
+          <button type="button" class="btn primary grow" data-action="copy">${icon('copy')}<span>${esc(u.copy)}</span></button></div>
+        <p class="status" id="copyStatus" role="status"></p>
+        <div class="handoff-step"><span class="num" aria-hidden="true">2</span><p class="strong">${esc(u.openIntro)}</p></div>
+        <div class="ai-links">${u.tools.map((t) => `<a class="btn ai" href="${esc(t.url)}" target="_blank" rel="noopener" data-open="1">${icon('chat')}<span>${esc(t.name)}</span></a>`).join('')}</div>
+      </div>
       <div class="card"><h2>${esc(u.beforeTitle)}</h2><ol>${u.before.map((b) => `<li>${esc(b)}</li>`).join('')}</ol></div>
-      <p>${esc(u.openIntro)}</p>
-      <div class="row">${u.tools.map((t) => `<a class="btn" href="${esc(t.url)}" target="_blank" rel="noopener" data-open="1">${esc(t.name)}</a>`).join('')}</div>
+      <pre class="prompt-box" id="finalPrompt" tabindex="0">${esc(currentPrompt())}</pre>
+      ${nextCard()}
       ${lessonBlock('prompt')}`;
   },
   done() {

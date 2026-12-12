@@ -125,7 +125,7 @@
     "copy": "Copy prompt",
     "copied": "Copied! Now paste it into a new chat and press send.",
     "copyFailed": "Couldn't copy automatically. Select the text above and copy it.",
-    "openIntro": "Copy it, then open your AI:",
+    "openIntro": "Paste it into your AI:",
     "beforeTitle": "Before you paste",
     "before": [
       "Don't paste passwords, ID numbers or bank details, ever.",

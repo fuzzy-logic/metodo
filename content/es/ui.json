@@ -128,7 +128,7 @@
     "copy": "Copiar instrucción",
     "copied": "¡Copiada! Ahora pégala en un chat nuevo y envíala.",
     "copyFailed": "No se pudo copiar automáticamente. Selecciona el texto de arriba y cópialo.",
-    "openIntro": "Cópiala y luego abre tu IA:",
+    "openIntro": "Pégala en tu IA:",
     "beforeTitle": "Antes de pegar",
     "before": [
       "Nunca pegues contraseñas, números de identificación ni datos bancarios.",

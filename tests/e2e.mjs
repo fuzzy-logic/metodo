@@ -100,6 +100,10 @@ for (const [sizeName, viewport] of Object.entries(sizes)) {
     check(`${tag} copy puts prompt on clipboard`, clip === prompt);
     check(`${tag} example interview shown`, (await page.locator('.next .chat > li').count()) === 5 && (await page.locator('.next .chat .opts li').count()) >= 8);
     check(`${tag} three AI links`, (await page.locator('a[data-open]').count()) === 3);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    const linkBox = await page.locator('a[data-open]').first().boundingBox();
+    const vh = page.viewportSize().height;
+    check(`${tag} copy and AI links above the fold`, linkBox && linkBox.y + linkBox.height < vh - 90, linkBox && `${Math.round(linkBox.y)}/${vh}`);
 
     // No sideways scrolling on any step we visited last
     check(`${tag} no horizontal overflow`, !(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)));

@@ -192,3 +192,14 @@ table.tools th, table.tools td { text-align: left; vertical-align: top; padding:
 .option.with-icon .option-text > span { display: block; color: var(--muted); }
 .option.with-icon .tile { color: var(--accent); }
 .option[aria-pressed="true"].with-icon .tile { color: var(--accent-ink); }
+
+.handoff { border: 2px solid var(--accent); border-radius: var(--radius); padding: 1rem; margin: 0 0 1.25rem; background: var(--card); display: grid; gap: .6rem; }
+.handoff-step { display: flex; align-items: center; gap: .75rem; }
+.handoff-step p { margin: 0; }
+.handoff .num { flex: none; width: 2rem; height: 2rem; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-weight: 700; }
+.handoff .status { margin: 0; min-height: 0; }
+.handoff .status:empty { display: none; }
+.ai-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; padding-left: 2.75rem; }
+.ai-links .btn.ai { display: flex; flex-direction: column; align-items: center; gap: .25rem; padding: .7rem .25rem; font-weight: 600; text-align: center; }
+.ai-links .btn.ai .icon { color: var(--accent); }
+.prompt-box { max-height: 14rem; overflow: auto; }
