@@ -113,6 +113,8 @@ for (const [sizeName, viewport] of Object.entries(sizes)) {
   const errors = []; page.on('pageerror', (e) => errors.push(e.message));
   const tag = `[${sizeName} es-review]`;
   await page.goto(base + '/?review');
+  await page.getByRole('button', { name: 'Empezar' }).waitFor();
+  await page.locator('#banner').waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});
   check(`${tag} Spanish shown with review note`, await page.getByRole('button', { name: 'Empezar' }).isVisible() && await page.locator('#banner').isVisible());
   await page.getByRole('button', { name: 'Empezar' }).click();
   await page.locator('[data-path="automate"]').click();
@@ -129,6 +131,8 @@ for (const [sizeName, viewport] of Object.entries(sizes)) {
   const ctx2 = await browser.newContext({ viewport, locale: 'es-MX' });
   const p2 = await ctx2.newPage();
   await p2.goto(base);
+  await p2.getByRole('button', { name: 'Start' }).waitFor();
+  await p2.locator('#banner').waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});
   check(`[${sizeName} es-public] Spanish hidden without review link`, await p2.getByRole('button', { name: 'Start' }).isVisible() && await p2.locator('#banner').isVisible());
   await ctx2.close();
 }
