@@ -1,5 +1,5 @@
 {
-  "_about": "All wizard text for one language. Lessons are first drafts; Phase 3 polishes them.",
+  "_about": "All wizard text for one language. English is the source for translations.",
   "langName": "English",
   "switchTo": "Español",
   "switchLabel": "Cambiar a español",
@@ -342,5 +342,8 @@
         "Try the same prompt in a different AI. Comparing answers is one of the best ways to spot guesses."
       ]
     }
-  }
+  },
+  "exampleLabel": "Example",
+  "useExample": "Use this",
+  "reviewBanner": "Review preview: this translation is not published yet."
 }

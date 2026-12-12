@@ -32,7 +32,9 @@ function steps() {
   return s;
 }
 
+const cache = {};
 async function loadContent(l) {
+  if (cache[l]) return cache[l];
   const get = async (f) => {
     const r = await fetch(`/content/${l}/${f}`);
     if (!r.ok) throw new Error(`${l}/${f}`);
@@ -40,15 +42,21 @@ async function loadContent(l) {
   };
   const [ui, template, paths, tools, parts] = await Promise.all(
     ['ui.json', 'template.md', 'paths.json', 'tools.json', 'prompt-parts.json'].map(get));
-  return { ui, template, paths, tools, parts };
+  return (cache[l] = { ui, template, paths, tools, parts });
 }
 
-let available = null;
+// Languages: 'available' are public; 'review' languages open only with ?review in the address
+// (kept for this browser tab), so a reviewer can check a translation on the live site before launch.
+let available = null; let inReview = [];
 async function setLang(l) {
   lang = l;
   store.set(LS.lang, l);
   if (!available) {
-    try { available = (await (await fetch('/content/languages.json')).json()).available; } catch { available = ['en']; }
+    let cfg = { available: ['en'], review: [] };
+    try { cfg = await (await fetch('/content/languages.json')).json(); } catch {}
+    if (new URLSearchParams(location.search).has('review')) sessionStorage.setItem('metodo.review', '1');
+    inReview = sessionStorage.getItem('metodo.review') ? (cfg.review || []) : [];
+    available = [...cfg.available, ...inReview];
   }
   const use = available.includes(l) ? l : 'en';
   C = await loadContent(use);
@@ -59,8 +67,9 @@ async function setLang(l) {
   btn.textContent = other === 'es' ? 'Español' : 'English';
   btn.setAttribute('aria-label', other === 'es' ? 'Cambiar a español' : 'Switch to English');
   btn.onclick = () => setLang(other);
-  $('#banner').hidden = !fellBack;
-  $('#banner').textContent = fellBack ? C.ui.spanishSoon : '';
+  const reviewing = inReview.includes(use);
+  $('#banner').hidden = !fellBack && !reviewing;
+  $('#banner').textContent = fellBack ? C.ui.spanishSoon : reviewing ? C.ui.reviewBanner : '';
   $('#footer').textContent = C.ui.footer;
   render();
 }
@@ -115,7 +124,7 @@ function lessonBlock(step, extra = {}) {
 function exampleLine(key) {
   const ex = C.ui[key].examples?.[state.answers.path];
   if (!ex) return '';
-  return `<p class="example">${lang === 'es' ? 'Ejemplo' : 'Example'}: “${esc(ex)}” <button type="button" data-use-example="${key}">${lang === 'es' ? 'Usar' : 'Use this'}</button></p>`;
+  return `<p class="example">${esc(C.ui.exampleLabel)}: “${esc(ex)}” <button type="button" data-use-example="${key}">${esc(C.ui.useExample)}</button></p>`;
 }
 
 function fieldStep(key, required = false) {
@@ -299,7 +308,9 @@ document.addEventListener('click', async (e) => {
     const entry = allSaved().find((x) => x.id === id);
     const act = t.dataset.saved;
     if (act === 'copy') {
-      const ok = await copyText(renderPrompt(C, entry.answers));
+      // A saved prompt is copied in the language it was made in, if that language is open here.
+      const src = available.includes(entry.lang) ? await loadContent(entry.lang) : C;
+      const ok = await copyText(renderPrompt(src, entry.answers));
       item.querySelector('.status').textContent = ok ? C.ui.prompt.copied : C.ui.prompt.copyFailed;
     } else if (act === 'edit') {
       state = { step: 'goal', answers: { ...blank(), ...entry.answers }, editingId: id };
