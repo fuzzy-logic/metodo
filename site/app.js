@@ -1,0 +1,325 @@
+// Método wizard. Plain ES module, no framework, no network calls except loading its own content files.
+import { renderPrompt } from '/src/render.mjs';
+
+const LS = { lang: 'metodo.lang', draft: 'metodo.draft', saved: 'metodo.saved', lessons: 'metodo.lessons' };
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+};
+
+const $ = (sel) => document.querySelector(sel);
+const app = $('#app');
+
+let C = null;           // content for the current language: { ui, template, paths, tools, parts }
+let lang = 'en';
+let fellBack = false;   // true when the chosen language isn't translated yet
+const blank = () => ({ path: '', goal: '', have: '', method: '', wanted: '' });
+let state = store.get(LS.draft, null) || { step: 'welcome', answers: blank(), editingId: null };
+let showLessons = store.get(LS.lessons, true);
+let view = 'wizard';    // or 'saved'
+let showErrors = false;
+
+// ---------- helpers ----------
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+const fill = (s, vars) => s.replace(/\{(\w+)\}/g, (_, k) => (k in vars ? vars[k] : `{${k}}`));
+const save = () => store.set(LS.draft, state);
+
+function steps() {
+  const s = ['welcome', 'path', 'goal', 'have', 'method', 'wanted'];
+  if (state.answers.path === 'automate') s.push('repeatable');
+  s.push('prompt', 'done');
+  return s;
+}
+
+async function loadContent(l) {
+  const get = async (f) => {
+    const r = await fetch(`/content/${l}/${f}`);
+    if (!r.ok) throw new Error(`${l}/${f}`);
+    return f.endsWith('.json') ? r.json() : r.text();
+  };
+  const [ui, template, paths, tools, parts] = await Promise.all(
+    ['ui.json', 'template.md', 'paths.json', 'tools.json', 'prompt-parts.json'].map(get));
+  return { ui, template, paths, tools, parts };
+}
+
+let available = null;
+async function setLang(l) {
+  lang = l;
+  store.set(LS.lang, l);
+  if (!available) {
+    try { available = (await (await fetch('/content/languages.json')).json()).available; } catch { available = ['en']; }
+  }
+  const use = available.includes(l) ? l : 'en';
+  C = await loadContent(use);
+  fellBack = use !== l;
+  document.documentElement.lang = l;
+  const other = l === 'en' ? 'es' : 'en';
+  const btn = $('#lang');
+  btn.textContent = other === 'es' ? 'Español' : 'English';
+  btn.setAttribute('aria-label', other === 'es' ? 'Cambiar a español' : 'Switch to English');
+  btn.onclick = () => setLang(other);
+  $('#banner').hidden = !fellBack;
+  $('#banner').textContent = fellBack ? C.ui.spanishSoon : '';
+  $('#footer').textContent = C.ui.footer;
+  render();
+}
+
+function currentPrompt() {
+  if (!state.answers.path) return '';
+  return renderPrompt(C, state.answers);
+}
+
+// ---------- saved prompts ----------
+const allSaved = () => store.get(LS.saved, []);
+function upsertSaved() {
+  const list = allSaved();
+  const now = new Date().toISOString();
+  const entry = { id: state.editingId || `p${Date.now()}`, updated: now, lang, answers: { ...state.answers } };
+  const i = list.findIndex((x) => x.id === entry.id);
+  if (i >= 0) list[i] = entry; else list.unshift(entry);
+  store.set(LS.saved, list);
+  state.editingId = entry.id;
+  save();
+}
+
+// ---------- copy ----------
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch {}
+    ta.remove(); return ok;
+  }
+}
+
+// ---------- rendering ----------
+function lessonBlock(text, extra = '') {
+  if (!showLessons) return '';
+  return `<details class="lesson" open><summary>${esc(C.ui.why)}</summary><p>${md(text)}</p>${extra}</details>`;
+}
+
+function exampleLine(key) {
+  const ex = C.ui[key].examples?.[state.answers.path];
+  if (!ex) return '';
+  return `<p class="example">${lang === 'es' ? 'Ejemplo' : 'Example'}: “${esc(ex)}” <button type="button" data-use-example="${key}">${lang === 'es' ? 'Usar' : 'Use this'}</button></p>`;
+}
+
+function fieldStep(key, required = false) {
+  const u = C.ui[key];
+  const err = required && showErrors && !state.answers[key].trim()
+    ? `<p class="error" role="alert">${esc(u.required)}</p>` : '';
+  return `<h1>${esc(u.title)}</h1>${lessonBlock(u.lesson)}
+    <label class="field" for="f-${key}">${esc(u.label)}</label>
+    <textarea id="f-${key}" data-field="${key}" rows="4">${esc(state.answers[key])}</textarea>
+    ${exampleLine(key)}${err}`;
+}
+
+const views = {
+  welcome() {
+    const u = C.ui.welcome; const n = allSaved().length;
+    return `<h1>${esc(u.title)}</h1>${u.body.map((p) => `<p>${md(p)}</p>`).join('')}
+      <p class="muted">${esc(C.ui.privacy)}</p>
+      ${n ? `<p><a href="#" data-action="saved">${esc(fill(u.savedLink, { n }))}</a></p>` : ''}`;
+  },
+  path() {
+    const u = C.ui.path;
+    return `<h1>${esc(u.title)}</h1><div class="options" role="group">${Object.entries(u.options).map(([k, o]) =>
+      `<button type="button" class="option" data-path="${k}" aria-pressed="${state.answers.path === k}">
+        <strong>${esc(o.title)}</strong><span>${esc(o.text)}</span></button>`).join('')}</div>`;
+  },
+  goal: () => fieldStep('goal', true),
+  have: () => fieldStep('have'),
+  method() {
+    const u = C.ui.method; const p = C.paths[state.answers.path];
+    const list = `<p>${esc(u.shortlistIntro)}</p><ul class="methods">${p.methods.map((m) =>
+      `<li><strong>${esc(m.name)}</strong><span>${esc(C.parts.fitsWhen)}: ${esc(m.fitsWhen)}</span></li>`).join('')}</ul>`;
+    const has = !!state.answers.method;
+    return `<h1>${esc(u.title)}</h1>${lessonBlock(u.lesson, list)}
+      <fieldset style="border:0;padding:0;margin:0"><legend class="field" style="font-weight:600">${esc(u.question)}</legend>
+      <label class="radio"><input type="radio" name="m" value="no" ${has ? '' : 'checked'}> <span>${esc(u.no)}</span></label>
+      <label class="radio"><input type="radio" name="m" value="yes" ${has ? 'checked' : ''}> <span>${esc(u.yes)}</span></label>
+      <input type="text" id="f-method" data-field="method" placeholder="${esc(u.yesPlaceholder)}" value="${esc(state.answers.method)}" ${has ? '' : 'hidden'} list="method-names">
+      <datalist id="method-names">${p.methods.map((m) => `<option value="${esc(m.name)}">`).join('')}</datalist>
+      </fieldset>`;
+  },
+  wanted: () => fieldStep('wanted'),
+  repeatable() {
+    const u = C.ui.repeatable;
+    return `<h1>${esc(u.title)}</h1>${lessonBlock(u.lesson)}<p>${md(u.note)}</p>`;
+  },
+  prompt() {
+    const u = C.ui.prompt;
+    upsertSaved();
+    return `<h1>${esc(u.title)}</h1>${lessonBlock(u.lesson)}
+      <pre class="prompt-box" id="finalPrompt" tabindex="0">${esc(currentPrompt())}</pre>
+      <div class="row"><button type="button" class="btn primary" data-action="copy">${esc(u.copy)}</button></div>
+      <p class="status" id="copyStatus" role="status"></p>
+      <div class="card"><h2>${esc(u.beforeTitle)}</h2><ol>${u.before.map((b) => `<li>${esc(b)}</li>`).join('')}</ol></div>
+      <p>${esc(u.openIntro)}</p>
+      <div class="row">${u.tools.map((t) => `<a class="btn" href="${esc(t.url)}" target="_blank" rel="noopener" data-open="1">${esc(t.name)}</a>`).join('')}</div>`;
+  },
+  done() {
+    const u = C.ui.done; const t = C.tools;
+    const table = `<table class="tools"><tbody>${t.categories.map((c) =>
+      `<tr><th scope="row">${esc(c.name)}</th><td>${esc(c.bestFor)}<br><span class="muted">${esc(c.examples.join(', '))}</span></td></tr>`).join('')}</tbody></table>
+      <p class="muted">${esc(fill(u.toolsChecked, { date: t.checked }))}</p>`;
+    return `<h1>${esc(u.title)}</h1>${lessonBlock(u.lesson, `<h2 style="margin-top:1rem">${esc(u.toolsTitle)}</h2>${table}`)}
+      <p>${md(u.reuse)}</p>
+      <div class="row"><button type="button" class="btn primary" data-action="another">${esc(u.another)}</button>
+      <button type="button" class="btn" data-action="saved">${esc(u.seeSaved)}</button></div>`;
+  },
+};
+
+function savedView() {
+  const u = C.ui.saved; const list = allSaved();
+  const items = list.length ? list.map((s) => {
+    const path = C.ui.path.options[s.answers.path]?.title || s.answers.path;
+    return `<div class="saved-item" data-id="${esc(s.id)}"><strong>${esc(s.answers.goal || '…')}</strong>
+      <div class="meta">${esc(path)} · ${esc(new Date(s.updated).toLocaleDateString(lang))}</div>
+      <div class="row"><button type="button" class="btn small" data-saved="copy">${esc(u.copy)}</button>
+      <button type="button" class="btn small" data-saved="edit">${esc(u.edit)}</button>
+      <button type="button" class="btn small" data-saved="delete">${esc(u.delete)}</button></div>
+      <div class="confirm" hidden><p>${esc(u.deleteConfirm)}</p><div class="row">
+        <button type="button" class="btn small primary" data-saved="delete-yes">${esc(u.confirmYes)}</button>
+        <button type="button" class="btn small" data-saved="delete-no">${esc(u.confirmNo)}</button></div></div>
+      <p class="status" role="status"></p></div>`;
+  }).join('') : `<p>${esc(u.empty)}</p>`;
+  return `<h1>${esc(u.title)}</h1>${items}
+    <div class="row">${list.length ? `<button type="button" class="btn small" data-action="export">${esc(u.export)}</button>` : ''}
+    <label class="btn small">${esc(u.import)}<input type="file" accept="application/json" id="importFile" hidden></label></div>
+    <p class="status" id="importStatus" role="status"></p>
+    <div class="row"><button type="button" class="btn" data-action="home">${esc(u.back)}</button></div>`;
+}
+
+function render() {
+  if (!C) return;
+  const list = steps();
+  if (!list.includes(state.step)) state.step = 'welcome';
+  const i = list.indexOf(state.step);
+  const u = C.ui;
+  let html;
+  if (view === 'saved') html = savedView();
+  else {
+    const progress = i > 0 ? `<div class="progress">${esc(fill(u.nav.step, { n: i, total: list.length - 1 }))}</div>
+      <div class="bar"><i style="width:${Math.round((i / (list.length - 1)) * 100)}%"></i></div>` : '';
+    html = progress + views[state.step]();
+  }
+  // Bottom navigation
+  const navHtml = view === 'saved' || state.step === 'done' ? '' : `<nav class="navbar" aria-label="Steps"><div class="navbar-inner">
+    ${i > 0 ? `<button type="button" class="btn" data-action="back">${esc(u.nav.back)}</button>` : ''}
+    ${state.step === 'path' ? '' : `<button type="button" class="btn${state.step === 'prompt' ? '' : ' primary'}" style="flex:1" data-action="next">${esc(state.step === 'welcome' ? u.nav.start : u.nav.next)}</button>`}
+    </div></nav>`;
+  const lessonsToggle = view === 'wizard' && !['welcome', 'path', 'done'].includes(state.step)
+    ? `<p><button type="button" class="chip" data-action="lessons">${esc(showLessons ? u.nav.hideLessons : u.nav.showLessons)}</button></p>` : '';
+  app.innerHTML = html + lessonsToggle + navHtml;
+  updatePanel();
+  showErrors = false;
+}
+
+function updatePanel() {
+  const panel = $('#promptPanel'); const toggle = $('#togglePrompt');
+  const show = view === 'wizard' && state.answers.path && ['goal', 'have', 'method', 'wanted', 'repeatable'].includes(state.step);
+  const wide = matchMedia('(min-width: 900px)').matches;
+  document.querySelector('.layout').classList.toggle('with-panel', !!show && wide);
+  toggle.hidden = !show || wide;
+  toggle.textContent = panel.hidden ? C.ui.nav.showPrompt : C.ui.nav.hidePrompt;
+  if (!show) { panel.hidden = true; return; }
+  if (wide) panel.hidden = false;
+  $('#promptPanelTitle').textContent = C.ui.nav.showPrompt;
+  // Highlight the learner's own words inside the prompt, so they see where their answers go.
+  let html = esc(currentPrompt());
+  for (const k of ['goal', 'have', 'wanted', 'method']) {
+    const v = state.answers[k].trim();
+    if (v.length > 2) html = html.split(esc(v)).join(`<mark>${esc(v)}</mark>`);
+  }
+  $('#promptLive').innerHTML = html;
+}
+
+function go(delta) {
+  const list = steps(); const i = list.indexOf(state.step);
+  if (delta > 0 && state.step === 'goal' && !state.answers.goal.trim()) { showErrors = true; render(); $('#f-goal')?.focus(); return; }
+  state.step = list[Math.max(0, Math.min(list.length - 1, i + delta))];
+  save(); render(); window.scrollTo(0, 0);
+  app.querySelector('h1')?.focus?.();
+}
+
+// ---------- events ----------
+document.addEventListener('input', (e) => {
+  const f = e.target.dataset?.field;
+  if (f) { state.answers[f] = e.target.value; save(); updatePanel(); }
+});
+
+document.addEventListener('change', async (e) => {
+  if (e.target.name === 'm') {
+    const yes = e.target.value === 'yes';
+    const box = $('#f-method'); box.hidden = !yes;
+    if (yes) box.focus(); else { state.answers.method = ''; box.value = ''; save(); updatePanel(); }
+  }
+  if (e.target.id === 'importFile' && e.target.files[0]) {
+    try {
+      const data = JSON.parse(await e.target.files[0].text());
+      if (!Array.isArray(data)) throw new Error('not a list');
+      const ok = data.filter((x) => x && x.id && x.answers && typeof x.answers.goal === 'string');
+      const list = allSaved(); const ids = new Set(list.map((x) => x.id));
+      ok.forEach((x) => { if (!ids.has(x.id)) list.push(x); });
+      store.set(LS.saved, list); render();
+      $('#importStatus').textContent = fill(C.ui.saved.imported, { n: ok.length });
+    } catch { $('#importStatus').textContent = '✗'; }
+  }
+});
+
+document.addEventListener('click', async (e) => {
+  const t = e.target.closest('button, a'); if (!t) return;
+  if (t.dataset.path) {
+    if (state.answers.path !== t.dataset.path) state.answers.path = t.dataset.path;
+    state.step = 'goal'; save(); render(); window.scrollTo(0, 0); return;
+  }
+  if (t.dataset.useExample) {
+    const k = t.dataset.useExample; state.answers[k] = C.ui[k].examples[state.answers.path];
+    save(); render(); return;
+  }
+  if (t.dataset.open) { copyText(currentPrompt()); return; } // copy first; the link then opens the AI
+  if (t.id === 'togglePrompt') { $('#promptPanel').hidden = !$('#promptPanel').hidden; updatePanel(); return; }
+  if (t.dataset.saved) {
+    const item = t.closest('.saved-item'); const id = item.dataset.id;
+    const entry = allSaved().find((x) => x.id === id);
+    const act = t.dataset.saved;
+    if (act === 'copy') {
+      const ok = await copyText(renderPrompt(C, entry.answers));
+      item.querySelector('.status').textContent = ok ? C.ui.prompt.copied : C.ui.prompt.copyFailed;
+    } else if (act === 'edit') {
+      state = { step: 'goal', answers: { ...blank(), ...entry.answers }, editingId: id };
+      view = 'wizard'; save(); render(); window.scrollTo(0, 0);
+    } else if (act === 'delete') item.querySelector('.confirm').hidden = false;
+    else if (act === 'delete-no') item.querySelector('.confirm').hidden = true;
+    else if (act === 'delete-yes') { store.set(LS.saved, allSaved().filter((x) => x.id !== id)); render(); }
+    return;
+  }
+  const a = t.dataset.action; if (!a) return;
+  e.preventDefault();
+  if (a === 'next') go(1);
+  else if (a === 'back') go(-1);
+  else if (a === 'home') { view = 'wizard'; state.step = 'welcome'; save(); render(); }
+  else if (a === 'saved') { view = 'saved'; render(); window.scrollTo(0, 0); }
+  else if (a === 'another') { state = { step: 'path', answers: blank(), editingId: null }; view = 'wizard'; save(); render(); window.scrollTo(0, 0); }
+  else if (a === 'lessons') { showLessons = !showLessons; store.set(LS.lessons, showLessons); render(); }
+  else if (a === 'copy') {
+    const ok = await copyText(currentPrompt());
+    $('#copyStatus').textContent = ok ? C.ui.prompt.copied : C.ui.prompt.copyFailed;
+  } else if (a === 'export') {
+    const blob = new Blob([JSON.stringify(allSaved(), null, 2)], { type: 'application/json' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob); link.download = 'metodo-prompts.json'; link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  }
+});
+
+matchMedia('(min-width: 900px)').addEventListener('change', () => updatePanel());
+
+// ---------- start ----------
+const browserLang = (navigator.language || 'en').toLowerCase().startsWith('es') ? 'es' : 'en';
+const savedLang = store.get(LS.lang, null);
+setLang(savedLang === 'en' || savedLang === 'es' ? savedLang : browserLang);

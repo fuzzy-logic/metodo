@@ -1,0 +1,15 @@
+{
+  "name": "metodo",
+  "private": true,
+  "type": "module",
+  "description": "Método: a free, bilingual wizard that teaches newcomers to use AI like an expert",
+  "scripts": {
+    "build": "node bin/build.mjs",
+    "serve": "node bin/build.mjs && node bin/serve.mjs",
+    "render": "node bin/render-prompts.mjs",
+    "test": "node bin/build.mjs && node tests/e2e.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.57.0"
+  }
+}

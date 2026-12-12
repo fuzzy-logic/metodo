@@ -1,0 +1,116 @@
+{
+  "_about": "All wizard text for one language. Lessons are first drafts; Phase 3 polishes them.",
+  "langName": "English",
+  "switchTo": "Español",
+  "switchLabel": "Cambiar a español",
+  "tagline": "Use AI like an expert",
+  "nav": { "back": "Back", "next": "Next", "start": "Start", "showPrompt": "Your prompt", "hidePrompt": "Hide prompt", "hideLessons": "Hide explanations", "showLessons": "Show explanations", "step": "Step {n} of {total}" },
+  "why": "Why experts do this",
+  "privacy": "Nothing you type leaves this device. It's saved only in this browser.",
+  "welcome": {
+    "title": "Use AI like an expert, even if you've never used it",
+    "body": [
+      "Most people ask AI for something once, get a vague answer, and give up.",
+      "Experts work differently. They get the AI to **interview them first**, using a proven method, and ask for results they can check and reuse.",
+      "In about 10 minutes, this guide helps you build **one powerful prompt** for your own goal. You paste it into ChatGPT, Claude or Gemini (whichever you have, free is fine) and the AI takes it from there."
+    ],
+    "savedLink": "Your saved prompts ({n})"
+  },
+  "path": {
+    "title": "What do you want to do?",
+    "options": {
+      "business": { "title": "Start a business", "text": "Turn an idea into something people will pay for." },
+      "automate": { "title": "Automate a task", "text": "Stop doing the same boring job by hand." },
+      "customers": { "title": "Win and support customers", "text": "Find customers, keep them, and look after them well." }
+    }
+  },
+  "goal": {
+    "title": "Your goal, in one sentence",
+    "lesson": "AI is like a brilliant new colleague who knows nothing about you. It can only help with what it understands, so start with one clear sentence about what you're trying to do.",
+    "label": "My goal is…",
+    "required": "Write a sentence about your goal to continue.",
+    "examples": {
+      "business": "I want to sell homemade sourdough bread to neighbours and at the Saturday market.",
+      "automate": "Every month I copy amounts from about 40 supplier invoices into a spreadsheet.",
+      "customers": "I teach guitar and want to find more regular students."
+    }
+  },
+  "have": {
+    "title": "What do you already have?",
+    "lesson": "Experts always tell the AI what they're working with: time, money, skills, tools, contacts. That way its advice fits your real life, not an imaginary one.",
+    "label": "I already have…",
+    "examples": {
+      "business": "Two free mornings a week, about 200 to spend, a good oven, no website.",
+      "automate": "The invoices as PDFs in a folder, an Excel sheet, about 3 hours a month on this.",
+      "customers": "Two students, a Facebook page with 30 followers, evenings free."
+    }
+  },
+  "method": {
+    "title": "How should the AI work with you?",
+    "lesson": "This is the biggest upgrade. **Don't tell the AI what to build. Ask it to interview you**, one question at a time. Experts also use a proven method that suits the job, rather than making questions up as they go.",
+    "shortlistIntro": "For your goal, the AI will choose from these methods:",
+    "question": "Do you already have a method you'd like to use?",
+    "no": "No, let the AI choose and explain why",
+    "yes": "Yes, I'd like to use:",
+    "yesPlaceholder": "Name of the method"
+  },
+  "wanted": {
+    "title": "What do you want at the end?",
+    "lesson": "Ask for **structure, not essays**: tables, checklists and numbered steps can be checked and reused. Your prompt also asks the AI to finish with a **hand-off brief**, a short summary you save so you can carry on later without starting again.",
+    "label": "At the end I want…",
+    "examples": {
+      "business": "A simple plan for my first month of selling.",
+      "automate": "To do it in minutes and get the same result every time.",
+      "customers": "A plan to get 10 regular students."
+    }
+  },
+  "repeatable": {
+    "title": "Code or AI?",
+    "lesson": "If a job runs again and again on tidy data (lists, tables, numbers), it should be done by **code**, so it comes out the same every time. If it needs judgement on messy material (emails, notes, ideas), that's where **AI** shines. Your prompt asks the AI to decide this for every step, and to write small scripts for you using made-up sample data.",
+    "note": "You don't need to know how to code. The AI writes it and explains how to run it."
+  },
+  "prompt": {
+    "title": "Your prompt is ready",
+    "lesson": "Your prompt tells the AI to mark its guesses, say when it's unsure, and never invent facts. It can still be wrong, so check anything important.",
+    "copy": "Copy prompt",
+    "copied": "Copied! Now paste it into a new chat and press send.",
+    "copyFailed": "Couldn't copy automatically. Select the text above and copy it.",
+    "openIntro": "Copy it, then open your AI:",
+    "beforeTitle": "Before you paste",
+    "before": [
+      "Don't paste passwords, ID numbers or bank details, ever.",
+      "Don't paste other people's private information.",
+      "Check anything important. The AI marks guesses, but it can still be wrong."
+    ],
+    "tools": [
+      { "name": "ChatGPT", "url": "https://chatgpt.com/" },
+      { "name": "Claude", "url": "https://claude.ai/new" },
+      { "name": "Gemini", "url": "https://gemini.google.com/app" }
+    ]
+  },
+  "done": {
+    "title": "Saved on this device",
+    "lesson": "Chat apps are the right place to think, plan and try things out. When a project has to **repeat, go live or run without you**, it moves to a tool that builds things. At the end of your conversation, the AI will tell you which kind of tool to use next and write you a brief for it.",
+    "toolsTitle": "Where to build",
+    "toolsChecked": "Examples checked {date}. They change often; the kinds of tool don't.",
+    "reuse": "Come back and reuse it. Your saved prompt is a tool: adjust it, use it again, and build the next one.",
+    "another": "Build another prompt",
+    "seeSaved": "See saved prompts"
+  },
+  "saved": {
+    "title": "Your saved prompts",
+    "empty": "Nothing saved yet.",
+    "copy": "Copy",
+    "edit": "Edit",
+    "delete": "Delete",
+    "deleteConfirm": "Delete this prompt? This can't be undone.",
+    "confirmYes": "Yes, delete",
+    "confirmNo": "Keep it",
+    "export": "Download all",
+    "import": "Load from file",
+    "imported": "Loaded {n} prompts.",
+    "back": "Back to start"
+  },
+  "spanishSoon": "La versión en español llega pronto. Por ahora se muestra en inglés.",
+  "footer": "Made with care by Gawain. Free, no sign-up, no tracking cookies."
+}

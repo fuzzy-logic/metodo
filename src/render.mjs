@@ -30,9 +30,9 @@ export function renderPrompt(content, answers) {
   const values = {
     role: path.role,
     language: parts.language,
-    goal: answers.goal.trim(),
-    have: answers.have.trim(),
-    wanted: answers.wanted.trim(),
+    goal: (answers.goal || '').trim() || parts.notSure,
+    have: (answers.have || '').trim() || parts.notSure,
+    wanted: (answers.wanted || '').trim() || parts.notSure,
     methodPreference: answers.method?.trim() || parts.noMethod,
     diagnosticQuestions: bullets(path.diagnosticQuestions),
     methodShortlist: methodShortlist(path.methods, parts),
