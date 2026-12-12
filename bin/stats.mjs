@@ -6,8 +6,9 @@ import { execFileSync } from 'node:child_process';
 const SITE = 'aff668e4-954c-44e2-a4bf-ea7ae6e498bc';
 const days = Number(process.argv[2] || 30);
 const since = new Date(Date.now() - (days - 1) * 864e5).toISOString().slice(0, 10);
-const out = execFileSync('npx', ['-y', 'netlify-cli@27.29.0', 'blobs:list', 'metodo-events', '--site', SITE, '--json'],
-  { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'], maxBuffer: 256 * 1024 * 1024 });
+// blobs:list has no --site flag; it reads the site from NETLIFY_SITE_ID.
+const out = execFileSync('npx', ['-y', 'netlify-cli@27.29.0', 'blobs:list', 'metodo-events', '--json'],
+  { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'], maxBuffer: 256 * 1024 * 1024, env: { ...process.env, NETLIFY_SITE_ID: SITE } });
 const keys = (JSON.parse(out).blobs || []).map((b) => b.key);
 
 const byDay = {}; const total = {}; const byLang = {}; const byPath = {};
