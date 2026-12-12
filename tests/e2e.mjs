@@ -96,26 +96,28 @@ for (const [sizeName, viewport] of Object.entries(sizes)) {
     await page.locator('[data-saved="delete-yes"]').click();
     check(`${tag} delete removes it`, (await page.locator('.saved-item').count()) === 0);
 
-    // Language switch falls back to English with a note until Spanish exists
+    // Language toggle switches the whole page to Spanish, and back
     await page.click('#lang');
-    const noted = await page.locator('#banner').waitFor({ state: 'visible', timeout: 5000 }).then(() => true, () => false);
-    check(`${tag} Spanish switch shows note`, noted && (await page.evaluate(() => document.documentElement.lang)) === 'es');
+    await page.getByRole('button', { name: 'English' }).waitFor();
+    check(`${tag} toggle switches to Spanish`, (await page.textContent('h1')) === 'Tus instrucciones guardadas' && await page.locator('#banner').isHidden());
+    await page.getByRole('button', { name: 'English' }).click();
+    await page.getByRole('button', { name: 'Español' }).waitFor();
+    check(`${tag} toggle switches back to English`, (await page.textContent('h1')) === 'Your saved prompts');
 
     check(`${tag} no console errors`, errors.length === 0, errors.join(' | '));
     await ctx.close();
   }
 }
 
-// Spanish, opened with the review link (hidden from normal visitors until a native speaker approves it)
+// Spanish: a Spanish-language browser gets Spanish by default
 for (const [sizeName, viewport] of Object.entries(sizes)) {
   const ctx = await browser.newContext({ viewport, locale: 'es-MX', permissions: ['clipboard-read', 'clipboard-write'] });
   const page = await ctx.newPage();
   const errors = []; page.on('pageerror', (e) => errors.push(e.message));
-  const tag = `[${sizeName} es-review]`;
-  await page.goto(base + '/?review');
+  const tag = `[${sizeName} es]`;
+  await page.goto(base);
   await page.getByRole('button', { name: 'Empezar' }).waitFor();
-  await page.locator('#banner').waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});
-  check(`${tag} Spanish shown with review note`, await page.getByRole('button', { name: 'Empezar' }).isVisible() && await page.locator('#banner').isVisible());
+  check(`${tag} Spanish by default, no preview note`, await page.locator('#banner').isHidden());
   await page.getByRole('button', { name: 'Empezar' }).click();
   await page.locator('[data-path="automate"]').click();
   await page.getByRole('button', { name: 'Usar este' }).click();
@@ -127,14 +129,6 @@ for (const [sizeName, viewport] of Object.entries(sizes)) {
   check(`${tag} no horizontal overflow`, !(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)));
   check(`${tag} no page errors`, errors.length === 0, errors.join(' | '));
   await ctx.close();
-  // Without the review link, a Spanish browser still gets English plus the 'coming soon' note
-  const ctx2 = await browser.newContext({ viewport, locale: 'es-MX' });
-  const p2 = await ctx2.newPage();
-  await p2.goto(base);
-  await p2.getByRole('button', { name: 'Start' }).waitFor();
-  await p2.locator('#banner').waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});
-  check(`[${sizeName} es-public] Spanish hidden without review link`, await p2.getByRole('button', { name: 'Start' }).isVisible() && await p2.locator('#banner').isVisible());
-  await ctx2.close();
 }
 
 await browser.close();
