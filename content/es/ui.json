@@ -159,7 +159,7 @@
     "back": "Volver al inicio"
   },
   "reviewBanner": "Vista previa para revisión: esta traducción todavía no está publicada.",
-  "footer": "Hecho con cariño por Gawain. Gratis, sin registro y sin cookies de seguimiento.",
+  "footer": "Hecho con cariño por Gawain. Gratis, sin registro y sin cookies. Las visitas se cuentan de forma anónima.",
   "lessons": {
     "l1": {
       "title": "La IA no sabe nada de ti",
@@ -345,5 +345,10 @@
       ]
     }
   },
-  "spanishSoon": "La versión en español llega pronto. Por ahora se muestra en inglés."
+  "spanishSoon": "La versión en español llega pronto. Por ahora se muestra en inglés.",
+  "report": {
+    "link": "¿Algo no funciona en este paso? Avísale a Gawain (abre GitHub)",
+    "title": "Paso con problemas: {step} ({lang})",
+    "body": "¿Qué pasó o qué no quedó claro?\n\n\n---\nPaso: {step} · Idioma: {lang} · Ruta: {path}\nPor favor, no incluyas contraseñas ni información privada."
+  }
 }

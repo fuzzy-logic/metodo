@@ -2,14 +2,18 @@
   "name": "metodo",
   "private": true,
   "type": "module",
-  "description": "Método: a free, bilingual wizard that teaches newcomers to use AI like an expert",
+  "description": "M\u00e9todo: a free, bilingual wizard that teaches newcomers to use AI like an expert",
   "scripts": {
     "build": "node bin/build.mjs",
     "serve": "node bin/build.mjs && node bin/serve.mjs",
     "render": "node bin/render-prompts.mjs",
-    "test": "node tests/content.mjs && node bin/build.mjs && node tests/e2e.mjs"
+    "test": "node tests/content.mjs && node bin/build.mjs && node tests/e2e.mjs",
+    "stats": "node bin/stats.mjs"
   },
   "devDependencies": {
     "playwright-core": "^1.57.0"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.13"
   }
 }

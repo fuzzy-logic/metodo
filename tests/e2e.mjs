@@ -63,6 +63,10 @@ for (const [sizeName, viewport] of Object.entries(sizes)) {
       await page.getByRole('button', { name: 'Next' }).click();
     }
 
+    // Report link names the step but never carries what the learner typed
+    const href = await page.locator('.report a').getAttribute('href');
+    check(`${tag} report link is a prefilled GitHub issue`, href.startsWith('https://github.com/fuzzy-logic/metodo/issues/new?') && !href.includes(encodeURIComponent(goals[path]).slice(0, 20)));
+
     // Prompt step
     const prompt = await page.textContent('#finalPrompt');
     check(`${tag} prompt has goal`, prompt.includes(goals[path]));
@@ -129,6 +133,43 @@ for (const [sizeName, viewport] of Object.entries(sizes)) {
   check(`${tag} no horizontal overflow`, !(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)));
   check(`${tag} no page errors`, errors.length === 0, errors.join(' | '));
   await ctx.close();
+}
+
+// Anonymous counts: capture what the page sends (answered locally, nothing reaches the real counter)
+{
+  const ctx = await browser.newContext({ viewport: sizes.phone, locale: 'en-GB', permissions: ['clipboard-read', 'clipboard-write'] });
+  await ctx.addInitScript(() => Object.defineProperty(navigator, 'webdriver', { get: () => false }));
+  const sent = [];
+  await ctx.route('**/api/event', (route) => { sent.push(route.request().postData()); route.fulfill({ status: 204 }); });
+  const page = await ctx.newPage();
+  const goal = 'My secret goal text 12345';
+  await page.goto(base + '/?count');
+  await page.getByRole('button', { name: 'Start' }).click();
+  await page.locator('[data-path="customers"]').click();
+  await page.fill('#f-goal', goal);
+  for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'Next' }).click();
+  await page.getByRole('button', { name: 'Copy prompt' }).click();
+  await page.waitForTimeout(300);
+  const events = sent.map((x) => JSON.parse(x).e);
+  check('[counts] started and copied sent', events.includes('started') && events.includes('copied'), events.join());
+  await page.goto(base + '/?count');
+  await page.locator('h1').waitFor();
+  await page.waitForTimeout(300);
+  check('[counts] return visit counted once', sent.filter((x) => JSON.parse(x).e === 'returned').length === 1);
+  await page.reload(); await page.waitForTimeout(300);
+  check('[counts] not counted twice in a day', sent.filter((x) => JSON.parse(x).e === 'returned').length === 1);
+  check('[counts] only event, language and path are sent', sent.every((x) => Object.keys(JSON.parse(x)).join() === 'e,lang,path') && !sent.join().includes('secret'));
+  await ctx.close();
+  // Global Privacy Control turns counting off
+  const ctx2 = await browser.newContext({ viewport: sizes.phone, locale: 'en-GB' });
+  await ctx2.addInitScript(() => { Object.defineProperty(navigator, 'webdriver', { get: () => false }); Object.defineProperty(navigator, 'globalPrivacyControl', { get: () => true }); });
+  let gpc = 0; await ctx2.route('**/api/event', (r) => { gpc++; r.fulfill({ status: 204 }); });
+  const p2 = await ctx2.newPage();
+  await p2.goto(base + '/?count');
+  await p2.getByRole('button', { name: 'Start' }).click();
+  await p2.waitForTimeout(300);
+  check('[counts] Global Privacy Control respected', gpc === 0);
+  await ctx2.close();
 }
 
 await browser.close();

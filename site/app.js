@@ -92,6 +92,22 @@ function upsertSaved() {
   save();
 }
 
+// ---------- anonymous counts ----------
+// Sends only an event name, the language and the path. Never anything the learner typed.
+// Skipped for automated browsers (tests) and for anyone with Global Privacy Control or Do Not Track on.
+function count(e) {
+  if (navigator.webdriver || navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
+  if (!/netlify\.app$/.test(location.hostname) && !new URLSearchParams(location.search).has('count')) return;
+  try {
+    const body = JSON.stringify({ e, lang, path: state.answers.path || '-' });
+    fetch('/api/event', { method: 'POST', body, keepalive: true }).catch(() => {});
+  } catch {}
+}
+function countReturn() { // once a day, for a browser that already has a saved prompt
+  const today = new Date().toISOString().slice(0, 10);
+  if (allSaved().length && store.get('metodo.lastReturn', '') !== today) { store.set('metodo.lastReturn', today); count('returned'); }
+}
+
 // ---------- copy ----------
 async function copyText(text) {
   try { await navigator.clipboard.writeText(text); return true; }
@@ -234,7 +250,12 @@ function render() {
     </div></nav>`;
   const lessonsToggle = view === 'wizard' && !['welcome', 'path', 'done'].includes(state.step)
     ? `<p><button type="button" class="chip" data-action="lessons">${esc(showLessons ? u.nav.hideLessons : u.nav.showLessons)}</button></p>` : '';
-  app.innerHTML = html + lessonsToggle + navHtml;
+  // Review trigger (Q11): a prefilled GitHub issue naming the step. Carries no answers the learner typed.
+  const where = view === 'saved' ? 'saved' : state.step;
+  const v = { step: where, lang, path: state.answers.path || '-' };
+  const issue = `https://github.com/fuzzy-logic/metodo/issues/new?title=${encodeURIComponent(fill(u.report.title, v))}&body=${encodeURIComponent(fill(u.report.body, v))}`;
+  const report = where === 'welcome' ? '' : `<p class="report"><a href="${esc(issue)}" target="_blank" rel="noopener">${esc(u.report.link)}</a></p>`;
+  app.innerHTML = html + lessonsToggle + report + navHtml;
   updatePanel();
   showErrors = false;
 }
@@ -301,7 +322,7 @@ document.addEventListener('click', async (e) => {
     const k = t.dataset.useExample; state.answers[k] = C.ui[k].examples[state.answers.path];
     save(); render(); return;
   }
-  if (t.dataset.open) { copyText(currentPrompt()); return; } // copy first; the link then opens the AI
+  if (t.dataset.open) { copyText(currentPrompt()); count('copied'); return; } // copy first; the link then opens the AI
   if (t.id === 'togglePrompt') { $('#promptPanel').hidden = !$('#promptPanel').hidden; updatePanel(); return; }
   if (t.dataset.saved) {
     const item = t.closest('.saved-item'); const id = item.dataset.id;
@@ -312,8 +333,10 @@ document.addEventListener('click', async (e) => {
       const src = available.includes(entry.lang) ? await loadContent(entry.lang) : C;
       const ok = await copyText(renderPrompt(src, entry.answers));
       item.querySelector('.status').textContent = ok ? C.ui.prompt.copied : C.ui.prompt.copyFailed;
+      count('reused');
     } else if (act === 'edit') {
       state = { step: 'goal', answers: { ...blank(), ...entry.answers }, editingId: id };
+      count('reused');
       view = 'wizard'; save(); render(); window.scrollTo(0, 0);
     } else if (act === 'delete') item.querySelector('.confirm').hidden = false;
     else if (act === 'delete-no') item.querySelector('.confirm').hidden = true;
@@ -322,7 +345,7 @@ document.addEventListener('click', async (e) => {
   }
   const a = t.dataset.action; if (!a) return;
   e.preventDefault();
-  if (a === 'next') go(1);
+  if (a === 'next') { if (state.step === 'welcome') count('started'); go(1); }
   else if (a === 'back') go(-1);
   else if (a === 'home') { view = 'wizard'; state.step = 'welcome'; save(); render(); }
   else if (a === 'saved') { view = 'saved'; render(); window.scrollTo(0, 0); }
@@ -330,6 +353,7 @@ document.addEventListener('click', async (e) => {
   else if (a === 'lessons') { showLessons = !showLessons; store.set(LS.lessons, showLessons); render(); }
   else if (a === 'copy') {
     const ok = await copyText(currentPrompt());
+    count('copied');
     $('#copyStatus').textContent = ok ? C.ui.prompt.copied : C.ui.prompt.copyFailed;
   } else if (a === 'export') {
     const blob = new Blob([JSON.stringify(allSaved(), null, 2)], { type: 'application/json' });
@@ -344,4 +368,4 @@ matchMedia('(min-width: 900px)').addEventListener('change', () => updatePanel())
 // ---------- start ----------
 const browserLang = (navigator.language || 'en').toLowerCase().startsWith('es') ? 'es' : 'en';
 const savedLang = store.get(LS.lang, null);
-setLang(savedLang === 'en' || savedLang === 'es' ? savedLang : browserLang);
+setLang(savedLang === 'en' || savedLang === 'es' ? savedLang : browserLang).then(countReturn);
