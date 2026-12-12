@@ -1,0 +1,200 @@
+{
+  "_about": "The three wizard paths. Each carries the method shortlist the AI must choose from (fitsWhen rules), the method's stages in order, diagnostic questions, and the outputs. Edit here, not in code. Vendor-free on purpose.",
+  "business": {
+    "name": "Start a business",
+    "role": "product and small-business coach",
+    "diagnosticQuestions": [
+      "Is what you want to sell digital (an app, website, online service), physical (a product you make or stock), or a service you deliver yourself?",
+      "Do you already know who your customers are and what problem you solve for them, or is that still fuzzy?",
+      "Is the problem clear but you're unsure what exactly to offer?",
+      "How much time and money can you put in over the next three months?"
+    ],
+    "methods": [
+      {
+        "name": "Product operating model (product discovery)",
+        "fitsWhen": "a digital product, app or online service",
+        "stages": [
+          "Problem and customer: who has the problem, how they cope today, how painful it is",
+          "Value risk: will people choose this over what they do now?",
+          "Usability risk: can they work out how to use it?",
+          "Feasibility risk: can it be built with the time, skills and money available?",
+          "Viability risk: does it work as a business (pricing, costs, legal or other constraints)?",
+          "Riskiest assumption and the cheapest, fastest test of it"
+        ],
+        "artefact": "a one-page opportunity brief covering the problem, customer and the four risks"
+      },
+      {
+        "name": "Lean Canvas with Lean Startup",
+        "fitsWhen": "a physical product, local service or small business",
+        "stages": [
+          "Customer segments",
+          "Problem",
+          "Unique value proposition",
+          "Solution",
+          "Channels",
+          "Revenue streams",
+          "Cost structure",
+          "Key metrics",
+          "Unfair advantage",
+          "Riskiest assumption and a cheap build-measure-learn test"
+        ],
+        "artefact": "a completed lean canvas as a table"
+      },
+      {
+        "name": "Value Proposition Canvas",
+        "fitsWhen": "a freelance or service offer where the problem is clear but the offer isn't",
+        "stages": [
+          "Customer jobs: what they're trying to get done",
+          "Pains: what gets in their way",
+          "Gains: what a great result looks like to them",
+          "Your services, and how each one relieves a pain or creates a gain",
+          "Fit check: which pains and gains your offer misses"
+        ],
+        "artefact": "a value proposition canvas as a table and a one-paragraph offer"
+      },
+      {
+        "name": "Design Thinking",
+        "fitsWhen": "an early idea where the customer and problem are still fuzzy",
+        "stages": [
+          "Empathise: who might have this problem and what their day is like",
+          "Define: one clear problem statement",
+          "Ideate: several possible solutions, without judging",
+          "Prototype: the simplest thing that could show the idea",
+          "Test: who to show it to and what to ask them"
+        ],
+        "artefact": "a problem statement, a shortlist of ideas and a prototype-and-test plan"
+      }
+    ],
+    "outputs": [
+      "the result of the method we chose (see the shortlist)",
+      "a first-offer outline: what you sell, to whom, for roughly how much (marked as a guess until tested)",
+      "a cheapest-first-test plan: what to try in the next two weeks and how you'll know it worked"
+    ],
+    "repeatable": "light"
+  },
+  "automate": {
+    "name": "Automate a task",
+    "role": "process-improvement and automation coach",
+    "diagnosticQuestions": [
+      "Walk me through the task: what starts it, what you do, and what you end up with?",
+      "How often does it happen, and how long does it take each time?",
+      "Is it the same every time, or full of exceptions and judgement calls?",
+      "Is it mostly rules (if this, then that) or mostly steps (do this, then this)?"
+    ],
+    "methods": [
+      {
+        "name": "Process mapping (SIPOC, then as-is to to-be)",
+        "fitsWhen": "a repeating task with clear steps",
+        "stages": [
+          "SIPOC: suppliers, inputs, the process in 5–7 steps, outputs, customers",
+          "As-is: each step in detail, who does it, how long it takes, what goes wrong",
+          "Pain points: where time is lost or mistakes happen",
+          "To-be: the improved process",
+          "Code-or-AI decision for each step"
+        ],
+        "artefact": "a process map table (as-is and to-be)"
+      },
+      {
+        "name": "Lean: eliminate before you automate",
+        "fitsWhen": "a messy process that should be simplified before it's automated",
+        "stages": [
+          "Map the current process roughly",
+          "Find waste: waiting, rework, duplication, unnecessary steps, hand-offs",
+          "Remove or simplify those steps",
+          "Map what's left",
+          "Code-or-AI decision for each remaining step"
+        ],
+        "artefact": "a before-and-after process table showing what was removed and why"
+      },
+      {
+        "name": "Decision table",
+        "fitsWhen": "a task driven by rules (if this, then that)",
+        "stages": [
+          "Conditions: the facts that decide the outcome",
+          "Actions: the possible outcomes",
+          "Rules: which combination of conditions leads to which action",
+          "Exceptions: the cases the rules don't cover",
+          "Test cases: examples to check the rules against",
+          "Code-or-AI decision for each rule"
+        ],
+        "artefact": "a decision table with test cases"
+      }
+    ],
+    "outputs": [
+      "the result of the method we chose (see the shortlist)",
+      "the simplified to-be process",
+      "for each step: code, AI, or person, and why"
+    ],
+    "repeatable": "full"
+  },
+  "customers": {
+    "name": "Win and support customers",
+    "role": "marketing and customer-experience coach",
+    "diagnosticQuestions": [
+      "Do you have customers already, or are you looking for your first ones?",
+      "Do you know why people would buy from you, rather than someone else or doing nothing?",
+      "Is your main goal to find new customers, keep the ones you have, grow, or support them better?",
+      "Where do your customers spend time, online or offline?"
+    ],
+    "methods": [
+      {
+        "name": "Jobs-to-be-Done",
+        "fitsWhen": "finding out why people would buy, when you don't know yet",
+        "stages": [
+          "The job: what the customer is really trying to get done",
+          "The situation: when and where the need arises",
+          "Current solution: what they use today, including doing nothing",
+          "Struggles: what's frustrating about that",
+          "Desired outcome: how they'd measure success",
+          "Switching triggers: what would make them change"
+        ],
+        "artefact": "a job statement and a customer profile"
+      },
+      {
+        "name": "Customer journey mapping",
+        "fitsWhen": "reaching and keeping customers you already understand",
+        "stages": [
+          "Awareness: how they first hear of you",
+          "Consideration: how they compare options",
+          "Purchase: how they buy",
+          "Use and onboarding: their first experience",
+          "Loyalty and referral: why they come back or recommend you",
+          "For each stage: touchpoints, what they think and feel, and pain points"
+        ],
+        "artefact": "a journey map table with one row per stage"
+      },
+      {
+        "name": "AARRR growth funnel",
+        "fitsWhen": "growing a business that already has some customers",
+        "stages": [
+          "Acquisition: how people find you, and roughly how many",
+          "Activation: how many have a good first experience",
+          "Retention: how many come back",
+          "Referral: how many recommend you",
+          "Revenue: how many pay, and how much",
+          "The biggest leak, and one experiment to fix it"
+        ],
+        "artefact": "a funnel table with rough numbers (marked as guesses where unknown) and one experiment"
+      },
+      {
+        "name": "Service blueprint",
+        "fitsWhen": "support and customer service",
+        "stages": [
+          "Customer actions: what the customer does, step by step",
+          "Frontstage: what they see and who they talk to",
+          "Backstage: what happens behind the scenes",
+          "Support processes: tools and information needed",
+          "Failure points: where it goes wrong, and the fix"
+        ],
+        "artefact": "a service blueprint table"
+      }
+    ],
+    "outputs": [
+      "a customer profile",
+      "the result of the method we chose (see the shortlist)",
+      "a message and channel plan: what to say, where, and how often",
+      "a starter FAQ with the 5–10 questions customers are most likely to ask"
+    ],
+    "repeatable": "light"
+  }
+}
