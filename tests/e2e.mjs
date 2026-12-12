@@ -217,7 +217,8 @@ for (const [sizeName, viewport] of Object.entries(sizes)) {
   const prompt = await page.textContent('#finalPrompt');
   check('[update] new prompt carries the improved answers', prompt.includes('Saturday stall booked') && prompt.includes('**Lean Canvas with Lean Startup**') && prompt.includes('## Stage 6'));
   await page.goto(base); await page.click('[data-action="home"]');
-  check('[update] still one saved prompt (updated, not duplicated)', (await page.getByRole('link', { name: /Your saved prompts \(1\)/ }).count()) === 1);
+  const savedLink = await page.getByRole('link', { name: /Your saved prompts \(\d+\)/ }).textContent({ timeout: 10000 }).catch(() => '');
+  check('[update] still one saved prompt (updated, not duplicated)', savedLink.includes('(1)'), savedLink);
   await ctx.close();
 }
 
