@@ -156,7 +156,7 @@
     "back": "Back to start"
   },
   "spanishSoon": "La versión en español llega pronto. Por ahora se muestra en inglés.",
-  "footer": "Made with care by Gawain. Free, no sign-up, no tracking cookies.",
+  "footer": "Made with care by Gawain. Free, no sign-up, no cookies. Visits are counted anonymously.",
   "learnMore": "Learn more",
   "lessons": {
     "l1": {
@@ -345,5 +345,10 @@
   },
   "exampleLabel": "Example",
   "useExample": "Use this",
-  "reviewBanner": "Review preview: this translation is not published yet."
+  "reviewBanner": "Review preview: this translation is not published yet.",
+  "report": {
+    "link": "Something not working on this step? Tell Gawain (opens GitHub)",
+    "title": "Broken step: {step} ({lang})",
+    "body": "What happened, or what was confusing?\n\n\n---\nStep: {step} · Language: {lang} · Path: {path}\nPlease don't include passwords or private information."
+  }
 }

@@ -106,3 +106,6 @@ table.tools th, table.tools td { text-align: left; vertical-align: top; padding:
 .foot { text-align:center; color: var(--muted); font-size: .85rem; padding: 1.5rem 1rem 2rem; }
 .loading { color: var(--muted); }
 [hidden] { display: none !important; }
+
+.report { font-size: .85rem; margin: 1rem 0 0; }
+.report a { color: var(--muted); }
