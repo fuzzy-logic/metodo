@@ -1,8 +1,101 @@
 {
   "_about": "Las tres rutas del asistente, en español. Misma estructura que content/en/paths.json; las claves no se traducen.",
   "business": {
-    "name": "Empezar un negocio",
+    "name": "Crear un producto o negocio",
     "role": "asesor de producto y de pequeños negocios",
+    "profile": [
+      {
+        "id": "type",
+        "question": "¿Qué estás creando?",
+        "short": "Lo que estoy creando",
+        "options": [
+          {
+            "value": "digital",
+            "label": "Algo digital",
+            "text": "una app, un sitio web o un servicio en línea"
+          },
+          {
+            "value": "physical",
+            "label": "Algo físico",
+            "text": "comida, artesanías, productos que haces o revendes"
+          },
+          {
+            "value": "service",
+            "label": "Un servicio que doy yo",
+            "text": "asesorías, diseño, reparaciones, limpieza…"
+          },
+          {
+            "value": "unsure",
+            "label": "Todavía no lo sé",
+            "text": "tengo un problema o una idea, no un producto"
+          }
+        ]
+      },
+      {
+        "id": "stage",
+        "question": "¿En qué etapa estás?",
+        "short": "En qué etapa estoy",
+        "options": [
+          {
+            "value": "idea",
+            "label": "Solo es una idea",
+            "text": "nadie ha pagado por ella todavía"
+          },
+          {
+            "value": "ready",
+            "label": "Listo para empezar a vender",
+            "text": "sé lo que voy a ofrecer"
+          },
+          {
+            "value": "selling",
+            "label": "Ya estoy vendiendo",
+            "text": "quiero manejarlo mejor o crecer"
+          }
+        ]
+      }
+    ],
+    "suggest": [
+      {
+        "when": {
+          "stage": [
+            "selling"
+          ]
+        },
+        "method": "bmc"
+      },
+      {
+        "when": {
+          "type": [
+            "unsure"
+          ]
+        },
+        "method": "dt"
+      },
+      {
+        "when": {
+          "type": [
+            "digital"
+          ]
+        },
+        "method": "pom"
+      },
+      {
+        "when": {
+          "type": [
+            "physical"
+          ]
+        },
+        "method": "lean"
+      },
+      {
+        "when": {
+          "type": [
+            "service"
+          ]
+        },
+        "method": "vpc"
+      }
+    ],
     "diagnosticQuestions": [
       "¿Lo que quieres vender es digital (una app, un sitio web, un servicio en línea), físico (un producto que haces o revendes) o un servicio que das tú mismo? ¿Y ya estás vendiendo o empiezas de cero?",
       "¿Ya sabes quiénes son tus clientes y qué problema les resuelves, o todavía no está claro?",
@@ -21,7 +114,13 @@
           "Riesgo de viabilidad: ¿funciona como negocio (precio, costos, restricciones legales u otras)?",
           "La suposición más arriesgada y la prueba más barata y rápida para comprobarla"
         ],
-        "artefact": "un resumen de oportunidad de una página con el problema, el cliente y los cuatro riesgos"
+        "artefact": "un resumen de oportunidad de una página con el problema, el cliente y los cuatro riesgos",
+        "id": "pom",
+        "digDeeper": [
+          "cómo lidia la gente hoy con el problema, con un ejemplo real y reciente",
+          "qué haría que alguien cambie, y cuánto le costaría",
+          "la suposición más arriesgada y la forma más barata de probarla esta semana"
+        ]
       },
       {
         "name": "Lean Canvas con Lean Startup",
@@ -38,7 +137,13 @@
           "Ventaja injusta (lo que otros no pueden copiar fácilmente)",
           "La suposición más arriesgada y una prueba barata de construir-medir-aprender"
         ],
-        "artefact": "un lean canvas completo en forma de tabla"
+        "artefact": "un lean canvas completo en forma de tabla",
+        "id": "lean",
+        "digDeeper": [
+          "quién compra primero exactamente y dónde lo vas a encontrar",
+          "el precio y el costo de una unidad, con números reales",
+          "la suposición más arriesgada y una prueba que puedas hacer en dos semanas"
+        ]
       },
       {
         "name": "Lienzo del modelo de negocio (Business Model Canvas)",
@@ -55,7 +160,13 @@
           "Estructura de costos: tus costos principales, fijos y variables",
           "El bloque más débil y un cambio para probar primero"
         ],
-        "artefact": "un lienzo del modelo de negocio completo en forma de tabla, con el bloque más débil marcado"
+        "artefact": "un lienzo del modelo de negocio completo en forma de tabla, con el bloque más débil marcado",
+        "id": "bmc",
+        "digDeeper": [
+          "qué bloque es el más débil ahora mismo y por qué",
+          "cuánto vale cada cliente: precio, cada cuánto compra, cuánto cuesta atenderlo",
+          "los recursos y socios sin los que no podrías funcionar"
+        ]
       },
       {
         "name": "Lienzo de propuesta de valor (Value Proposition Canvas)",
@@ -67,7 +178,13 @@
           "Tus servicios, y cómo cada uno alivia una frustración o crea una alegría",
           "Revisión de encaje: qué frustraciones y alegrías no cubre tu oferta"
         ],
-        "artefact": "un lienzo de propuesta de valor en forma de tabla y una oferta en un párrafo"
+        "artefact": "un lienzo de propuesta de valor en forma de tabla y una oferta en un párrafo",
+        "id": "vpc",
+        "digDeeper": [
+          "el trabajo que el cliente realmente intenta lograr",
+          "las frustraciones que pagaría por evitar, en sus propias palabras",
+          "cómo se comparan tu oferta y tu precio con lo que hace ahora"
+        ]
       },
       {
         "name": "Design Thinking (pensamiento de diseño)",
@@ -79,7 +196,13 @@
           "Prototipar: lo más sencillo que podría mostrar la idea",
           "Probar: a quién mostrárselo y qué preguntarle"
         ],
-        "artefact": "un enunciado del problema, una lista corta de ideas y un plan de prototipo y prueba"
+        "artefact": "un enunciado del problema, una lista corta de ideas y un plan de prototipo y prueba",
+        "id": "dt",
+        "digDeeper": [
+          "una persona real que tiene este problema y un momento reciente en que le dolió",
+          "lo que ya intentó y por qué no funcionó",
+          "el prototipo más sencillo que podrías mostrarle a alguien esta semana"
+        ]
       }
     ],
     "outputs": [
@@ -92,6 +215,56 @@
   "automate": {
     "name": "Automatizar una tarea",
     "role": "asesor de mejora de procesos y automatización",
+    "profile": [
+      {
+        "id": "shape",
+        "question": "¿Cómo es la tarea?",
+        "short": "Cómo es la tarea",
+        "options": [
+          {
+            "value": "steps",
+            "label": "Los mismos pasos cada vez",
+            "text": "una rutina clara"
+          },
+          {
+            "value": "messy",
+            "label": "Desordenada, llena de parches",
+            "text": "fue creciendo con el tiempo"
+          },
+          {
+            "value": "rules",
+            "label": "Sobre todo reglas y decisiones",
+            "text": "si pasa esto, entonces aquello"
+          }
+        ]
+      }
+    ],
+    "suggest": [
+      {
+        "when": {
+          "shape": [
+            "steps"
+          ]
+        },
+        "method": "map"
+      },
+      {
+        "when": {
+          "shape": [
+            "messy"
+          ]
+        },
+        "method": "lean-a"
+      },
+      {
+        "when": {
+          "shape": [
+            "rules"
+          ]
+        },
+        "method": "rules"
+      }
+    ],
     "diagnosticQuestions": [
       "Cuéntame la tarea paso a paso: ¿qué la inicia, qué haces y con qué terminas?",
       "¿Cada cuánto ocurre y cuánto tiempo te lleva cada vez?",
@@ -109,7 +282,13 @@
           "Situación deseada: el proceso mejorado",
           "Decisión de código o IA para cada paso"
         ],
-        "artefact": "una tabla del mapa del proceso (situación actual y deseada)"
+        "artefact": "una tabla del mapa del proceso (situación actual y deseada)",
+        "id": "map",
+        "digDeeper": [
+          "cuánto tarda realmente cada paso y cada cuánto ocurre",
+          "las excepciones y qué haces cuando aparecen",
+          "dónde se cuelan los errores y cómo los detectas hoy"
+        ]
       },
       {
         "name": "Lean: eliminar antes de automatizar",
@@ -121,7 +300,13 @@
           "Mapear lo que queda",
           "Decisión de código o IA para cada paso que queda"
         ],
-        "artefact": "una tabla de antes y después que muestra qué se eliminó y por qué"
+        "artefact": "una tabla de antes y después que muestra qué se eliminó y por qué",
+        "id": "lean-a",
+        "digDeeper": [
+          "pasos que solo existen por culpa de otro paso",
+          "esperas, retrabajo y copiar los mismos datos dos veces",
+          "qué se rompería si simplemente quitaras un paso"
+        ]
       },
       {
         "name": "Tabla de decisión",
@@ -134,7 +319,13 @@
           "Casos de prueba: ejemplos para comprobar las reglas",
           "Decisión de código o IA para cada regla"
         ],
-        "artefact": "una tabla de decisión con casos de prueba"
+        "artefact": "una tabla de decisión con casos de prueba",
+        "id": "rules",
+        "digDeeper": [
+          "cada condición que cambia el resultado",
+          "las excepciones que las reglas todavía no cubren",
+          "casos reales del pasado para probar las reglas"
+        ]
       }
     ],
     "outputs": [
@@ -147,6 +338,99 @@
   "customers": {
     "name": "Conseguir y atender clientes",
     "role": "asesor de marketing y experiencia del cliente",
+    "profile": [
+      {
+        "id": "base",
+        "question": "¿Ya tienes clientes?",
+        "short": "Clientes hasta ahora",
+        "options": [
+          {
+            "value": "none",
+            "label": "Todavía no",
+            "text": "busco los primeros"
+          },
+          {
+            "value": "some",
+            "label": "Algunos",
+            "text": "unos pocos que pagan"
+          },
+          {
+            "value": "many",
+            "label": "Bastantes",
+            "text": "llegan de forma constante"
+          }
+        ]
+      },
+      {
+        "id": "focus",
+        "question": "¿Qué es lo más importante ahora?",
+        "short": "Lo más importante ahora",
+        "options": [
+          {
+            "value": "why",
+            "label": "Saber por qué me comprarían",
+            "text": "qué hace que me elijan de verdad"
+          },
+          {
+            "value": "reach",
+            "label": "Llegar a más personas",
+            "text": "que me encuentren"
+          },
+          {
+            "value": "grow",
+            "label": "Hacer crecer lo que funciona",
+            "text": "más ventas con el mismo esfuerzo"
+          },
+          {
+            "value": "support",
+            "label": "Atender bien a los clientes",
+            "text": "soporte y servicio"
+          }
+        ]
+      }
+    ],
+    "suggest": [
+      {
+        "when": {
+          "focus": [
+            "why"
+          ]
+        },
+        "method": "jtbd"
+      },
+      {
+        "when": {
+          "focus": [
+            "reach"
+          ]
+        },
+        "method": "journey"
+      },
+      {
+        "when": {
+          "focus": [
+            "grow"
+          ]
+        },
+        "method": "aarrr"
+      },
+      {
+        "when": {
+          "focus": [
+            "support"
+          ]
+        },
+        "method": "blueprint"
+      },
+      {
+        "when": {
+          "base": [
+            "none"
+          ]
+        },
+        "method": "jtbd"
+      }
+    ],
     "diagnosticQuestions": [
       "¿Ya tienes clientes o estás buscando los primeros?",
       "¿Sabes por qué la gente te compraría a ti, en lugar de a otro o de no hacer nada?",
@@ -165,7 +449,13 @@
           "Resultado deseado: cómo mediría el éxito",
           "Detonantes del cambio: qué lo haría cambiar"
         ],
-        "artefact": "un enunciado del trabajo y un perfil del cliente"
+        "artefact": "un enunciado del trabajo y un perfil del cliente",
+        "id": "jtbd",
+        "digDeeper": [
+          "el momento en que aparece la necesidad, con un ejemplo real y reciente",
+          "lo que usan hoy, incluido no hacer nada",
+          "qué los hizo actuar al final, o qué los frenó"
+        ]
       },
       {
         "name": "Mapa del recorrido del cliente (customer journey)",
@@ -178,7 +468,13 @@
           "Lealtad y recomendación: por qué vuelven o te recomiendan",
           "Para cada etapa: puntos de contacto, qué piensan y sienten, y puntos de dolor"
         ],
-        "artefact": "una tabla del recorrido con una fila por etapa"
+        "artefact": "una tabla del recorrido con una fila por etapa",
+        "id": "journey",
+        "digDeeper": [
+          "dónde se enteran de ti por primera vez, de verdad",
+          "dónde dudan o se van",
+          "qué hace que alguien vuelva o te recomiende"
+        ]
       },
       {
         "name": "Embudo de crecimiento AARRR",
@@ -191,7 +487,13 @@
           "Ingresos: cuántos pagan y cuánto",
           "La mayor fuga y un experimento para arreglarla"
         ],
-        "artefact": "una tabla del embudo con cifras aproximadas (marcadas como suposición si no se conocen) y un experimento"
+        "artefact": "una tabla del embudo con cifras aproximadas (marcadas como suposición si no se conocen) y un experimento",
+        "id": "aarrr",
+        "digDeeper": [
+          "cifras reales aproximadas para cada etapa, aunque sean suposiciones",
+          "la fuga más grande",
+          "un experimento pequeño y cómo lo vas a medir"
+        ]
       },
       {
         "name": "Plano del servicio (service blueprint)",
@@ -203,7 +505,13 @@
           "Procesos de apoyo: herramientas e información necesarias",
           "Puntos de falla: dónde sale mal y cómo arreglarlo"
         ],
-        "artefact": "una tabla del plano del servicio"
+        "artefact": "una tabla del plano del servicio",
+        "id": "blueprint",
+        "digDeeper": [
+          "las preguntas que más hacen los clientes, en sus palabras",
+          "lo que pasa detrás de cada una",
+          "dónde las respuestas son lentas o incorrectas, y por qué"
+        ]
       }
     ],
     "outputs": [

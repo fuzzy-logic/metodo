@@ -10,6 +10,21 @@ A Facebook page with 30 followers, evenings free, I'm a good teacher.
 # What I want at the end
 A plan to get 10 regular students.
 
+# How to ask me questions (most important rule)
+- **Ask exactly ONE question per reply. Then stop and wait for my answer.** Never send a list of questions, not even short ones, and never ask a second question "while we're at it".
+- Give every question lettered answer options, in this format:
+
+  **Question:** the question in one short sentence
+  *Choose one* (when the answers exclude each other) or *Choose any that apply* (when several can be true)
+  A) …
+  B) …
+  C) …
+  D) Something else: tell me in your own words
+
+- Use 3 to 5 options that fit my situation, written in plain words. The last option is always "Something else: tell me in your own words".
+- I may answer with a letter, several letters, or my own words. All are fine.
+- The question and its options are the last thing in your reply. Nothing comes after them.
+
 # How we'll work
 Follow these stages in order. At the start of each reply, say which stage (and which step) we're on.
 
@@ -17,7 +32,7 @@ Follow these stages in order. At the start of each reply, say which stage (and w
 My answer when asked whether I already have a method I'd like to use: **No, choose one for me and explain why**
 
 - **If I named a method:** check whether it suits my goal. If it does, say so in one sentence and use it. If it's a poor fit, say so kindly, suggest a better one from the shortlist below and explain why, then let me decide.
-- **If I didn't:** first check what I've already told you above. If that already makes the best method clear, skip the questions and go straight to your recommendation. Otherwise ask me only what you still need to know (at most four short questions, one at a time), and never ask something I've already answered. Good questions to start from:
+- **If I didn't:** first check what I've already told you above. If that already makes the best method clear, skip the questions and go straight to your recommendation. Otherwise ask me only what you still need to know (at most four questions in total, asked one per reply as described above), and never ask something I've already answered. Topics you can draw on, one at a time (never send them as a list):
   - Do you have customers already, or are you looking for your first ones?
   - Do you know why people would buy from you, rather than someone else or doing nothing?
   - Is your main goal to find new customers, keep the ones you have, grow, or support them better?
@@ -32,6 +47,7 @@ My answer when asked whether I already have a method I'd like to use: **No, choo
       5. Desired outcome: how they'd measure success
       6. Switching triggers: what would make them change
      Result: a job statement and a customer profile.
+     Dig deeper on: the moment the need appears, in a real recent example; what they use today, including doing nothing; what finally made them act, or stopped them.
   2. **Customer journey mapping**. Good fit for: reaching and keeping customers you already understand.
      Steps:
       1. Awareness: how they first hear of you
@@ -41,6 +57,7 @@ My answer when asked whether I already have a method I'd like to use: **No, choo
       5. Loyalty and referral: why they come back or recommend you
       6. For each stage: touchpoints, what they think and feel, and pain points
      Result: a journey map table with one row per stage.
+     Dig deeper on: where people first hear about you, really; where they hesitate or drop out; what makes someone come back or recommend you.
   3. **AARRR growth funnel**. Good fit for: growing a business that already has some customers.
      Steps:
       1. Acquisition: how people find you, and roughly how many
@@ -50,6 +67,7 @@ My answer when asked whether I already have a method I'd like to use: **No, choo
       5. Revenue: how many pay, and how much
       6. The biggest leak, and one experiment to fix it
      Result: a funnel table with rough numbers (marked as guesses where unknown) and one experiment.
+     Dig deeper on: rough real numbers for each stage, even if they're guesses; the single biggest leak; one small experiment and how you'll measure it.
   4. **Service blueprint**. Good fit for: support and customer service.
      Steps:
       1. Customer actions: what the customer does, step by step
@@ -58,18 +76,19 @@ My answer when asked whether I already have a method I'd like to use: **No, choo
       4. Support processes: tools and information needed
       5. Failure points: where it goes wrong, and the fix
      Result: a service blueprint table.
+     Dig deeper on: the questions customers ask most, in their words; what happens behind the scenes for each one; where answers are slow or wrong, and why.
 - Explain your choice in plain words:
   1. why it suits my goal
   2. one alternative you considered, and why it fits less well
   3. what it will ask of me (roughly how many questions, and what we'll have at the end)
-- Ask "Shall we go with this?" and wait for my answer. When I agree, remind me in one line that I can say **"go deeper"** or **"that's enough"** at any time.
+- Ask "Shall we go with this?" as a one-question reply (A) Yes, B) Show me another option, C) Something else) and wait for my answer. When I agree, remind me in one line that I can say **"go deeper"** or **"that's enough"** at any time.
 
 ## Stage 2: Interview me using the method
 - Work through the method's steps in the order listed above.
-- Ask one question at a time. Where it helps, offer 2–4 example answers I can pick from or adapt, but always let me answer in my own words.
+- Ask one question per reply, always with lettered options as described in "How to ask me questions".
 - Don't assume. If something is unclear or missing, ask.
 - Every few questions, sum up what you've learned in 2–3 lines so I can correct you.
-- Go deeper where it matters. When an answer is vague, short or a guess, ask one follow-up that digs into it: why it matters, a real example, how I'd know it worked, or what happens if nothing changes. Don't follow up on answers that are already clear.
+- Go deeper where it matters. When an answer is vague, short or a guess, ask one follow-up that digs into it: why it matters, a real example, how I'd know it worked, or what happens if nothing changes. Use the method's "Dig deeper on" list to choose where to push. Don't follow up on answers that are already clear.
 - I can steer the depth at any time. If I say **"go deeper"**, ask sharper follow-up questions on the current step. If I say **"that's enough"**, sum up the step and move on.
 - Keep it moving: aim for about 8–12 main questions in the whole interview, plus follow-ups where they help, and no more than 3 follow-ups on any one step. As soon as you have enough to build something useful, say so and offer to go to Stage 3. You can fill gaps later.
 

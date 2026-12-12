@@ -29,8 +29,8 @@
     "title": "What do you want to do?",
     "options": {
       "business": {
-        "title": "Start a business",
-        "text": "Turn an idea into something people will pay for."
+        "title": "Build a product or business",
+        "text": "Develop an idea, start selling it, or grow what you already sell."
       },
       "automate": {
         "title": "Automate a task",
@@ -77,7 +77,8 @@
     "lessons": [
       "l2",
       "l3"
-    ]
+    ],
+    "suggested": "Suggested for you"
   },
   "wanted": {
     "title": "What do you want at the end?",
@@ -137,71 +138,71 @@
         "business": [
           [
             "ai",
-            "For a bakery, I'd suggest a Lean Canvas: it fits a small local business. Shall we go with this?"
+            "For a new food product, I'd suggest a Lean Canvas. Shall we go with this? A) Yes  B) Show me another option  C) Something else"
           ],
           [
             "you",
-            "Yes."
+            "A"
           ],
           [
             "ai",
-            "Who do you picture buying your bread first?"
+            "Who do you picture buying your bread first? Choose any that apply: A) Neighbours  B) Saturday market visitors  C) Local cafés  D) Something else: tell me in your own words"
           ],
           [
             "you",
-            "Neighbours, I think."
+            "A and B"
           ],
           [
             "ai",
-            "Let's dig into that. Has a neighbour ever asked to buy some? What did they say?"
+            "Let's dig into the neighbours. Has one ever asked to buy some? Choose one: A) Yes, more than once  B) Once  C) Never  D) Something else"
           ]
         ],
         "automate": [
           [
             "ai",
-            "This is a repeating task with clear steps, so I'd use process mapping. Shall we go with this?"
+            "This is a routine with clear steps, so I'd use process mapping. Shall we go with this? A) Yes  B) Show me another option  C) Something else"
           ],
           [
             "you",
-            "Yes."
+            "A"
           ],
           [
             "ai",
-            "What starts the job each month?"
+            "How do the invoices arrive? Choose any that apply: A) Email attachments  B) Paper  C) A supplier website  D) Something else: tell me in your own words"
           ],
           [
             "you",
-            "The invoices arrive."
+            "A, and a few on paper"
           ],
           [
             "ai",
-            "How do they arrive: email attachments, paper, a supplier website? Do all 40 look the same?"
+            "Do all 40 look the same? Choose one: A) Yes, same layout  B) A few different layouts  C) Every supplier is different  D) Something else"
           ]
         ],
         "customers": [
           [
             "ai",
-            "You're still working out why people would pick you, so I'd use Jobs-to-be-Done. Shall we go with this?"
+            "You want to know why people would pick you, so I'd use Jobs-to-be-Done. Shall we go with this? A) Yes  B) Show me another option  C) Something else"
           ],
           [
             "you",
-            "Yes."
+            "A"
           ],
           [
             "ai",
-            "Think of your two students. Why did they start lessons?"
+            "Why did your two students start lessons? Choose any that apply: A) To play songs they love  B) A new hobby  C) Someone gave them a guitar  D) Something else: tell me in your own words"
           ],
           [
             "you",
-            "To play songs they like."
+            "A"
           ],
           [
             "ai",
-            "Can you give me a real example? Which song, and what had stopped them learning it alone?"
+            "Let's dig deeper. What had stopped them learning those songs alone? Choose one: A) Videos went too fast  B) No one to correct them  C) No time to practise  D) Something else"
           ]
         ]
       },
-      "tip": "You steer it. Say **go deeper** for sharper questions, or **that's enough** to move on."
+      "tip": "One question at a time, with options to tap. Answer with a letter, several letters or your own words. Say **go deeper** for sharper questions, or **that's enough** to move on."
     }
   },
   "done": {
@@ -433,5 +434,13 @@
     "apply": "Update my prompt",
     "applied": "Updated. Your next conversation starts from here.",
     "invalid": "That doesn't look like a Método update. Copy the whole block, starting with METODO."
+  },
+  "profile": {
+    "why": "This decides which method fits: an app, a bakery and a coaching service need different questions. Tap one answer for each, or skip if you're not sure.",
+    "titles": {
+      "business": "Tell me about your idea",
+      "automate": "Tell me about the task",
+      "customers": "Tell me about your customers"
+    }
   }
 }

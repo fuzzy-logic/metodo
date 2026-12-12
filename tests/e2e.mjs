@@ -30,6 +30,11 @@ for (const [sizeName, viewport] of Object.entries(sizes)) {
     await page.goto(base);
     await page.getByRole('button', { name: 'Start' }).click();
     await page.locator(`[data-path="${path}"]`).click();
+    // Decision tree: tap answers that should lead to a known method
+    const taps = { business: ['Something physical', 'Just an idea'], automate: ['The same steps every time'], customers: ['Not yet', 'Knowing why people would buy'] }[path];
+    for (const t of taps) await page.locator('label.choice', { hasText: t }).click();
+    const expected = { business: 'Lean Canvas with Lean Startup', automate: 'Process mapping (SIPOC, then as-is to to-be)', customers: 'Jobs-to-be-Done' }[path];
+    await page.getByRole('button', { name: 'Next' }).click();
 
     // Goal is required
     await page.getByRole('button', { name: 'Next' }).click();
@@ -57,7 +62,8 @@ for (const [sizeName, viewport] of Object.entries(sizes)) {
     check(`${tag} Learn more opens with example`, await more.locator('.example-table').isVisible());
     const shortlist = await page.locator('label.choice').count();
     check(`${tag} method choices: AI, each method, another`, shortlist >= 5, `${shortlist} choices`);
-    check(`${tag} 'let the AI choose' selected by default`, await page.locator('input[name="m"][value=""]').isChecked());
+    check(`${tag} tree preselects the suggested method`, await page.locator('label.choice', { hasText: expected }).locator('input').isChecked());
+    check(`${tag} suggested method has a badge`, (await page.locator('label.choice:has(.badge)').count()) === 1 && (await page.textContent('label.choice:has(.badge)')).includes(expected));
     if (path === 'business') {                                          // pick a method with one tap
       await page.locator('label.choice', { hasText: 'Business Model Canvas' }).click();
       await page.locator('label.choice', { hasText: 'Another method' }).click();
@@ -84,7 +90,9 @@ for (const [sizeName, viewport] of Object.entries(sizes)) {
     check(`${tag} prompt has no unfilled placeholders`, !/\{\{\w+\}\}/.test(prompt));
     check(`${tag} method preference in prompt`, path === 'business'
       ? prompt.includes('**Lean Canvas with Lean Startup**\n') || prompt.includes(': **Lean Canvas with Lean Startup**')
-      : prompt.includes('No, choose one for me'));
+      : prompt.includes(`: **${expected}**`));
+    check(`${tag} prompt carries the tap answers`, prompt.includes(path === 'automate' ? 'What the task is like: The same steps every time' : path === 'business' ? "What I'm making: Something physical" : 'Customers so far: Not yet'));
+    check(`${tag} prompt demands one question at a time with options`, prompt.includes('Ask exactly ONE question per reply') && prompt.includes('Something else: tell me in your own words'));
     await page.getByRole('button', { name: 'Copy prompt' }).click();
     const clip = await page.evaluate(() => navigator.clipboard.readText());
     check(`${tag} copy puts prompt on clipboard`, clip === prompt);
@@ -136,6 +144,7 @@ for (const [sizeName, viewport] of Object.entries(sizes)) {
   check(`${tag} Spanish by default, no preview note`, await page.locator('#banner').isHidden());
   await page.getByRole('button', { name: 'Empezar' }).click();
   await page.locator('[data-path="automate"]').click();
+  await page.getByRole('button', { name: 'Siguiente' }).click();
   await page.getByRole('button', { name: 'Usar este' }).click();
   for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'Siguiente' }).click();
   check(`${tag} code-or-AI step in Spanish`, (await page.textContent('h1')).includes('¿Código o IA?'));
@@ -162,6 +171,13 @@ for (const [sizeName, viewport] of Object.entries(sizes)) {
   guard = 0;
   while (!(await page.evaluate(() => !!document.activeElement?.dataset?.path)) && guard++ < 15) await page.keyboard.press('Tab');
   await page.keyboard.press('Enter');
+  // Tap step by keyboard: Tab to the first option, Space to pick it, then on to Next
+  await page.locator('input[data-profile]').first().waitFor();
+  guard = 0;
+  while (!(await page.evaluate(() => !!document.activeElement?.dataset?.profile)) && guard++ < 15) await page.keyboard.press('Tab');
+  await page.keyboard.press('Space');
+  check('[launch] tap answer by keyboard', await page.locator('input[data-profile]').first().isChecked());
+  await page.getByRole('button', { name: 'Next' }).click();
   await page.locator('#f-goal').focus();
   await page.keyboard.type('Keyboard only goal');
   check('[launch] keyboard alone reaches the goal step and types', (await page.inputValue('#f-goal')) === 'Keyboard only goal');
@@ -181,6 +197,7 @@ for (const [sizeName, viewport] of Object.entries(sizes)) {
   await page.goto(base);
   await page.getByRole('button', { name: 'Start' }).click();
   await page.locator('[data-path="business"]').click();
+  await page.getByRole('button', { name: 'Next' }).click();
   await page.fill('#f-goal', 'Sell bread');
   for (let i = 0; i < 5; i++) await page.getByRole('button', { name: 'Next' }).click();
   check('[update] done step offers the update box', await page.getByRole('button', { name: 'Paste an update from your AI' }).isVisible());
@@ -213,6 +230,7 @@ for (const [sizeName, viewport] of Object.entries(sizes)) {
   await page.goto(base + '/?count');
   await page.getByRole('button', { name: 'Start' }).click();
   await page.locator('[data-path="customers"]').click();
+  await page.getByRole('button', { name: 'Next' }).click();
   await page.fill('#f-goal', goal);
   for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'Next' }).click();
   await page.getByRole('button', { name: 'Copy prompt' }).click();

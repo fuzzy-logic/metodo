@@ -32,8 +32,8 @@
     "title": "¿Qué quieres hacer?",
     "options": {
       "business": {
-        "title": "Empezar un negocio",
-        "text": "Convierte una idea en algo por lo que la gente pague."
+        "title": "Crear un producto o negocio",
+        "text": "Desarrolla una idea, empieza a venderla o haz crecer lo que ya vendes."
       },
       "automate": {
         "title": "Automatizar una tarea",
@@ -80,7 +80,8 @@
     "lessons": [
       "l2",
       "l3"
-    ]
+    ],
+    "suggested": "Sugerido para ti"
   },
   "wanted": {
     "title": "¿Qué quieres tener al final?",
@@ -140,71 +141,71 @@
         "business": [
           [
             "ai",
-            "Para una panadería, te sugiero un Lean Canvas: encaja con un negocio local pequeño. ¿Seguimos con este?"
+            "Para un producto de comida nuevo, te sugiero un Lean Canvas. ¿Seguimos con este? A) Sí  B) Muéstrame otra opción  C) Otra cosa"
           ],
           [
             "you",
-            "Sí."
+            "A"
           ],
           [
             "ai",
-            "¿Quién te imaginas que compraría tu pan primero?"
+            "¿Quién te imaginas que compraría tu pan primero? Elige todas las que apliquen: A) Vecinos  B) Gente de la feria del sábado  C) Cafeterías cercanas  D) Otra cosa: dímelo con tus palabras"
           ],
           [
             "you",
-            "Mis vecinos, creo."
+            "A y B"
           ],
           [
             "ai",
-            "Profundicemos en eso. ¿Algún vecino te ha pedido comprarte pan? ¿Qué te dijo?"
+            "Profundicemos en los vecinos. ¿Alguno te ha pedido comprarte pan? Elige una: A) Sí, más de una vez  B) Una vez  C) Nunca  D) Otra cosa"
           ]
         ],
         "automate": [
           [
             "ai",
-            "Es una tarea que se repite con pasos claros, así que usaría el mapeo de procesos. ¿Seguimos con este?"
+            "Es una rutina con pasos claros, así que usaría el mapeo de procesos. ¿Seguimos con este? A) Sí  B) Muéstrame otra opción  C) Otra cosa"
           ],
           [
             "you",
-            "Sí."
+            "A"
           ],
           [
             "ai",
-            "¿Qué inicia el trabajo cada mes?"
+            "¿Cómo llegan las facturas? Elige todas las que apliquen: A) Adjuntas en correos  B) En papel  C) En el sitio de un proveedor  D) Otra cosa: dímelo con tus palabras"
           ],
           [
             "you",
-            "Llegan las facturas."
+            "A, y algunas en papel"
           ],
           [
             "ai",
-            "¿Cómo llegan: adjuntas en un correo, en papel, en el sitio de un proveedor? ¿Las 40 son iguales?"
+            "¿Las 40 se ven iguales? Elige una: A) Sí, mismo formato  B) Hay unos pocos formatos  C) Cada proveedor es distinto  D) Otra cosa"
           ]
         ],
         "customers": [
           [
             "ai",
-            "Todavía estás descubriendo por qué la gente te elegiría, así que usaría Jobs-to-be-Done. ¿Seguimos con este?"
+            "Quieres saber por qué te elegirían, así que usaría Jobs-to-be-Done. ¿Seguimos con este? A) Sí  B) Muéstrame otra opción  C) Otra cosa"
           ],
           [
             "you",
-            "Sí."
+            "A"
           ],
           [
             "ai",
-            "Piensa en tus dos alumnos. ¿Por qué empezaron las clases?"
+            "¿Por qué empezaron las clases tus dos alumnos? Elige todas las que apliquen: A) Para tocar canciones que les encantan  B) Un pasatiempo nuevo  C) Les regalaron una guitarra  D) Otra cosa: dímelo con tus palabras"
           ],
           [
             "you",
-            "Para tocar canciones que les gustan."
+            "A"
           ],
           [
             "ai",
-            "¿Me das un ejemplo real? ¿Qué canción, y qué les impedía aprenderla solos?"
+            "Vamos más a fondo. ¿Qué les impedía aprender esas canciones solos? Elige una: A) Los videos iban muy rápido  B) Nadie los corregía  C) No tenían tiempo de practicar  D) Otra cosa"
           ]
         ]
       },
-      "tip": "Tú decides el ritmo. Di **más a fondo** para preguntas más precisas, o **suficiente** para seguir adelante."
+      "tip": "Una pregunta a la vez, con opciones. Responde con una letra, varias letras o tus propias palabras. Di **más a fondo** para preguntas más precisas, o **suficiente** para seguir adelante."
     }
   },
   "done": {
@@ -433,5 +434,13 @@
     "apply": "Actualizar mi instrucción",
     "applied": "Actualizada. Tu próxima conversación empieza desde aquí.",
     "invalid": "Eso no parece una actualización de Método. Copia el bloque completo, desde METODO."
+  },
+  "profile": {
+    "why": "Esto decide qué método encaja: una app, una panadería y un servicio de asesoría necesitan preguntas distintas. Toca una respuesta en cada una, o sáltalas si no estás seguro.",
+    "titles": {
+      "business": "Cuéntame de tu idea",
+      "automate": "Cuéntame de la tarea",
+      "customers": "Cuéntame de tus clientes"
+    }
   }
 }

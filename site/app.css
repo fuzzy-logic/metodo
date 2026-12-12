@@ -137,3 +137,7 @@ table.tools th, table.tools td { text-align: left; vertical-align: top; padding:
 .choices #f-method { margin-top: .25rem; }
 .lesson { margin: 1.25rem 0 0; }
 .lesson:not([open]) { padding-top: .6rem; padding-bottom: .6rem; }
+.taps { margin-bottom: 1.25rem; }
+.choice.compact { padding: .65rem .9rem; }
+.badge { display: inline-block; font-style: normal; font-size: .75rem; font-weight: 700; color: var(--accent-ink);
+  background: var(--accent); border-radius: 99px; padding: .1rem .55rem; margin-bottom: .3rem; }

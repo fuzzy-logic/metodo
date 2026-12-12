@@ -1,5 +1,5 @@
 // Método wizard. Plain ES module, no framework, no network calls except loading its own content files.
-import { renderPrompt, parseUpdate } from '/src/render.mjs';
+import { renderPrompt, parseUpdate, suggestMethod } from '/src/render.mjs';
 
 const LS = { lang: 'metodo.lang', draft: 'metodo.draft', saved: 'metodo.saved', lessons: 'metodo.lessons' };
 const store = {
@@ -13,7 +13,7 @@ const app = $('#app');
 let C = null;           // content for the current language: { ui, template, paths, tools, parts }
 let lang = 'en';
 let fellBack = false;   // true when the chosen language isn't translated yet
-const blank = () => ({ path: '', goal: '', have: '', method: '', wanted: '' });
+const blank = () => ({ path: '', profile: {}, goal: '', have: '', method: '', wanted: '' });
 let state = store.get(LS.draft, null) || { step: 'welcome', answers: blank(), editingId: null };
 let showLessons = store.get(LS.lessons, true);
 let view = 'wizard';    // or 'saved'
@@ -26,7 +26,9 @@ const fill = (s, vars) => s.replace(/\{(\w+)\}/g, (_, k) => (k in vars ? vars[k]
 const save = () => store.set(LS.draft, state);
 
 function steps() {
-  const s = ['welcome', 'path', 'goal', 'have', 'method', 'wanted'];
+  const s = ['welcome', 'path'];
+  if (C?.paths[state.answers.path]?.profile?.length) s.push('profile');
+  s.push('goal', 'have', 'method', 'wanted');
   if (state.answers.path === 'automate') s.push('repeatable');
   s.push('prompt', 'done');
   return s;
@@ -166,6 +168,16 @@ const views = {
       `<button type="button" class="option" data-path="${k}" aria-pressed="${state.answers.path === k}">
         <strong>${esc(o.title)}</strong><span>${esc(o.text)}</span></button>`).join('')}</div>`;
   },
+  // Decision-tree step: one tap per question; the answers pick the suggested method.
+  profile() {
+    const p = C.paths[state.answers.path]; const u = C.ui.profile; const cur = state.answers.profile || {};
+    return `<h1>${esc(u.titles[state.answers.path])}</h1>${p.profile.map((q) => `
+      <fieldset class="plain choices taps"><legend class="field strong">${esc(q.question)}</legend>
+      ${q.options.map((o) => `<label class="choice compact"><input type="radio" name="pf-${esc(q.id)}" value="${esc(o.value)}" data-profile="${esc(q.id)}" ${cur[q.id] === o.value ? 'checked' : ''}>
+        <span><strong>${esc(o.label)}</strong><small>${esc(o.text)}</small></span></label>`).join('')}
+      </fieldset>`).join('')}
+      <p class="muted">${esc(u.why)}</p>`;
+  },
   goal: () => fieldStep('goal', true),
   have: () => fieldStep('have'),
   method() {
@@ -173,12 +185,13 @@ const views = {
     const u = C.ui.method; const p = C.paths[state.answers.path];
     const cur = state.answers.method; const names = p.methods.map((m) => m.name);
     const other = cur !== '' && !names.includes(cur);
-    const choice = (value, title, text, checked) => `<label class="choice"><input type="radio" name="m" value="${esc(value)}" ${checked ? 'checked' : ''}>
-      <span><strong>${esc(title)}</strong>${text ? `<small>${esc(text)}</small>` : ''}</span></label>`;
+    const suggested = suggestMethod(p, state.answers.profile);
+    const choice = (value, title, text, checked, isSuggested) => `<label class="choice"><input type="radio" name="m" value="${esc(value)}" ${checked ? 'checked' : ''}>
+      <span>${isSuggested ? `<em class="badge">${esc(u.suggested)}</em>` : ''}<strong>${esc(title)}</strong>${text ? `<small>${esc(text)}</small>` : ''}</span></label>`;
     return `<h1>${esc(u.title)}</h1>
       <fieldset class="plain choices"><legend class="field strong">${esc(u.question)}</legend>
       ${choice('', u.auto, u.autoText, cur === '')}
-      ${p.methods.map((m) => choice(m.name, m.name, `${C.parts.fitsWhen}: ${m.fitsWhen}`, cur === m.name)).join('')}
+      ${p.methods.map((m) => choice(m.name, m.name, `${C.parts.fitsWhen}: ${m.fitsWhen}`, cur === m.name, m === suggested)).join('')}
       ${choice('__other', u.other, '', other)}
       <input type="text" id="f-method" data-field="method" placeholder="${esc(u.otherPlaceholder)}" aria-label="${esc(u.other)}" value="${other ? esc(cur) : ''}" ${other ? '' : 'hidden'}>
       </fieldset>${lessonBlock('method')}`;
@@ -288,7 +301,7 @@ function render() {
 
 function updatePanel() {
   const panel = $('#promptPanel'); const toggle = $('#togglePrompt');
-  const show = view === 'wizard' && state.answers.path && ['goal', 'have', 'method', 'wanted', 'repeatable'].includes(state.step);
+  const show = view === 'wizard' && state.answers.path && ['profile', 'goal', 'have', 'method', 'wanted', 'repeatable'].includes(state.step);
   const wide = matchMedia('(min-width: 900px)').matches;
   document.querySelector('.layout').classList.toggle('with-panel', !!show && wide);
   toggle.hidden = !show || wide;
@@ -320,6 +333,15 @@ document.addEventListener('input', (e) => {
 });
 
 document.addEventListener('change', async (e) => {
+  if (e.target.dataset?.profile) {
+    // Follow the tree: if the method is still the old suggestion (or unset), move it to the new one.
+    const p = C.paths[state.answers.path];
+    const before = suggestMethod(p, state.answers.profile)?.name || '';
+    state.answers.profile = { ...(state.answers.profile || {}), [e.target.dataset.profile]: e.target.value };
+    const after = suggestMethod(p, state.answers.profile)?.name || '';
+    if (state.answers.method === '' || state.answers.method === before) state.answers.method = after;
+    save(); updatePanel();
+  }
   if (e.target.name === 'm') {
     const other = e.target.value === '__other';
     const box = $('#f-method'); box.hidden = !other;
@@ -343,8 +365,8 @@ document.addEventListener('change', async (e) => {
 document.addEventListener('click', async (e) => {
   const t = e.target.closest('button, a'); if (!t) return;
   if (t.dataset.path) {
-    if (state.answers.path !== t.dataset.path) state.answers.path = t.dataset.path;
-    state.step = 'goal'; save(); render(); window.scrollTo(0, 0); return;
+    if (state.answers.path !== t.dataset.path) { state.answers.path = t.dataset.path; state.answers.profile = {}; state.answers.method = ''; }
+    state.step = steps()[2]; save(); render(); window.scrollTo(0, 0); return;
   }
   if (t.dataset.useExample) {
     const k = t.dataset.useExample; state.answers[k] = C.ui[k].examples[state.answers.path];

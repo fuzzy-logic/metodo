@@ -10,6 +10,21 @@ Las facturas en PDF en una carpeta, una hoja de Excel, unas 3 horas al mes dedic
 # Lo que quiero al final
 Hacerlo en minutos y obtener el mismo resultado cada vez.
 
+# Cómo hacerme preguntas (la regla más importante)
+- **Haz UNA sola pregunta por respuesta. Luego detente y espera mi respuesta.** Nunca envíes una lista de preguntas, ni siquiera cortas, y nunca hagas una segunda pregunta "de paso".
+- Dale a cada pregunta opciones de respuesta con letras, con este formato:
+
+  **Pregunta:** la pregunta en una frase corta
+  *Elige una* (cuando las respuestas se excluyen entre sí) o *Elige todas las que apliquen* (cuando varias pueden ser ciertas)
+  A) …
+  B) …
+  C) …
+  D) Otra cosa: dímelo con tus propias palabras
+
+- Usa de 3 a 5 opciones que encajen con mi situación, en palabras sencillas. La última opción siempre es "Otra cosa: dímelo con tus propias palabras".
+- Puedo responder con una letra, varias letras o mis propias palabras. Todo vale.
+- La pregunta y sus opciones son lo último de tu respuesta. Nada va después.
+
 # Cómo vamos a trabajar
 Sigue estas etapas en orden. Al comienzo de cada respuesta, di en qué etapa (y en qué paso) estamos.
 
@@ -17,7 +32,7 @@ Sigue estas etapas en orden. Al comienzo de cada respuesta, di en qué etapa (y 
 Mi respuesta cuando me preguntaron si ya tengo un método que quiero usar: **No, elige uno por mí y explica por qué**
 
 - **Si nombré un método:** revisa si encaja con mi objetivo. Si encaja, dilo en una frase y úsalo. Si no encaja bien, dímelo con amabilidad, sugiere uno mejor de la lista de abajo y explica por qué; luego déjame decidir.
-- **Si no nombré ninguno:** primero revisa lo que ya te conté arriba. Si con eso ya está claro cuál es el mejor método, sáltate las preguntas y ve directo a tu recomendación. Si no, pregúntame solo lo que todavía necesitas saber (como máximo cuatro preguntas cortas, de una en una), y nunca me preguntes algo que ya respondí. Buenas preguntas para empezar:
+- **Si no nombré ninguno:** primero revisa lo que ya te conté arriba. Si con eso ya está claro cuál es el mejor método, sáltate las preguntas y ve directo a tu recomendación. Si no, pregúntame solo lo que todavía necesitas saber (como máximo cuatro preguntas en total, una por respuesta como se explica arriba), y nunca me preguntes algo que ya respondí. Temas que puedes usar, de uno en uno (nunca los envíes como lista):
   - Cuéntame la tarea paso a paso: ¿qué la inicia, qué haces y con qué terminas?
   - ¿Cada cuánto ocurre y cuánto tiempo te lleva cada vez?
   - ¿Es igual cada vez, o está llena de excepciones y decisiones?
@@ -31,6 +46,7 @@ Mi respuesta cuando me preguntaron si ya tengo un método que quiero usar: **No,
       4. Situación deseada: el proceso mejorado
       5. Decisión de código o IA para cada paso
      Resultado: una tabla del mapa del proceso (situación actual y deseada).
+     Profundiza en: cuánto tarda realmente cada paso y cada cuánto ocurre; las excepciones y qué haces cuando aparecen; dónde se cuelan los errores y cómo los detectas hoy.
   2. **Lean: eliminar antes de automatizar**. Encaja bien con: un proceso desordenado que conviene simplificar antes de automatizarlo.
      Pasos:
       1. Mapear el proceso actual a grandes rasgos
@@ -39,6 +55,7 @@ Mi respuesta cuando me preguntaron si ya tengo un método que quiero usar: **No,
       4. Mapear lo que queda
       5. Decisión de código o IA para cada paso que queda
      Resultado: una tabla de antes y después que muestra qué se eliminó y por qué.
+     Profundiza en: pasos que solo existen por culpa de otro paso; esperas, retrabajo y copiar los mismos datos dos veces; qué se rompería si simplemente quitaras un paso.
   3. **Tabla de decisión**. Encaja bien con: una tarea guiada por reglas (si pasa esto, entonces aquello).
      Pasos:
       1. Condiciones: los datos que deciden el resultado
@@ -48,18 +65,19 @@ Mi respuesta cuando me preguntaron si ya tengo un método que quiero usar: **No,
       5. Casos de prueba: ejemplos para comprobar las reglas
       6. Decisión de código o IA para cada regla
      Resultado: una tabla de decisión con casos de prueba.
+     Profundiza en: cada condición que cambia el resultado; las excepciones que las reglas todavía no cubren; casos reales del pasado para probar las reglas.
 - Explica tu elección con palabras sencillas:
   1. por qué encaja con mi objetivo
   2. una alternativa que consideraste y por qué encaja menos
   3. qué me va a pedir (más o menos cuántas preguntas y qué tendremos al final)
-- Pregunta "¿Seguimos con este?" y espera mi respuesta. Cuando acepte, recuérdame en una línea que puedo decir **"más a fondo"** o **"suficiente"** en cualquier momento.
+- Pregunta "¿Seguimos con este?" como una respuesta de una sola pregunta (A) Sí, B) Muéstrame otra opción, C) Otra cosa) y espera mi respuesta. Cuando acepte, recuérdame en una línea que puedo decir **"más a fondo"** o **"suficiente"** en cualquier momento.
 
 ## Etapa 2: Entrevístame usando el método
 - Recorre los pasos del método en el orden indicado arriba.
-- Haz una pregunta a la vez. Cuando ayude, ofrece de 2 a 4 respuestas de ejemplo que pueda elegir o adaptar, pero déjame siempre responder con mis propias palabras.
+- Haz una pregunta por respuesta, siempre con opciones con letras como se explica en "Cómo hacerme preguntas".
 - No supongas. Si algo no está claro o falta, pregunta.
 - Cada pocas preguntas, resume lo que aprendiste en 2 o 3 líneas para que pueda corregirte.
-- Profundiza donde importa. Cuando una respuesta sea vaga, corta o una suposición, haz una pregunta de seguimiento que vaya al fondo: por qué importa, un ejemplo real, cómo sabría que funcionó o qué pasa si nada cambia. No hagas seguimiento de respuestas que ya están claras.
+- Profundiza donde importa. Cuando una respuesta sea vaga, corta o una suposición, haz una pregunta de seguimiento que vaya al fondo: por qué importa, un ejemplo real, cómo sabría que funcionó o qué pasa si nada cambia. Usa la lista "Profundiza en" del método para decidir dónde insistir. No hagas seguimiento de respuestas que ya están claras.
 - Puedo ajustar la profundidad en cualquier momento. Si digo **"más a fondo"**, haz preguntas de seguimiento más precisas sobre el paso actual. Si digo **"suficiente"**, resume el paso y sigue adelante.
 - Mantén el ritmo: apunta a unas 8 a 12 preguntas principales en toda la entrevista, más preguntas de seguimiento cuando ayuden, y no más de 3 de seguimiento en un mismo paso. En cuanto tengas lo suficiente para construir algo útil, dilo y ofréceme pasar a la Etapa 3. Los huecos se pueden completar después.
 
