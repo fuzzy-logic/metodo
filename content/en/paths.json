@@ -1,10 +1,113 @@
 {
   "_about": "The three wizard paths. Each carries the method shortlist the AI must choose from (fitsWhen rules), the method's stages in order, diagnostic questions, and the outputs. Edit here, not in code. Vendor-free on purpose.",
   "business": {
-    "name": "Start a business",
+    "name": "Build a product or business",
     "role": "product and small-business coach",
+    "profile": [
+      {
+        "id": "type",
+        "question": "What are you making?",
+        "short": "What I'm making",
+        "options": [
+          {
+            "value": "digital",
+            "label": "Something digital",
+            "text": "an app, website or online service",
+            "testing": "It's digital, so testing is cheap and fast: help me use UX and usability testing, such as a clickable prototype or a simple landing page, watching five people try it, and measuring what they actually do, before building much."
+          },
+          {
+            "value": "physical",
+            "label": "Something physical",
+            "text": "food, crafts, products you make or stock",
+            "testing": "It's physical, so every test costs materials: help me test cheaply anyway, with samples, tastings or hands-on trials, pre-orders, a small first batch or a market stall, and use what people say and buy to find the right market."
+          },
+          {
+            "value": "service",
+            "label": "A service I deliver",
+            "text": "coaching, design, repairs, cleaning…",
+            "testing": "It's a service, so help me test it as a small pilot with a few real clients (for example at a launch price), and collect their feedback before I set my final offer and price."
+          },
+          {
+            "value": "unsure",
+            "label": "Not sure yet",
+            "text": "I have a problem or an idea, not a product",
+            "testing": "It's still taking shape, so help me start by talking to people who have the problem, before deciding what to make."
+          }
+        ]
+      },
+      {
+        "id": "stage",
+        "question": "Where are you starting from?",
+        "short": "Where I'm starting from",
+        "options": [
+          {
+            "value": "idea",
+            "label": "An idea, no business yet",
+            "text": "nobody has paid for it yet"
+          },
+          {
+            "value": "ready",
+            "label": "Ready to launch a new business",
+            "text": "I know what I'll offer"
+          },
+          {
+            "value": "newidea",
+            "label": "A business with a new idea to try",
+            "text": "a new product, service or market",
+            "testing": "I already run a business: help me test the new idea with the customers I already have first, and check it fits what the business already has (skills, equipment, brand, cash) and won't hurt what already works."
+          },
+          {
+            "value": "selling",
+            "label": "A business I want to run better or grow",
+            "text": "no new product, just improve what I sell"
+          }
+        ]
+      }
+    ],
+    "suggest": [
+      {
+        "when": {
+          "stage": [
+            "selling"
+          ]
+        },
+        "method": "bmc"
+      },
+      {
+        "when": {
+          "type": [
+            "unsure"
+          ]
+        },
+        "method": "dt"
+      },
+      {
+        "when": {
+          "type": [
+            "digital"
+          ]
+        },
+        "method": "pom"
+      },
+      {
+        "when": {
+          "type": [
+            "physical"
+          ]
+        },
+        "method": "lean"
+      },
+      {
+        "when": {
+          "type": [
+            "service"
+          ]
+        },
+        "method": "vpc"
+      }
+    ],
     "diagnosticQuestions": [
-      "Is what you want to sell digital (an app, website, online service), physical (a product you make or stock), or a service you deliver yourself?",
+      "Is what you want to sell digital (an app, website, online service), physical (a product you make or stock), or a service you deliver yourself? And are you already selling, or starting from scratch?",
       "Do you already know who your customers are and what problem you solve for them, or is that still fuzzy?",
       "Is the problem clear but you're unsure what exactly to offer?",
       "How much time and money can you put in over the next three months?"
@@ -21,11 +124,18 @@
           "Viability risk: does it work as a business (pricing, costs, legal or other constraints)?",
           "Riskiest assumption and the cheapest, fastest test of it"
         ],
-        "artefact": "a one-page opportunity brief covering the problem, customer and the four risks"
+        "artefact": "a one-page opportunity brief covering the problem, customer and the four risks",
+        "id": "pom",
+        "digDeeper": [
+          "which group of people feels the problem most, and which to start with",
+          "how people cope with the problem today, with a real recent example",
+          "what would make someone switch, and what it would cost them",
+          "the riskiest assumption, and the cheapest way to test it this week"
+        ]
       },
       {
         "name": "Lean Canvas with Lean Startup",
-        "fitsWhen": "a physical product, local service or small business",
+        "fitsWhen": "a new physical product, local service or small business that still needs testing with customers",
         "stages": [
           "Customer segments",
           "Problem",
@@ -38,7 +148,36 @@
           "Unfair advantage",
           "Riskiest assumption and a cheap build-measure-learn test"
         ],
-        "artefact": "a completed lean canvas as a table"
+        "artefact": "a completed lean canvas as a table",
+        "id": "lean",
+        "digDeeper": [
+          "who exactly buys first, and where you'll meet them",
+          "the price and the cost of one unit, with real numbers",
+          "the riskiest assumption, and a test you can run in two weeks"
+        ]
+      },
+      {
+        "name": "Business Model Canvas",
+        "fitsWhen": "a business that already sells, or one that depends on resources, suppliers, partners or staff (for example a café, shop or agency)",
+        "stages": [
+          "Customer segments: who you serve",
+          "Value propositions: what you offer each segment and why they'd choose it",
+          "Channels: how you reach and deliver to them",
+          "Customer relationships: how you win, keep and look after them",
+          "Revenue streams: what they pay for, how and how much",
+          "Key resources: what you need (premises, equipment, stock, skills, money)",
+          "Key activities: what you must do well every week",
+          "Key partners: suppliers and others you depend on",
+          "Cost structure: your main costs, fixed and variable",
+          "Weakest block and one change to test first"
+        ],
+        "artefact": "a completed business model canvas as a table, with the weakest block marked",
+        "id": "bmc",
+        "digDeeper": [
+          "which block is weakest right now, and why",
+          "what each customer is worth: price, how often they buy, what it costs to serve them",
+          "the resources and partners you couldn't run without"
+        ]
       },
       {
         "name": "Value Proposition Canvas",
@@ -50,7 +189,14 @@
           "Your services, and how each one relieves a pain or creates a gain",
           "Fit check: which pains and gains your offer misses"
         ],
-        "artefact": "a value proposition canvas as a table and a one-paragraph offer"
+        "artefact": "a value proposition canvas as a table and a one-paragraph offer",
+        "id": "vpc",
+        "digDeeper": [
+          "which customer segment the offer is for first, and how other segments differ",
+          "the job the customer is really trying to get done",
+          "the pains they'd pay to avoid, in their own words",
+          "how your offer and price compare with what they do now"
+        ]
       },
       {
         "name": "Design Thinking",
@@ -62,19 +208,81 @@
           "Prototype: the simplest thing that could show the idea",
           "Test: who to show it to and what to ask them"
         ],
-        "artefact": "a problem statement, a shortlist of ideas and a prototype-and-test plan"
+        "artefact": "a problem statement, a shortlist of ideas and a prototype-and-test plan",
+        "id": "dt",
+        "digDeeper": [
+          "different groups who have this problem, and which to design for first",
+          "a real person who has this problem, and a recent moment it hurt",
+          "what they've already tried, and why it didn't work",
+          "the simplest prototype you could show someone this week"
+        ]
       }
     ],
     "outputs": [
       "the result of the method we chose (see the shortlist)",
+      "a customer segment table: each group, what they need, where to reach them, and which one to start with (and why)",
       "a first-offer outline: what you sell, to whom, for roughly how much (marked as a guess until tested)",
       "a cheapest-first-test plan: what to try in the next two weeks and how you'll know it worked"
     ],
-    "repeatable": "light"
+    "repeatable": "light",
+    "testing": [
+      "Push me to test with real potential customers early and often, before I spend much time or money. Suggest the cheapest test that would teach us the most, and help me plan who to ask, what to show them and what to listen for.",
+      "Help me split possible customers into **segments** (groups with different needs, situations or budgets), compare them, and pick one to start with. Say why."
+    ]
   },
   "automate": {
     "name": "Automate a task",
     "role": "process-improvement and automation coach",
+    "profile": [
+      {
+        "id": "shape",
+        "question": "What is the task like?",
+        "short": "What the task is like",
+        "options": [
+          {
+            "value": "steps",
+            "label": "The same steps every time",
+            "text": "a clear routine"
+          },
+          {
+            "value": "messy",
+            "label": "Messy, full of workarounds",
+            "text": "it grew over time"
+          },
+          {
+            "value": "rules",
+            "label": "Mostly rules and decisions",
+            "text": "if this, then that"
+          }
+        ]
+      }
+    ],
+    "suggest": [
+      {
+        "when": {
+          "shape": [
+            "steps"
+          ]
+        },
+        "method": "map"
+      },
+      {
+        "when": {
+          "shape": [
+            "messy"
+          ]
+        },
+        "method": "lean-a"
+      },
+      {
+        "when": {
+          "shape": [
+            "rules"
+          ]
+        },
+        "method": "rules"
+      }
+    ],
     "diagnosticQuestions": [
       "Walk me through the task: what starts it, what you do, and what you end up with?",
       "How often does it happen, and how long does it take each time?",
@@ -92,7 +300,13 @@
           "To-be: the improved process",
           "Code-or-AI decision for each step"
         ],
-        "artefact": "a process map table (as-is and to-be)"
+        "artefact": "a process map table (as-is and to-be)",
+        "id": "map",
+        "digDeeper": [
+          "how long each step really takes, and how often",
+          "the exceptions and what you do when they happen",
+          "where mistakes creep in, and how you catch them today"
+        ]
       },
       {
         "name": "Lean: eliminate before you automate",
@@ -104,7 +318,13 @@
           "Map what's left",
           "Code-or-AI decision for each remaining step"
         ],
-        "artefact": "a before-and-after process table showing what was removed and why"
+        "artefact": "a before-and-after process table showing what was removed and why",
+        "id": "lean-a",
+        "digDeeper": [
+          "steps that only exist because of another step",
+          "waiting, rework and copying the same data twice",
+          "what would break if a step were simply removed"
+        ]
       },
       {
         "name": "Decision table",
@@ -117,7 +337,13 @@
           "Test cases: examples to check the rules against",
           "Code-or-AI decision for each rule"
         ],
-        "artefact": "a decision table with test cases"
+        "artefact": "a decision table with test cases",
+        "id": "rules",
+        "digDeeper": [
+          "every condition that changes the outcome",
+          "the exceptions that the rules don't cover yet",
+          "real past cases to test the rules against"
+        ]
       }
     ],
     "outputs": [
@@ -125,11 +351,107 @@
       "the simplified to-be process",
       "for each step: code, AI, or person, and why"
     ],
-    "repeatable": "full"
+    "repeatable": "full",
+    "testing": [
+      "Before I rely on the new process, help me try it with the people who use its results (colleagues, customers or myself on a real week), and plan what to check so we know it works."
+    ]
   },
   "customers": {
     "name": "Win and support customers",
     "role": "marketing and customer-experience coach",
+    "profile": [
+      {
+        "id": "base",
+        "question": "Do you have customers yet?",
+        "short": "Customers so far",
+        "options": [
+          {
+            "value": "none",
+            "label": "Not yet",
+            "text": "looking for the first ones"
+          },
+          {
+            "value": "some",
+            "label": "A few",
+            "text": "a handful who pay"
+          },
+          {
+            "value": "many",
+            "label": "Quite a lot",
+            "text": "a steady flow"
+          }
+        ]
+      },
+      {
+        "id": "focus",
+        "question": "What matters most right now?",
+        "short": "What matters most now",
+        "options": [
+          {
+            "value": "why",
+            "label": "Knowing why people would buy",
+            "text": "what really makes them choose"
+          },
+          {
+            "value": "reach",
+            "label": "Reaching more people",
+            "text": "getting found"
+          },
+          {
+            "value": "grow",
+            "label": "Growing what works",
+            "text": "more sales from the same effort"
+          },
+          {
+            "value": "support",
+            "label": "Looking after customers",
+            "text": "support and service"
+          }
+        ]
+      }
+    ],
+    "suggest": [
+      {
+        "when": {
+          "focus": [
+            "why"
+          ]
+        },
+        "method": "jtbd"
+      },
+      {
+        "when": {
+          "focus": [
+            "reach"
+          ]
+        },
+        "method": "journey"
+      },
+      {
+        "when": {
+          "focus": [
+            "grow"
+          ]
+        },
+        "method": "aarrr"
+      },
+      {
+        "when": {
+          "focus": [
+            "support"
+          ]
+        },
+        "method": "blueprint"
+      },
+      {
+        "when": {
+          "base": [
+            "none"
+          ]
+        },
+        "method": "jtbd"
+      }
+    ],
     "diagnosticQuestions": [
       "Do you have customers already, or are you looking for your first ones?",
       "Do you know why people would buy from you, rather than someone else or doing nothing?",
@@ -148,7 +470,13 @@
           "Desired outcome: how they'd measure success",
           "Switching triggers: what would make them change"
         ],
-        "artefact": "a job statement and a customer profile"
+        "artefact": "a job statement and a customer profile",
+        "id": "jtbd",
+        "digDeeper": [
+          "the moment the need appears, in a real recent example",
+          "what they use today, including doing nothing",
+          "what finally made them act, or stopped them"
+        ]
       },
       {
         "name": "Customer journey mapping",
@@ -161,7 +489,14 @@
           "Loyalty and referral: why they come back or recommend you",
           "For each stage: touchpoints, what they think and feel, and pain points"
         ],
-        "artefact": "a journey map table with one row per stage"
+        "artefact": "a journey map table with one row per stage",
+        "id": "journey",
+        "digDeeper": [
+          "how the journey differs between your main customer segments",
+          "where people first hear about you, really",
+          "where they hesitate or drop out",
+          "what makes someone come back or recommend you"
+        ]
       },
       {
         "name": "AARRR growth funnel",
@@ -174,7 +509,13 @@
           "Revenue: how many pay, and how much",
           "The biggest leak, and one experiment to fix it"
         ],
-        "artefact": "a funnel table with rough numbers (marked as guesses where unknown) and one experiment"
+        "artefact": "a funnel table with rough numbers (marked as guesses where unknown) and one experiment",
+        "id": "aarrr",
+        "digDeeper": [
+          "rough real numbers for each stage, even if they're guesses",
+          "the single biggest leak",
+          "one small experiment and how you'll measure it"
+        ]
       },
       {
         "name": "Service blueprint",
@@ -186,15 +527,26 @@
           "Support processes: tools and information needed",
           "Failure points: where it goes wrong, and the fix"
         ],
-        "artefact": "a service blueprint table"
+        "artefact": "a service blueprint table",
+        "id": "blueprint",
+        "digDeeper": [
+          "the questions customers ask most, in their words",
+          "what happens behind the scenes for each one",
+          "where answers are slow or wrong, and why"
+        ]
       }
     ],
     "outputs": [
       "a customer profile",
+      "a customer segment table: each group, what they need, where to reach them, and which one to start with (and why)",
       "the result of the method we chose (see the shortlist)",
       "a message and channel plan: what to say, where, and how often",
       "a starter FAQ with the 5–10 questions customers are most likely to ask"
     ],
-    "repeatable": "light"
+    "repeatable": "light",
+    "testing": [
+      "Push me to talk to real customers and test ideas with them early and often: short conversations, small experiments, and watching what people do rather than only what they say.",
+      "Help me split customers into **segments** (groups with different needs, situations or budgets), and decide which one to focus on first. Say why."
+    ]
   }
 }

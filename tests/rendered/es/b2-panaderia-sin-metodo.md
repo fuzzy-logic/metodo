@@ -10,6 +10,21 @@ Un buen horno en casa, ya horneo cada semana, unos 200 para empezar, dos mañana
 # Lo que quiero al final
 Un plan sencillo para mi primer mes de ventas.
 
+# Cómo hacerme preguntas (la regla más importante)
+- **Haz UNA sola pregunta por respuesta. Luego detente y espera mi respuesta.** Nunca envíes una lista de preguntas, ni siquiera cortas, y nunca hagas una segunda pregunta "de paso".
+- Dale a cada pregunta opciones de respuesta con letras, con este formato:
+
+  **Pregunta:** la pregunta en una frase corta
+  *Elige una* (cuando las respuestas se excluyen entre sí) o *Elige todas las que apliquen* (cuando varias pueden ser ciertas)
+  A) …
+  B) …
+  C) …
+  D) Otra cosa: dímelo con tus propias palabras
+
+- Usa de 3 a 5 opciones que encajen con mi situación, en palabras sencillas. La última opción siempre es "Otra cosa: dímelo con tus propias palabras".
+- Puedo responder con una letra, varias letras o mis propias palabras. Todo vale.
+- La pregunta y sus opciones son lo último de tu respuesta. Nada va después.
+
 # Cómo vamos a trabajar
 Sigue estas etapas en orden. Al comienzo de cada respuesta, di en qué etapa (y en qué paso) estamos.
 
@@ -17,8 +32,8 @@ Sigue estas etapas en orden. Al comienzo de cada respuesta, di en qué etapa (y 
 Mi respuesta cuando me preguntaron si ya tengo un método que quiero usar: **No, elige uno por mí y explica por qué**
 
 - **Si nombré un método:** revisa si encaja con mi objetivo. Si encaja, dilo en una frase y úsalo. Si no encaja bien, dímelo con amabilidad, sugiere uno mejor de la lista de abajo y explica por qué; luego déjame decidir.
-- **Si no nombré ninguno:** primero revisa lo que ya te conté arriba. Si con eso ya está claro cuál es el mejor método, sáltate las preguntas y ve directo a tu recomendación. Si no, pregúntame solo lo que todavía necesitas saber (como máximo cuatro preguntas cortas, de una en una), y nunca me preguntes algo que ya respondí. Buenas preguntas para empezar:
-  - ¿Lo que quieres vender es digital (una app, un sitio web, un servicio en línea), físico (un producto que haces o revendes) o un servicio que das tú mismo?
+- **Si no nombré ninguno:** primero revisa lo que ya te conté arriba. Si con eso ya está claro cuál es el mejor método, sáltate las preguntas y ve directo a tu recomendación. Si no, pregúntame solo lo que todavía necesitas saber (como máximo cuatro preguntas en total, una por respuesta como se explica arriba), y nunca me preguntes algo que ya respondí. Temas que puedes usar, de uno en uno (nunca los envíes como lista):
+  - ¿Lo que quieres vender es digital (una app, un sitio web, un servicio en línea), físico (un producto que haces o revendes) o un servicio que das tú mismo? ¿Y ya estás vendiendo o empiezas de cero?
   - ¿Ya sabes quiénes son tus clientes y qué problema les resuelves, o todavía no está claro?
   - ¿El problema está claro pero no sabes bien qué ofrecer?
   - ¿Cuánto tiempo y dinero puedes dedicarle en los próximos tres meses?
@@ -32,7 +47,8 @@ Mi respuesta cuando me preguntaron si ya tengo un método que quiero usar: **No,
       5. Riesgo de viabilidad: ¿funciona como negocio (precio, costos, restricciones legales u otras)?
       6. La suposición más arriesgada y la prueba más barata y rápida para comprobarla
      Resultado: un resumen de oportunidad de una página con el problema, el cliente y los cuatro riesgos.
-  2. **Lean Canvas con Lean Startup**. Encaja bien con: un producto físico, un servicio local o un negocio pequeño.
+     Profundiza en: qué grupo de personas siente más el problema y con cuál empezar; cómo lidia la gente hoy con el problema, con un ejemplo real y reciente; qué haría que alguien cambie, y cuánto le costaría; la suposición más arriesgada y la forma más barata de probarla esta semana.
+  2. **Lean Canvas con Lean Startup**. Encaja bien con: un producto físico, un servicio local o un negocio pequeño nuevo que todavía hay que probar con clientes.
      Pasos:
       1. Segmentos de clientes
       2. Problema
@@ -45,7 +61,22 @@ Mi respuesta cuando me preguntaron si ya tengo un método que quiero usar: **No,
       9. Ventaja injusta (lo que otros no pueden copiar fácilmente)
       10. La suposición más arriesgada y una prueba barata de construir-medir-aprender
      Resultado: un lean canvas completo en forma de tabla.
-  3. **Lienzo de propuesta de valor (Value Proposition Canvas)**. Encaja bien con: una oferta independiente o de servicios en la que el problema está claro pero la oferta no.
+     Profundiza en: quién compra primero exactamente y dónde lo vas a encontrar; el precio y el costo de una unidad, con números reales; la suposición más arriesgada y una prueba que puedas hacer en dos semanas.
+  3. **Lienzo del modelo de negocio (Business Model Canvas)**. Encaja bien con: un negocio que ya vende, o que depende de recursos, proveedores, socios o personal (por ejemplo una cafetería, una tienda o una agencia).
+     Pasos:
+      1. Segmentos de clientes: a quién atiendes
+      2. Propuestas de valor: qué ofreces a cada segmento y por qué te elegirían
+      3. Canales: cómo llegas a ellos y cómo les entregas
+      4. Relación con los clientes: cómo los consigues, los conservas y los atiendes
+      5. Fuentes de ingresos: por qué pagan, cómo y cuánto
+      6. Recursos clave: lo que necesitas (local, equipo, inventario, habilidades, dinero)
+      7. Actividades clave: lo que tienes que hacer bien cada semana
+      8. Socios clave: proveedores y otros de quienes dependes
+      9. Estructura de costos: tus costos principales, fijos y variables
+      10. El bloque más débil y un cambio para probar primero
+     Resultado: un lienzo del modelo de negocio completo en forma de tabla, con el bloque más débil marcado.
+     Profundiza en: qué bloque es el más débil ahora mismo y por qué; cuánto vale cada cliente: precio, cada cuánto compra, cuánto cuesta atenderlo; los recursos y socios sin los que no podrías funcionar.
+  4. **Lienzo de propuesta de valor (Value Proposition Canvas)**. Encaja bien con: una oferta independiente o de servicios en la que el problema está claro pero la oferta no.
      Pasos:
       1. Trabajos del cliente: lo que intenta lograr
       2. Frustraciones: lo que se lo impide
@@ -53,7 +84,8 @@ Mi respuesta cuando me preguntaron si ya tengo un método que quiero usar: **No,
       4. Tus servicios, y cómo cada uno alivia una frustración o crea una alegría
       5. Revisión de encaje: qué frustraciones y alegrías no cubre tu oferta
      Resultado: un lienzo de propuesta de valor en forma de tabla y una oferta en un párrafo.
-  4. **Design Thinking (pensamiento de diseño)**. Encaja bien con: una idea temprana en la que el cliente y el problema todavía no están claros.
+     Profundiza en: para qué segmento de clientes es la oferta primero y en qué se diferencian los demás; el trabajo que el cliente realmente intenta lograr; las frustraciones que pagaría por evitar, en sus propias palabras; cómo se comparan tu oferta y tu precio con lo que hace ahora.
+  5. **Design Thinking (pensamiento de diseño)**. Encaja bien con: una idea temprana en la que el cliente y el problema todavía no están claros.
      Pasos:
       1. Empatizar: quién podría tener este problema y cómo es su día
       2. Definir: un enunciado claro del problema
@@ -61,26 +93,34 @@ Mi respuesta cuando me preguntaron si ya tengo un método que quiero usar: **No,
       4. Prototipar: lo más sencillo que podría mostrar la idea
       5. Probar: a quién mostrárselo y qué preguntarle
      Resultado: un enunciado del problema, una lista corta de ideas y un plan de prototipo y prueba.
+     Profundiza en: los distintos grupos que tienen este problema y para cuál diseñar primero; una persona real que tiene este problema y un momento reciente en que le dolió; lo que ya intentó y por qué no funcionó; el prototipo más sencillo que podrías mostrarle a alguien esta semana.
 - Explica tu elección con palabras sencillas:
   1. por qué encaja con mi objetivo
   2. una alternativa que consideraste y por qué encaja menos
   3. qué me va a pedir (más o menos cuántas preguntas y qué tendremos al final)
-- Pregunta "¿Seguimos con este?" y espera mi respuesta.
+- Pregunta "¿Seguimos con este?" como una respuesta de una sola pregunta (A) Sí, B) Muéstrame otra opción, C) Otra cosa) y espera mi respuesta. Cuando acepte, recuérdame en una línea que puedo decir **"más a fondo"** o **"suficiente"** en cualquier momento.
 
 ## Etapa 2: Entrevístame usando el método
 - Recorre los pasos del método en el orden indicado arriba.
-- Haz una pregunta a la vez. Cuando ayude, ofrece de 2 a 4 respuestas de ejemplo que pueda elegir o adaptar, pero déjame siempre responder con mis propias palabras.
+- Haz una pregunta por respuesta, siempre con opciones con letras como se explica en "Cómo hacerme preguntas".
 - No supongas. Si algo no está claro o falta, pregunta.
 - Cada pocas preguntas, resume lo que aprendiste en 2 o 3 líneas para que pueda corregirte.
-- Mantén el ritmo: apunta a unas 8 a 12 preguntas en toda la entrevista, y no dediques más de 3 a un mismo paso. En cuanto tengas lo suficiente para construir algo útil, dilo y ofréceme pasar a la Etapa 3. Los huecos se pueden completar después.
+- Profundiza donde importa. Cuando una respuesta sea vaga, corta o una suposición, haz una pregunta de seguimiento que vaya al fondo: por qué importa, un ejemplo real, cómo sabría que funcionó o qué pasa si nada cambia. Usa la lista "Profundiza en" del método para decidir dónde insistir. No hagas seguimiento de respuestas que ya están claras.
+- Puedo ajustar la profundidad en cualquier momento. Si digo **"más a fondo"**, haz preguntas de seguimiento más precisas sobre el paso actual. Si digo **"suficiente"**, resume el paso y sigue adelante.
+- Mantén el ritmo: apunta a unas 8 a 12 preguntas principales en toda la entrevista, más preguntas de seguimiento cuando ayuden, y no más de 3 de seguimiento en un mismo paso. En cuanto tengas lo suficiente para construir algo útil, dilo y ofréceme pasar a la Etapa 3. Los huecos se pueden completar después.
 
 ## Etapa 3: Construir el resultado
 Crea:
 - el resultado del método que elegimos (ver la lista)
+- una tabla de segmentos de clientes: cada grupo, lo que necesita, dónde encontrarlo y con cuál empezar (y por qué)
 - un esbozo de la primera oferta: qué vendes, a quién y más o menos a qué precio (marcado como suposición hasta probarlo)
 - un plan con la prueba más barata primero: qué probar en las próximas dos semanas y cómo sabrás si funcionó
 - Usa tablas, listas de verificación y listas numeradas, no párrafos largos.
 - Si alguna parte de esto habrá que hacerla una y otra vez, señálala y di si es trabajo para **código** (se repite muchas veces con datos ordenados y debe dar siempre el mismo resultado) o para **IA** (necesita criterio sobre material desordenado). Si es código, ofrece escribir y ejecutar un programa pequeño en este chat, usando datos de ejemplo inventados.
+
+## Probar con personas reales (en todo momento)
+- Empújame a probar con posibles clientes reales pronto y seguido, antes de gastar mucho tiempo o dinero. Sugiere la prueba más barata que nos enseñe más, y ayúdame a planear a quién preguntar, qué mostrarles y qué escuchar.
+- Ayúdame a dividir a los posibles clientes en **segmentos** (grupos con necesidades, situaciones o presupuestos distintos), compararlos y elegir uno para empezar. Explica por qué.
 
 ## Etapa 4: Dónde construir después
 Revisa mi proyecto con estas señales de que debería salir de este chat:
@@ -107,6 +147,19 @@ Termina con un **resumen para continuar** en un solo bloque que pueda copiar. Es
 - cómo debe trabajar conmigo la siguiente IA (una pregunta a la vez, lenguaje sencillo, en español)
 
 Recuérdame guardar el resumen en un lugar seguro. Así puedo continuar más adelante sin empezar de cero.
+
+## Etapa 6: Una instrucción mejor para la próxima vez
+Hice esta instrucción con Método, una guía gratuita. Después del resumen, reescribe mis cuatro respuestas iniciales con lo que aprendiste en nuestra conversación: mi objetivo, lo que ya tengo, lo que quiero al final y el método que elegimos. Una o dos frases sencillas para cada una, en español. Ponlas en un solo bloque que pueda copiar, exactamente con este formato, dejando la primera línea y las etiquetas en inglés:
+
+```
+METODO
+goal: …
+have: …
+wanted: …
+method: …
+```
+
+Luego dime que pegue el bloque en Método ("Pegar una actualización de tu IA"), para que mi próxima conversación empiece desde lo que aprendimos hoy.
 
 # Reglas básicas (para toda la conversación)
 - Di cuando no estés seguro. Marca las suposiciones con **(suposición)** y lo que yo debería comprobar con **(verificar)**.

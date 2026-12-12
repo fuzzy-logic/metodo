@@ -9,5 +9,8 @@
     "full": "- **Partes repetibles (importante):** para cada paso, decide si lo hace **código, IA o una persona**. Usa código cuando el paso se repite muchas veces con datos ordenados y estructurados (listas, tablas, números) y debe dar siempre el mismo resultado. Usa IA cuando hace falta criterio sobre material desordenado (correos, notas, conversaciones). Déjalo a una persona cuando necesita una decisión o una relación humana.\n- Para los pasos de código: primero pídeme una pequeña muestra de mis datos, con valores inventados, nunca datos reales de clientes ni datos personales. Luego escribe un programa corto, ejecútalo en este chat si puedes, muéstrame el resultado y corrígelo hasta que esté bien. Después dame el programa terminado con instrucciones sencillas para volver a usarlo la próxima vez.\n- Pídeme que mantenga mis datos en una tabla consistente (las mismas columnas cada vez), para que el programa siga funcionando.",
     "light": "- Si alguna parte de esto habrá que hacerla una y otra vez, señálala y di si es trabajo para **código** (se repite muchas veces con datos ordenados y debe dar siempre el mismo resultado) o para **IA** (necesita criterio sobre material desordenado). Si es código, ofrece escribir y ejecutar un programa pequeño en este chat, usando datos de ejemplo inventados."
   },
-  "notSure": "Todavía no lo sé. Pregúntame, por favor."
+  "notSure": "Todavía no lo sé. Pregúntame, por favor.",
+  "profileHeading": "Sobre mi proyecto",
+  "digDeeper": "Profundiza en",
+  "testingHeading": "Probar con personas reales (en todo momento)"
 }

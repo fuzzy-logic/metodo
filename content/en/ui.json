@@ -23,14 +23,34 @@
       "Experts work differently. They get the AI to **interview them first**, using a proven method, and ask for results they can check and reuse.",
       "In about 10 minutes, this guide helps you build **one powerful prompt** for your own goal. You paste it into ChatGPT, Claude or Gemini (whichever you have, free is fine) and the AI takes it from there."
     ],
-    "savedLink": "Your saved prompts ({n})"
+    "savedLink": "Your saved prompts ({n})",
+    "how": {
+      "title": "How it works",
+      "steps": [
+        {
+          "icon": "tap",
+          "title": "Answer a few questions",
+          "text": "Taps and short sentences, about 10 minutes"
+        },
+        {
+          "icon": "copy",
+          "title": "Copy one prompt",
+          "text": "It carries the expert method"
+        },
+        {
+          "icon": "chat",
+          "title": "Your AI interviews you",
+          "text": "One question at a time, in ChatGPT, Claude or Gemini"
+        }
+      ]
+    }
   },
   "path": {
     "title": "What do you want to do?",
     "options": {
       "business": {
-        "title": "Start a business",
-        "text": "Turn an idea into something people will pay for."
+        "title": "Build a product or business",
+        "text": "Develop an idea, start selling it, or grow what you already sell."
       },
       "automate": {
         "title": "Automate a task",
@@ -69,15 +89,16 @@
   },
   "method": {
     "title": "How should the AI work with you?",
-    "shortlistIntro": "For your goal, the AI will choose from these methods:",
-    "question": "Do you already have a method you'd like to use?",
-    "no": "No, let the AI choose and explain why",
-    "yes": "Yes, I'd like to use:",
-    "yesPlaceholder": "Name of the method",
+    "question": "Which method should the AI use?",
+    "auto": "Let the AI choose for me",
+    "autoText": "It asks a few questions, picks one of these and explains why.",
+    "other": "Another method",
+    "otherPlaceholder": "Name of the method",
     "lessons": [
       "l2",
       "l3"
-    ]
+    ],
+    "suggested": "Suggested for you"
   },
   "wanted": {
     "title": "What do you want at the end?",
@@ -127,7 +148,117 @@
     ],
     "lessons": [
       "l7"
-    ]
+    ],
+    "next": {
+      "title": "What happens next",
+      "intro": "Your AI won't give you an answer straight away. It interviews you first, a bit like this:",
+      "ai": "AI",
+      "you": "You",
+      "examples": {
+        "business": [
+          [
+            "ai",
+            "For a new food product, I'd suggest a Lean Canvas. Shall we go with this? A) Yes  B) Show me another option  C) Something else"
+          ],
+          [
+            "you",
+            "A"
+          ],
+          [
+            "ai",
+            "Who do you picture buying your bread first? Choose any that apply: A) Neighbours  B) Saturday market visitors  C) Local cafés  D) Something else: tell me in your own words"
+          ],
+          [
+            "you",
+            "A and B"
+          ],
+          [
+            "ai",
+            "Let's dig into the neighbours. Has one ever asked to buy some? Choose one: A) Yes, more than once  B) Once  C) Never  D) Something else"
+          ]
+        ],
+        "automate": [
+          [
+            "ai",
+            "This is a routine with clear steps, so I'd use process mapping. Shall we go with this? A) Yes  B) Show me another option  C) Something else"
+          ],
+          [
+            "you",
+            "A"
+          ],
+          [
+            "ai",
+            "How do the invoices arrive? Choose any that apply: A) Email attachments  B) Paper  C) A supplier website  D) Something else: tell me in your own words"
+          ],
+          [
+            "you",
+            "A, and a few on paper"
+          ],
+          [
+            "ai",
+            "Do all 40 look the same? Choose one: A) Yes, same layout  B) A few different layouts  C) Every supplier is different  D) Something else"
+          ]
+        ],
+        "customers": [
+          [
+            "ai",
+            "You want to know why people would pick you, so I'd use Jobs-to-be-Done. Shall we go with this? A) Yes  B) Show me another option  C) Something else"
+          ],
+          [
+            "you",
+            "A"
+          ],
+          [
+            "ai",
+            "Why did your two students start lessons? Choose any that apply: A) To play songs they love  B) A new hobby  C) Someone gave them a guitar  D) Something else: tell me in your own words"
+          ],
+          [
+            "you",
+            "A"
+          ],
+          [
+            "ai",
+            "Let's dig deeper. What had stopped them learning those songs alone? Choose one: A) Videos went too fast  B) No one to correct them  C) No time to practise  D) Something else"
+          ]
+        ]
+      },
+      "tip": "One question at a time, with options to tap. Answer with a letter, several letters or your own words. Say **go deeper** for sharper questions, or **that's enough** to move on."
+    },
+    "journey": {
+      "title": "Your conversation, step by step",
+      "stages": [
+        {
+          "icon": "method",
+          "title": "Choose a method",
+          "text": "The AI checks the method fits, or suggests a better one"
+        },
+        {
+          "icon": "interview",
+          "title": "Interview",
+          "text": "One question at a time, with options to tap"
+        },
+        {
+          "icon": "result",
+          "title": "Build the result",
+          "text": "Tables and checklists, guesses marked"
+        },
+        {
+          "icon": "where",
+          "title": "Where to build next",
+          "text": "Stay in chat, or move to a tool that builds"
+        },
+        {
+          "icon": "brief",
+          "title": "Hand-off brief",
+          "text": "Save it to carry on later"
+        },
+        {
+          "icon": "better",
+          "title": "A better prompt",
+          "text": "Paste it back here for next time"
+        }
+      ]
+    }
   },
   "done": {
     "title": "Saved on this device",
@@ -350,5 +481,21 @@
     "link": "Something not working on this step? Tell Gawain (opens GitHub)",
     "title": "Broken step: {step} ({lang})",
     "body": "What happened, or what was confusing?\n\n\n---\nStep: {step} · Language: {lang} · Path: {path}\nPlease don't include passwords or private information."
+  },
+  "update": {
+    "button": "Paste an update from your AI",
+    "text": "At the end of the chat, your AI gives you a block that starts with **METODO**. Paste it here and your saved prompt will start from what you learned.",
+    "label": "Update from your AI",
+    "apply": "Update my prompt",
+    "applied": "Updated. Your next conversation starts from here.",
+    "invalid": "That doesn't look like a Método update. Copy the whole block, starting with METODO."
+  },
+  "profile": {
+    "why": "This decides which method fits: an app, a bakery and a coaching service need different questions. Tap one answer for each, or skip if you're not sure.",
+    "titles": {
+      "business": "Tell me about your idea",
+      "automate": "Tell me about the task",
+      "customers": "Tell me about your customers"
+    }
   }
 }

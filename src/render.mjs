@@ -7,9 +7,38 @@ function methodShortlist(methods, parts) {
   return methods
     .map((m, i) => {
       const steps = m.stages.map((s, n) => `      ${n + 1}. ${s}`).join('\n');
-      return `  ${i + 1}. **${m.name}**. ${parts.fitsWhen}: ${m.fitsWhen}.\n     ${parts.steps}:\n${steps}\n     ${parts.result}: ${m.artefact}.`;
+      const deeper = m.digDeeper?.length ? `\n     ${parts.digDeeper}: ${m.digDeeper.join('; ')}.` : '';
+      return `  ${i + 1}. **${m.name}**. ${parts.fitsWhen}: ${m.fitsWhen}.\n     ${parts.steps}:\n${steps}\n     ${parts.result}: ${m.artefact}.${deeper}`;
     })
     .join('\n');
+}
+
+// Tap answers about the project (e.g. digital/physical, idea/selling), as facts for the AI.
+function profileSection(path, profile, parts) {
+  const lines = (path.profile || []).map((q) => {
+    const opt = q.options.find((o) => o.value === profile?.[q.id]);
+    return opt ? `- ${q.short}: ${opt.label} (${opt.text})` : null;
+  }).filter(Boolean);
+  return lines.length ? `\n# ${parts.profileHeading}\n${lines.join('\n')}\n` : '';
+}
+
+// Customer and user testing (and segmentation) for this path, sharpened by the tap answers.
+function testingSection(path, profile, parts) {
+  const lines = [...(path.testing || [])];
+  for (const q of path.profile || []) {
+    const opt = q.options.find((o) => o.value === profile?.[q.id]);
+    if (opt?.testing) lines.push(opt.testing);
+  }
+  return lines.length ? `## ${parts.testingHeading}\n${lines.map((x) => `- ${x}`).join('\n')}\n` : '';
+}
+
+/** The method Método suggests for these tap answers (first matching rule), or null. */
+export function suggestMethod(path, profile) {
+  for (const rule of path?.suggest || []) {
+    const ok = Object.entries(rule.when).every(([k, vals]) => vals.includes(profile?.[k]));
+    if (ok) return path.methods.find((m) => m.id === rule.method) || null;
+  }
+  return null;
 }
 
 function toolCategories(tools, parts) {
@@ -20,7 +49,7 @@ function toolCategories(tools, parts) {
 
 /**
  * @param {object} content  { template, paths, tools, parts } for one language
- * @param {object} answers  { path, goal, have, wanted, method }  (method: '' = let the AI choose)
+ * @param {object} answers  { path, goal, have, wanted, method, profile }  (method: '' = let the AI choose)
  */
 export function renderPrompt(content, answers) {
   const { template, paths, tools, parts } = content;
@@ -31,6 +60,8 @@ export function renderPrompt(content, answers) {
     role: path.role,
     language: parts.language,
     goal: (answers.goal || '').trim() || parts.notSure,
+    profile: profileSection(path, answers.profile, parts),
+    testing: testingSection(path, answers.profile, parts),
     have: (answers.have || '').trim() || parts.notSure,
     wanted: (answers.wanted || '').trim() || parts.notSure,
     methodPreference: answers.method?.trim() || parts.noMethod,
@@ -48,4 +79,26 @@ export function renderPrompt(content, answers) {
     return values[key];
   });
   return out;
+}
+
+/**
+ * Reads the "METODO" update block an AI writes at the end of the chat (Stage 6) and returns
+ * { goal, have, wanted, method }, or null if the text has no usable block.
+ * Tolerant of code fences, bold markers, bullets and extra text around the block.
+ */
+export function parseUpdate(text) {
+  if (typeof text !== 'string') return null;
+  const start = text.search(/^\W*METODO\W*$/m);
+  if (start < 0) return null;
+  const out = {};
+  for (const line of text.slice(start).split('\n').slice(1)) {
+    const m = line.replace(/^[\s>*\-`]+/, '').match(/^\**(goal|have|wanted|method)\**\s*:\s*(.*)$/i);
+    if (m) {
+      const key = m[1].toLowerCase();
+      if (!(key in out)) out[key] = m[2].replace(/^[*\s]+|[*`]+$/g, '').trim();
+    } else if (Object.keys(out).length && /^\s*```/.test(line)) break;
+  }
+  if (!out.goal) return null;
+  if (/^(none|n\/a|-|…|\.\.\.)$/i.test(out.method || '')) out.method = '';
+  return { goal: out.goal, have: out.have || '', wanted: out.wanted || '', method: out.method || '' };
 }

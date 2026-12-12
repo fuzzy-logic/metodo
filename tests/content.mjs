@@ -9,7 +9,7 @@ const read = (l, f) => readFileSync(new URL(`${l}/${f}`, root), 'utf8');
 const load = (l) => ({ template: read(l, 'template.md'), paths: JSON.parse(read(l, 'paths.json')),
   tools: JSON.parse(read(l, 'tools.json')), parts: JSON.parse(read(l, 'prompt-parts.json')), ui: JSON.parse(read(l, 'ui.json')) });
 const cfg = JSON.parse(readFileSync(new URL('languages.json', root)));
-const langs = [...cfg.available, ...(cfg.review || [])].filter((l) => l !== 'en');
+const langs = [...cfg.available, ...(cfg.review || [])];
 const en = load('en');
 let fails = 0;
 const fail = (m) => { console.log('FAIL  ' + m); fails++; };
@@ -42,8 +42,18 @@ for (const l of langs) {
       const out = renderPrompt(c, { path, goal: 'x', have: '', wanted: '', method });
       if (/\{\{\w+\}\}/.test(out)) fail(`${l} ${path}: unfilled placeholder`);
       const leaks = ['Stage ', 'Good fit for', 'Steps:', 'Result:', 'Not sure yet', 'for example', '(guess)', '(check)'].filter((w) => out.includes(w));
-      if (leaks.length) fail(`${l} ${path}: English left in prompt: ${leaks.join(', ')}`);
+      if (l !== 'en' && leaks.length) fail(`${l} ${path}: English left in prompt: ${leaks.join(', ')}`);
     }
+  }
+  // Every tap answer that carries testing advice must put it into the prompt, and suggest rules must name real methods
+  for (const path of Object.keys(c.paths).filter((k) => !k.startsWith('_'))) {
+    const P = c.paths[path];
+    for (const q of P.profile || []) for (const o of q.options) {
+      const out = renderPrompt(c, { path, goal: 'x', profile: { [q.id]: o.value } });
+      if (!out.includes(o.label)) fail(`${l} ${path}: tap answer '${o.value}' missing from prompt`);
+      if (o.testing && !out.includes(o.testing)) fail(`${l} ${path}: testing advice for '${o.value}' missing from prompt`);
+    }
+    for (const r of P.suggest || []) if (!P.methods.some((m) => m.id === r.method)) fail(`${l} ${path}: suggest rule names unknown method ${r.method}`);
   }
   console.log(`${l}: checked against English`);
 }

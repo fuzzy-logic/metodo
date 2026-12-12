@@ -26,14 +26,34 @@
       "Los expertos trabajan distinto. Hacen que la IA **los entreviste primero**, con un método probado, y piden resultados que pueden revisar y reutilizar.",
       "En unos 10 minutos, esta guía te ayuda a crear **una instrucción poderosa** para tu propio objetivo. La pegas en ChatGPT, Claude o Gemini (el que tengas; la versión gratuita sirve) y la IA se encarga desde ahí."
     ],
-    "savedLink": "Tus instrucciones guardadas ({n})"
+    "savedLink": "Tus instrucciones guardadas ({n})",
+    "how": {
+      "title": "Cómo funciona",
+      "steps": [
+        {
+          "icon": "tap",
+          "title": "Responde unas preguntas",
+          "text": "Toques y frases cortas, unos 10 minutos"
+        },
+        {
+          "icon": "copy",
+          "title": "Copia una instrucción",
+          "text": "Lleva dentro el método experto"
+        },
+        {
+          "icon": "chat",
+          "title": "Tu IA te entrevista",
+          "text": "Una pregunta a la vez, en ChatGPT, Claude o Gemini"
+        }
+      ]
+    }
   },
   "path": {
     "title": "¿Qué quieres hacer?",
     "options": {
       "business": {
-        "title": "Empezar un negocio",
-        "text": "Convierte una idea en algo por lo que la gente pague."
+        "title": "Crear un producto o negocio",
+        "text": "Desarrolla una idea, empieza a venderla o haz crecer lo que ya vendes."
       },
       "automate": {
         "title": "Automatizar una tarea",
@@ -72,15 +92,16 @@
   },
   "method": {
     "title": "¿Cómo debería trabajar contigo la IA?",
-    "shortlistIntro": "Para tu objetivo, la IA elegirá entre estos métodos:",
-    "question": "¿Ya tienes un método que quieras usar?",
-    "no": "No, que la IA elija y explique por qué",
-    "yes": "Sí, quiero usar:",
-    "yesPlaceholder": "Nombre del método",
+    "question": "¿Qué método debería usar la IA?",
+    "auto": "Que la IA elija por mí",
+    "autoText": "Hace algunas preguntas, elige uno de estos y explica por qué.",
+    "other": "Otro método",
+    "otherPlaceholder": "Nombre del método",
     "lessons": [
       "l2",
       "l3"
-    ]
+    ],
+    "suggested": "Sugerido para ti"
   },
   "wanted": {
     "title": "¿Qué quieres tener al final?",
@@ -130,7 +151,117 @@
     ],
     "lessons": [
       "l7"
-    ]
+    ],
+    "next": {
+      "title": "Qué pasa después",
+      "intro": "Tu IA no te dará una respuesta de inmediato. Primero te entrevista, más o menos así:",
+      "ai": "IA",
+      "you": "Tú",
+      "examples": {
+        "business": [
+          [
+            "ai",
+            "Para un producto de comida nuevo, te sugiero un Lean Canvas. ¿Seguimos con este? A) Sí  B) Muéstrame otra opción  C) Otra cosa"
+          ],
+          [
+            "you",
+            "A"
+          ],
+          [
+            "ai",
+            "¿Quién te imaginas que compraría tu pan primero? Elige todas las que apliquen: A) Vecinos  B) Gente de la feria del sábado  C) Cafeterías cercanas  D) Otra cosa: dímelo con tus palabras"
+          ],
+          [
+            "you",
+            "A y B"
+          ],
+          [
+            "ai",
+            "Profundicemos en los vecinos. ¿Alguno te ha pedido comprarte pan? Elige una: A) Sí, más de una vez  B) Una vez  C) Nunca  D) Otra cosa"
+          ]
+        ],
+        "automate": [
+          [
+            "ai",
+            "Es una rutina con pasos claros, así que usaría el mapeo de procesos. ¿Seguimos con este? A) Sí  B) Muéstrame otra opción  C) Otra cosa"
+          ],
+          [
+            "you",
+            "A"
+          ],
+          [
+            "ai",
+            "¿Cómo llegan las facturas? Elige todas las que apliquen: A) Adjuntas en correos  B) En papel  C) En el sitio de un proveedor  D) Otra cosa: dímelo con tus palabras"
+          ],
+          [
+            "you",
+            "A, y algunas en papel"
+          ],
+          [
+            "ai",
+            "¿Las 40 se ven iguales? Elige una: A) Sí, mismo formato  B) Hay unos pocos formatos  C) Cada proveedor es distinto  D) Otra cosa"
+          ]
+        ],
+        "customers": [
+          [
+            "ai",
+            "Quieres saber por qué te elegirían, así que usaría Jobs-to-be-Done. ¿Seguimos con este? A) Sí  B) Muéstrame otra opción  C) Otra cosa"
+          ],
+          [
+            "you",
+            "A"
+          ],
+          [
+            "ai",
+            "¿Por qué empezaron las clases tus dos alumnos? Elige todas las que apliquen: A) Para tocar canciones que les encantan  B) Un pasatiempo nuevo  C) Les regalaron una guitarra  D) Otra cosa: dímelo con tus palabras"
+          ],
+          [
+            "you",
+            "A"
+          ],
+          [
+            "ai",
+            "Vamos más a fondo. ¿Qué les impedía aprender esas canciones solos? Elige una: A) Los videos iban muy rápido  B) Nadie los corregía  C) No tenían tiempo de practicar  D) Otra cosa"
+          ]
+        ]
+      },
+      "tip": "Una pregunta a la vez, con opciones. Responde con una letra, varias letras o tus propias palabras. Di **más a fondo** para preguntas más precisas, o **suficiente** para seguir adelante."
+    },
+    "journey": {
+      "title": "Tu conversación, paso a paso",
+      "stages": [
+        {
+          "icon": "method",
+          "title": "Elegir un método",
+          "text": "La IA revisa que el método encaje o sugiere uno mejor"
+        },
+        {
+          "icon": "interview",
+          "title": "Entrevista",
+          "text": "Una pregunta a la vez, con opciones para elegir"
+        },
+        {
+          "icon": "result",
+          "title": "Construir el resultado",
+          "text": "Tablas y listas, con las suposiciones marcadas"
+        },
+        {
+          "icon": "where",
+          "title": "Dónde construir después",
+          "text": "Quedarte en el chat o pasar a una herramienta que construye"
+        },
+        {
+          "icon": "brief",
+          "title": "Resumen para continuar",
+          "text": "Guárdalo para seguir más adelante"
+        },
+        {
+          "icon": "better",
+          "title": "Una instrucción mejor",
+          "text": "Pégala aquí para la próxima vez"
+        }
+      ]
+    }
   },
   "done": {
     "title": "Guardada en este dispositivo",
@@ -350,5 +481,21 @@
     "link": "¿Algo no funciona en este paso? Avísale a Gawain (abre GitHub)",
     "title": "Paso con problemas: {step} ({lang})",
     "body": "¿Qué pasó o qué no quedó claro?\n\n\n---\nPaso: {step} · Idioma: {lang} · Ruta: {path}\nPor favor, no incluyas contraseñas ni información privada."
+  },
+  "update": {
+    "button": "Pegar una actualización de tu IA",
+    "text": "Al final del chat, tu IA te da un bloque que empieza con **METODO**. Pégalo aquí y tu instrucción guardada partirá de lo que aprendiste.",
+    "label": "Actualización de tu IA",
+    "apply": "Actualizar mi instrucción",
+    "applied": "Actualizada. Tu próxima conversación empieza desde aquí.",
+    "invalid": "Eso no parece una actualización de Método. Copia el bloque completo, desde METODO."
+  },
+  "profile": {
+    "why": "Esto decide qué método encaja: una app, una panadería y un servicio de asesoría necesitan preguntas distintas. Toca una respuesta en cada una, o sáltalas si no estás seguro.",
+    "titles": {
+      "business": "Cuéntame de tu idea",
+      "automate": "Cuéntame de la tarea",
+      "customers": "Cuéntame de tus clientes"
+    }
   }
 }

@@ -117,3 +117,78 @@ table.tools th, table.tools td { text-align: left; vertical-align: top; padding:
 .report { font-size: .85rem; margin: 1rem 0 0; }
 .report a { color: var(--muted); }
 .notfound { max-width: 40rem; margin: 0 auto; padding: 2rem 1rem; }
+.next .chat { list-style: none; padding: 0; margin: .75rem 0; display: grid; gap: .5rem; }
+.next .chat li { padding: .6rem .8rem; border-radius: 12px; max-width: 90%; }
+.next .chat li.ai { background: var(--soft); }
+.next .chat li.you { background: var(--accent); color: var(--accent-ink); justify-self: end; }
+.next .chat .who { display: block; font-size: .75rem; font-weight: 600; opacity: .75; }
+.next .tip { margin-bottom: 0; }
+.update { margin-top: 1rem; }
+.update-form { margin-top: .75rem; }
+.update-form textarea { font-family: ui-monospace, monospace; font-size: .9rem; }
+.update-form .btn { margin-top: .5rem; }
+.choices { display: grid; gap: .6rem; }
+.choice { display: flex; gap: .75rem; align-items: flex-start; padding: .85rem 1rem; border: 1px solid var(--line);
+  border-radius: var(--radius); background: var(--card); cursor: pointer; }
+.choice input { width: 22px; height: 22px; margin-top: .15rem; accent-color: var(--accent); flex: none; }
+.choice strong { display: block; }
+.choice small { display: block; color: var(--muted); font-size: .9rem; margin-top: .15rem; }
+.choice:has(input:checked) { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.choices #f-method { margin-top: .25rem; }
+.lesson { margin: 1.25rem 0 0; }
+.lesson:not([open]) { padding-top: .6rem; padding-bottom: .6rem; }
+.taps { margin-bottom: 1.25rem; }
+.choice.compact { padding: .65rem .9rem; }
+.badge { display: inline-block; font-style: normal; font-size: .75rem; font-weight: 700; color: var(--accent-ink);
+  background: var(--accent); border-radius: 99px; padding: .1rem .55rem; margin-bottom: .3rem; }
+
+/* ---------- visual language: icons, tiles, diagrams ---------- */
+.icon { width: 1.25em; height: 1.25em; flex: none; vertical-align: -0.25em; }
+.icon.big { width: 28px; height: 28px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tile { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; flex: none;
+  background: var(--soft); color: var(--accent); }
+.tile.small { width: 40px; height: 40px; border-radius: 12px; }
+.option.with-icon { display: flex; gap: 1rem; align-items: center; }
+.option.with-icon .option-text { display: block; }
+.option[aria-pressed="true"] .tile, .choice:has(input:checked) .tile { background: var(--accent); color: var(--accent-ink); }
+.choice { align-items: center; }
+.choice .tile { order: -1; }
+.choice input { order: 2; margin-left: auto; }
+.tap-grid { display: grid; gap: .5rem; }
+@media (min-width: 560px) { .tap-grid { grid-template-columns: 1fr 1fr; } }
+.lesson summary { display: flex; gap: .5rem; align-items: center; }
+.lesson summary::marker, .lesson summary::-webkit-details-marker { content: ''; display: none; }
+.lesson summary::after { content: '›'; margin-left: auto; font-size: 1.3rem; line-height: 1; transition: transform .2s; color: var(--muted); }
+.lesson[open] > summary::after { transform: rotate(90deg); }
+.lesson-icon { color: var(--accent); }
+.how ol { list-style: none; padding: 0; margin: 1.25rem 0 1.5rem; display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: .25rem; align-items: start; }
+.how li { display: grid; justify-items: center; text-align: center; gap: .35rem; }
+.how .how-icon { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: var(--soft); color: var(--accent); }
+.how strong { font-size: .9rem; line-height: 1.25; }
+.how small { color: var(--muted); font-size: .78rem; line-height: 1.3; }
+.how .how-arrow { color: var(--line); padding-top: 18px; }
+.how .how-arrow .icon { color: var(--muted); opacity: .6; }
+.journey { list-style: none; padding: 0; margin: .75rem 0 1.25rem; position: relative; }
+.journey::before { content: ''; position: absolute; left: 19px; top: 20px; bottom: 20px; width: 2px; background: var(--line); }
+.journey li { display: flex; gap: .8rem; align-items: center; padding: .35rem 0; position: relative; }
+.journey li .tile { box-shadow: 0 0 0 4px var(--card); }
+.journey strong { display: block; }
+.journey small { display: block; color: var(--muted); font-size: .88rem; }
+.next h3 { font-size: 1rem; margin: .5rem 0 0; }
+.btn .icon { margin-right: .4rem; }
+.btn.primary { display: inline-flex; align-items: center; justify-content: center; }
+
+.next .chat .opts { list-style: none; padding: 0; margin: .4rem 0 0; display: grid; gap: .2rem; }
+.next .chat .opts li { font-size: .92rem; padding: .25rem .5rem; border-radius: 8px; background: var(--card); }
+.journey li { align-items: flex-start; }
+.journey li .tile { margin-top: .1rem; }
+@media (max-width: 480px) {
+  .how small { display: none; }
+  .how .how-icon { width: 52px; height: 52px; }
+  .how .how-arrow { padding-top: 14px; }
+}
+.option.with-icon .option-text { color: var(--ink); }
+.option.with-icon .option-text > span { display: block; color: var(--muted); }
+.option.with-icon .tile { color: var(--accent); }
+.option[aria-pressed="true"].with-icon .tile { color: var(--accent-ink); }
