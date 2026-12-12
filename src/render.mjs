@@ -49,3 +49,25 @@ export function renderPrompt(content, answers) {
   });
   return out;
 }
+
+/**
+ * Reads the "METODO" update block an AI writes at the end of the chat (Stage 6) and returns
+ * { goal, have, wanted, method }, or null if the text has no usable block.
+ * Tolerant of code fences, bold markers, bullets and extra text around the block.
+ */
+export function parseUpdate(text) {
+  if (typeof text !== 'string') return null;
+  const start = text.search(/^\W*METODO\W*$/m);
+  if (start < 0) return null;
+  const out = {};
+  for (const line of text.slice(start).split('\n').slice(1)) {
+    const m = line.replace(/^[\s>*\-`]+/, '').match(/^\**(goal|have|wanted|method)\**\s*:\s*(.*)$/i);
+    if (m) {
+      const key = m[1].toLowerCase();
+      if (!(key in out)) out[key] = m[2].replace(/^[*\s]+|[*`]+$/g, '').trim();
+    } else if (Object.keys(out).length && /^\s*```/.test(line)) break;
+  }
+  if (!out.goal) return null;
+  if (/^(none|n\/a|-|…|\.\.\.)$/i.test(out.method || '')) out.method = '';
+  return { goal: out.goal, have: out.have || '', wanted: out.wanted || '', method: out.method || '' };
+}

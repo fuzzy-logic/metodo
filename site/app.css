@@ -117,3 +117,23 @@ table.tools th, table.tools td { text-align: left; vertical-align: top; padding:
 .report { font-size: .85rem; margin: 1rem 0 0; }
 .report a { color: var(--muted); }
 .notfound { max-width: 40rem; margin: 0 auto; padding: 2rem 1rem; }
+.next .chat { list-style: none; padding: 0; margin: .75rem 0; display: grid; gap: .5rem; }
+.next .chat li { padding: .6rem .8rem; border-radius: 12px; max-width: 90%; }
+.next .chat li.ai { background: var(--soft); }
+.next .chat li.you { background: var(--accent); color: var(--accent-ink); justify-self: end; }
+.next .chat .who { display: block; font-size: .75rem; font-weight: 600; opacity: .75; }
+.next .tip { margin-bottom: 0; }
+.update { margin-top: 1rem; }
+.update-form { margin-top: .75rem; }
+.update-form textarea { font-family: ui-monospace, monospace; font-size: .9rem; }
+.update-form .btn { margin-top: .5rem; }
+.choices { display: grid; gap: .6rem; }
+.choice { display: flex; gap: .75rem; align-items: flex-start; padding: .85rem 1rem; border: 1px solid var(--line);
+  border-radius: var(--radius); background: var(--card); cursor: pointer; }
+.choice input { width: 22px; height: 22px; margin-top: .15rem; accent-color: var(--accent); flex: none; }
+.choice strong { display: block; }
+.choice small { display: block; color: var(--muted); font-size: .9rem; margin-top: .15rem; }
+.choice:has(input:checked) { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.choices #f-method { margin-top: .25rem; }
+.lesson { margin: 1.25rem 0 0; }
+.lesson:not([open]) { padding-top: .6rem; padding-bottom: .6rem; }

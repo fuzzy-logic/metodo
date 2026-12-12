@@ -37,6 +37,10 @@ for (const [sizeName, viewport] of Object.entries(sizes)) {
     await page.fill('#f-goal', goals[path]);
 
     // Live prompt panel shows the goal (open it on phones)
+    if (sizeName === 'phone') {
+      const box = await page.locator('#f-goal').boundingBox();
+      check(`${tag} answer box on the first screen`, box.y + 60 < viewport.height - 100, `top at ${Math.round(box.y)}px`);
+    }
     if (sizeName === 'phone') await page.click('#togglePrompt');
     check(`${tag} live panel shows goal`, (await page.textContent('#promptLive')).includes(goals[path]));
     if (sizeName === 'phone') await page.click('#togglePrompt');
@@ -46,14 +50,21 @@ for (const [sizeName, viewport] of Object.entries(sizes)) {
     check(`${tag} example fills field`, (await page.inputValue('#f-have')).length > 10);
     await page.getByRole('button', { name: 'Next' }).click();          // -> method
     check(`${tag} method step shows lessons 2 and 3`, (await page.locator('[data-lesson]').evaluateAll((els) => els.map((e) => e.dataset.lesson).join())) === 'l2,l3');
+    check(`${tag} lessons folded by default`, !(await page.locator('[data-lesson="l2"]').evaluate((d) => d.open)));
+    await page.locator('[data-lesson="l2"] > summary').click();
     const more = page.locator('[data-lesson="l2"] details.more');
     await more.locator('summary').click();
     check(`${tag} Learn more opens with example`, await more.locator('.example-table').isVisible());
-    const shortlist = await page.locator('.methods li').count();
-    check(`${tag} method shortlist shown`, shortlist >= 3, `${shortlist} methods`);
-    if (path === 'business') {                                          // named method branch
-      await page.check('input[value="yes"]');
-      await page.fill('#f-method', 'Lean Canvas with Lean Startup');
+    const shortlist = await page.locator('label.choice').count();
+    check(`${tag} method choices: AI, each method, another`, shortlist >= 5, `${shortlist} choices`);
+    check(`${tag} 'let the AI choose' selected by default`, await page.locator('input[name="m"][value=""]').isChecked());
+    if (path === 'business') {                                          // pick a method with one tap
+      await page.locator('label.choice', { hasText: 'Business Model Canvas' }).click();
+      await page.locator('label.choice', { hasText: 'Another method' }).click();
+      check(`${tag} 'another method' shows a text box`, await page.locator('#f-method').isVisible());
+      await page.fill('#f-method', 'My own checklist');
+      await page.locator('label.choice', { hasText: 'Lean Canvas with Lean Startup' }).click();
+      check(`${tag} text box hides again`, await page.locator('#f-method').isHidden());
     }
     await page.getByRole('button', { name: 'Next' }).click();          // -> wanted
     await page.fill('#f-wanted', 'A simple plan.');
@@ -77,6 +88,7 @@ for (const [sizeName, viewport] of Object.entries(sizes)) {
     await page.getByRole('button', { name: 'Copy prompt' }).click();
     const clip = await page.evaluate(() => navigator.clipboard.readText());
     check(`${tag} copy puts prompt on clipboard`, clip === prompt);
+    check(`${tag} example interview shown`, (await page.locator('.next .chat li').count()) === 5);
     check(`${tag} three AI links`, (await page.locator('a[data-open]').count()) === 3);
 
     // No sideways scrolling on any step we visited last
@@ -159,6 +171,34 @@ for (const [sizeName, viewport] of Object.entries(sizes)) {
   for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'Next' }).click();
   check('[launch] no content-policy violations', (await page.evaluate(() => window.__csp)).length === 0, (await page.evaluate(() => window.__csp)).join(' | '));
   check('[launch] one h1 per screen', (await page.locator('h1').count()) === 1);
+  await ctx.close();
+}
+
+// Stage 6 round trip: paste the AI's METODO block back into Método
+{
+  const ctx = await browser.newContext({ viewport: sizes.phone, locale: 'en-GB' });
+  const page = await ctx.newPage();
+  await page.goto(base);
+  await page.getByRole('button', { name: 'Start' }).click();
+  await page.locator('[data-path="business"]').click();
+  await page.fill('#f-goal', 'Sell bread');
+  for (let i = 0; i < 5; i++) await page.getByRole('button', { name: 'Next' }).click();
+  check('[update] done step offers the update box', await page.getByRole('button', { name: 'Paste an update from your AI' }).isVisible());
+  await page.getByRole('button', { name: 'Paste an update from your AI' }).click();
+  await page.fill('.update-form textarea', 'not an update');
+  await page.getByRole('button', { name: 'Update my prompt' }).click();
+  check('[update] rejects text without a block', (await page.textContent('.update > .status')).includes("doesn't look like"));
+  await page.fill('.update-form textarea', 'Sure! Here it is:\n```\nMETODO\ngoal: Sell sourdough to 20 neighbours every week\nhave: Oven, 200, Saturday stall booked\nwanted: A 4-week test plan\nmethod: Lean Canvas with Lean Startup\n```');
+  await page.getByRole('button', { name: 'Update my prompt' }).click();
+  check('[update] confirms the update', (await page.textContent('.update > .status')).startsWith('Updated'));
+  await page.getByRole('button', { name: 'See saved prompts' }).click();
+  check('[update] saved list shows the new goal', (await page.textContent('.saved-item strong')) === 'Sell sourdough to 20 neighbours every week');
+  await page.locator('[data-saved="edit"]').click();
+  for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'Next' }).click();
+  const prompt = await page.textContent('#finalPrompt');
+  check('[update] new prompt carries the improved answers', prompt.includes('Saturday stall booked') && prompt.includes('**Lean Canvas with Lean Startup**') && prompt.includes('## Stage 6'));
+  await page.goto(base); await page.click('[data-action="home"]');
+  check('[update] still one saved prompt (updated, not duplicated)', (await page.getByRole('link', { name: /Your saved prompts \(1\)/ }).count()) === 1);
   await ctx.close();
 }
 

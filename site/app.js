@@ -1,5 +1,5 @@
 // Método wizard. Plain ES module, no framework, no network calls except loading its own content files.
-import { renderPrompt } from '/src/render.mjs';
+import { renderPrompt, parseUpdate } from '/src/render.mjs';
 
 const LS = { lang: 'metodo.lang', draft: 'metodo.draft', saved: 'metodo.saved', lessons: 'metodo.lessons' };
 const store = {
@@ -123,14 +123,14 @@ async function copyText(text) {
 // ---------- rendering ----------
 // Lessons for a step: a short panel each, with a "Learn more" section that expands in place.
 // `extra` maps a lesson id to HTML shown under its short panel (e.g. the method shortlist).
-function lessonBlock(step, extra = {}) {
+function lessonBlock(step, extra = {}, open = false) {
   const ids = C.ui[step].lessons || [];
   if (!showLessons) return '';
   return ids.map((id) => {
     const l = C.ui.lessons[id];
     const ex = l.example ? `<table class="example-table"><thead><tr>${l.example.head.map((h) => `<th scope="col">${md(h)}</th>`).join('')}</tr></thead>
       <tbody>${l.example.rows.map((r) => `<tr>${r.map((c) => `<td>${md(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>` : '';
-    return `<details class="lesson" open data-lesson="${id}"><summary>${esc(C.ui.why)}: ${esc(l.title)}</summary>
+    return `<details class="lesson"${open ? ' open' : ''} data-lesson="${id}"><summary>${esc(C.ui.why)}: ${esc(l.title)}</summary>
       <p>${md(l.short)}</p>${extra[id] || ''}
       <details class="more"><summary>${esc(C.ui.learnMore)}</summary><ul>${l.more.map((m) => `<li>${md(m)}</li>`).join('')}</ul>${ex}</details>
     </details>`;
@@ -147,10 +147,10 @@ function fieldStep(key, required = false) {
   const u = C.ui[key];
   const err = required && showErrors && !state.answers[key].trim()
     ? `<p class="error" role="alert">${esc(u.required)}</p>` : '';
-  return `<h1>${esc(u.title)}</h1>${lessonBlock(key)}
+  return `<h1>${esc(u.title)}</h1>
     <label class="field" for="f-${key}">${esc(u.label)}</label>
-    <textarea id="f-${key}" data-field="${key}" rows="4">${esc(state.answers[key])}</textarea>
-    ${exampleLine(key)}${err}`;
+    <textarea id="f-${key}" data-field="${key}" rows="3">${esc(state.answers[key])}</textarea>
+    ${exampleLine(key)}${err}${lessonBlock(key)}`;
 }
 
 const views = {
@@ -169,45 +169,71 @@ const views = {
   goal: () => fieldStep('goal', true),
   have: () => fieldStep('have'),
   method() {
+    // The shortlist is the choice: one tap for a method, or let the AI choose, or type another.
     const u = C.ui.method; const p = C.paths[state.answers.path];
-    const list = `<p>${esc(u.shortlistIntro)}</p><ul class="methods">${p.methods.map((m) =>
-      `<li><strong>${esc(m.name)}</strong><span>${esc(C.parts.fitsWhen)}: ${esc(m.fitsWhen)}</span></li>`).join('')}</ul>`;
-    const has = !!state.answers.method;
-    return `<h1>${esc(u.title)}</h1>${lessonBlock('method', { l3: list })}
-      <fieldset class="plain"><legend class="field strong">${esc(u.question)}</legend>
-      <label class="radio"><input type="radio" name="m" value="no" ${has ? '' : 'checked'}> <span>${esc(u.no)}</span></label>
-      <label class="radio"><input type="radio" name="m" value="yes" ${has ? 'checked' : ''}> <span>${esc(u.yes)}</span></label>
-      <input type="text" id="f-method" data-field="method" placeholder="${esc(u.yesPlaceholder)}" value="${esc(state.answers.method)}" ${has ? '' : 'hidden'} list="method-names">
-      <datalist id="method-names">${p.methods.map((m) => `<option value="${esc(m.name)}">`).join('')}</datalist>
-      </fieldset>`;
+    const cur = state.answers.method; const names = p.methods.map((m) => m.name);
+    const other = cur !== '' && !names.includes(cur);
+    const choice = (value, title, text, checked) => `<label class="choice"><input type="radio" name="m" value="${esc(value)}" ${checked ? 'checked' : ''}>
+      <span><strong>${esc(title)}</strong>${text ? `<small>${esc(text)}</small>` : ''}</span></label>`;
+    return `<h1>${esc(u.title)}</h1>
+      <fieldset class="plain choices"><legend class="field strong">${esc(u.question)}</legend>
+      ${choice('', u.auto, u.autoText, cur === '')}
+      ${p.methods.map((m) => choice(m.name, m.name, `${C.parts.fitsWhen}: ${m.fitsWhen}`, cur === m.name)).join('')}
+      ${choice('__other', u.other, '', other)}
+      <input type="text" id="f-method" data-field="method" placeholder="${esc(u.otherPlaceholder)}" aria-label="${esc(u.other)}" value="${other ? esc(cur) : ''}" ${other ? '' : 'hidden'}>
+      </fieldset>${lessonBlock('method')}`;
   },
   wanted: () => fieldStep('wanted'),
   repeatable() {
     const u = C.ui.repeatable;
-    return `<h1>${esc(u.title)}</h1>${lessonBlock('repeatable')}<p>${md(u.note)}</p>`;
+    return `<h1>${esc(u.title)}</h1><p>${md(u.note)}</p>${lessonBlock('repeatable', {}, true)}`;
   },
   prompt() {
     const u = C.ui.prompt;
     upsertSaved();
-    return `<h1>${esc(u.title)}</h1>${lessonBlock('prompt')}
+    return `<h1>${esc(u.title)}</h1>
       <pre class="prompt-box" id="finalPrompt" tabindex="0">${esc(currentPrompt())}</pre>
       <div class="row"><button type="button" class="btn primary" data-action="copy">${esc(u.copy)}</button></div>
       <p class="status" id="copyStatus" role="status"></p>
+      ${nextCard()}
       <div class="card"><h2>${esc(u.beforeTitle)}</h2><ol>${u.before.map((b) => `<li>${esc(b)}</li>`).join('')}</ol></div>
       <p>${esc(u.openIntro)}</p>
-      <div class="row">${u.tools.map((t) => `<a class="btn" href="${esc(t.url)}" target="_blank" rel="noopener" data-open="1">${esc(t.name)}</a>`).join('')}</div>`;
+      <div class="row">${u.tools.map((t) => `<a class="btn" href="${esc(t.url)}" target="_blank" rel="noopener" data-open="1">${esc(t.name)}</a>`).join('')}</div>
+      ${lessonBlock('prompt')}`;
   },
   done() {
     const u = C.ui.done; const t = C.tools;
     const table = `<table class="tools"><tbody>${t.categories.map((c) =>
       `<tr><th scope="row">${esc(c.name)}</th><td>${esc(c.bestFor)}<br><span class="muted">${esc(c.examples.join(', '))}</span></td></tr>`).join('')}</tbody></table>
       <p class="muted">${esc(fill(u.toolsChecked, { date: t.checked }))}</p>`;
-    return `<h1>${esc(u.title)}</h1>${lessonBlock('done', { l8: `<h2 class="spaced">${esc(u.toolsTitle)}</h2>${table}` })}
-      <p>${md(u.reuse)}</p>
+    return `<h1>${esc(u.title)}</h1>
+      <p>${md(u.reuse)}</p>${updateBox(state.editingId)}
       <div class="row"><button type="button" class="btn primary" data-action="another">${esc(u.another)}</button>
-      <button type="button" class="btn" data-action="saved">${esc(u.seeSaved)}</button></div>`;
+      <button type="button" class="btn" data-action="saved">${esc(u.seeSaved)}</button></div>
+      ${lessonBlock('done', { l8: `<h2 class="spaced">${esc(u.toolsTitle)}</h2>${table}` })}`;
   },
 };
+
+// What happens after pasting: a short sample of the interview, so the prompt doesn't feel like the end.
+function nextCard() {
+  const n = C.ui.prompt.next; const ex = n.examples[state.answers.path] || [];
+  return `<div class="card next"><h2>${esc(n.title)}</h2><p>${esc(n.intro)}</p>
+    <ol class="chat">${ex.map(([who, text]) => `<li class="${who}"><span class="who">${esc(n[who])}</span> ${esc(text)}</li>`).join('')}</ol>
+    <p class="tip">${md(n.tip)}</p></div>`;
+}
+
+// Box for pasting the AI's Stage 6 "METODO" block back into a saved prompt.
+function updateBox(id) {
+  if (!id) return '';
+  const u = C.ui.update;
+  return `<div class="update" data-update-for="${esc(id)}">
+    <button type="button" class="btn small" data-update="open">${esc(u.button)}</button>
+    <div class="update-form" hidden><p>${md(u.text)}</p>
+      <label class="field" for="upd-${esc(id)}">${esc(u.label)}</label>
+      <textarea id="upd-${esc(id)}" rows="6" spellcheck="false"></textarea>
+      <button type="button" class="btn small primary" data-update="apply">${esc(u.apply)}</button></div>
+    <p class="status" role="status"></p></div>`;
+}
 
 function savedView() {
   const u = C.ui.saved; const list = allSaved();
@@ -221,7 +247,7 @@ function savedView() {
       <div class="confirm" hidden><p>${esc(u.deleteConfirm)}</p><div class="row">
         <button type="button" class="btn small primary" data-saved="delete-yes">${esc(u.confirmYes)}</button>
         <button type="button" class="btn small" data-saved="delete-no">${esc(u.confirmNo)}</button></div></div>
-      <p class="status" role="status"></p></div>`;
+      <p class="status" role="status"></p>${updateBox(s.id)}</div>`;
   }).join('') : `<p>${esc(u.empty)}</p>`;
   return `<h1>${esc(u.title)}</h1>${items}
     <div class="row">${list.length ? `<button type="button" class="btn small" data-action="export">${esc(u.export)}</button>` : ''}
@@ -295,9 +321,11 @@ document.addEventListener('input', (e) => {
 
 document.addEventListener('change', async (e) => {
   if (e.target.name === 'm') {
-    const yes = e.target.value === 'yes';
-    const box = $('#f-method'); box.hidden = !yes;
-    if (yes) box.focus(); else { state.answers.method = ''; box.value = ''; save(); updatePanel(); }
+    const other = e.target.value === '__other';
+    const box = $('#f-method'); box.hidden = !other;
+    state.answers.method = other ? box.value.trim() : e.target.value;
+    save(); updatePanel();
+    if (other) box.focus();
   }
   if (e.target.id === 'importFile' && e.target.files[0]) {
     try {
@@ -324,6 +352,24 @@ document.addEventListener('click', async (e) => {
   }
   if (t.dataset.open) { copyText(currentPrompt()); count('copied'); return; } // copy first; the link then opens the AI
   if (t.id === 'togglePrompt') { $('#promptPanel').hidden = !$('#promptPanel').hidden; updatePanel(); return; }
+  if (t.dataset.update) {
+    const box = t.closest('.update'); const id = box.dataset.updateFor;
+    const status = box.querySelector(':scope > .status');
+    if (t.dataset.update === 'open') { box.querySelector('.update-form').hidden = false; box.querySelector('textarea').focus(); return; }
+    const parsed = parseUpdate(box.querySelector('textarea').value);
+    if (!parsed) { status.textContent = C.ui.update.invalid; return; }
+    const list = allSaved(); const entry = list.find((x) => x.id === id);
+    if (!entry) return;
+    entry.answers = { ...entry.answers, ...parsed }; entry.updated = new Date().toISOString();
+    store.set(LS.saved, list);
+    if (state.editingId === id) { state.answers = { ...state.answers, ...parsed }; save(); }
+    count('reused');
+    box.querySelector('.update-form').hidden = true; box.querySelector('textarea').value = '';
+    status.textContent = C.ui.update.applied;
+    const title = box.closest('.saved-item')?.querySelector('strong');
+    if (title) title.textContent = parsed.goal;
+    return;
+  }
   if (t.dataset.saved) {
     const item = t.closest('.saved-item'); const id = item.dataset.id;
     const entry = allSaved().find((x) => x.id === id);

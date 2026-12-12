@@ -69,11 +69,11 @@
   },
   "method": {
     "title": "How should the AI work with you?",
-    "shortlistIntro": "For your goal, the AI will choose from these methods:",
-    "question": "Do you already have a method you'd like to use?",
-    "no": "No, let the AI choose and explain why",
-    "yes": "Yes, I'd like to use:",
-    "yesPlaceholder": "Name of the method",
+    "question": "Which method should the AI use?",
+    "auto": "Let the AI choose for me",
+    "autoText": "Recommended. It asks a few questions, picks one of these and explains why.",
+    "other": "Another method",
+    "otherPlaceholder": "Name of the method",
     "lessons": [
       "l2",
       "l3"
@@ -127,7 +127,82 @@
     ],
     "lessons": [
       "l7"
-    ]
+    ],
+    "next": {
+      "title": "What happens next",
+      "intro": "Your AI won't give you an answer straight away. It interviews you first, a bit like this:",
+      "ai": "AI",
+      "you": "You",
+      "examples": {
+        "business": [
+          [
+            "ai",
+            "For a bakery, I'd suggest a Lean Canvas: it fits a small local business. Shall we go with this?"
+          ],
+          [
+            "you",
+            "Yes."
+          ],
+          [
+            "ai",
+            "Who do you picture buying your bread first?"
+          ],
+          [
+            "you",
+            "Neighbours, I think."
+          ],
+          [
+            "ai",
+            "Let's dig into that. Has a neighbour ever asked to buy some? What did they say?"
+          ]
+        ],
+        "automate": [
+          [
+            "ai",
+            "This is a repeating task with clear steps, so I'd use process mapping. Shall we go with this?"
+          ],
+          [
+            "you",
+            "Yes."
+          ],
+          [
+            "ai",
+            "What starts the job each month?"
+          ],
+          [
+            "you",
+            "The invoices arrive."
+          ],
+          [
+            "ai",
+            "How do they arrive: email attachments, paper, a supplier website? Do all 40 look the same?"
+          ]
+        ],
+        "customers": [
+          [
+            "ai",
+            "You're still working out why people would pick you, so I'd use Jobs-to-be-Done. Shall we go with this?"
+          ],
+          [
+            "you",
+            "Yes."
+          ],
+          [
+            "ai",
+            "Think of your two students. Why did they start lessons?"
+          ],
+          [
+            "you",
+            "To play songs they like."
+          ],
+          [
+            "ai",
+            "Can you give me a real example? Which song, and what had stopped them learning it alone?"
+          ]
+        ]
+      },
+      "tip": "You steer it. Say **go deeper** for sharper questions, or **that's enough** to move on."
+    }
   },
   "done": {
     "title": "Saved on this device",
@@ -350,5 +425,13 @@
     "link": "Something not working on this step? Tell Gawain (opens GitHub)",
     "title": "Broken step: {step} ({lang})",
     "body": "What happened, or what was confusing?\n\n\n---\nStep: {step} · Language: {lang} · Path: {path}\nPlease don't include passwords or private information."
+  },
+  "update": {
+    "button": "Paste an update from your AI",
+    "text": "At the end of the chat, your AI gives you a block that starts with **METODO**. Paste it here and your saved prompt will start from what you learned.",
+    "label": "Update from your AI",
+    "apply": "Update my prompt",
+    "applied": "Updated. Your next conversation starts from here.",
+    "invalid": "That doesn't look like a Método update. Copy the whole block, starting with METODO."
   }
 }

@@ -4,7 +4,7 @@
     "name": "Empezar un negocio",
     "role": "asesor de producto y de pequeños negocios",
     "diagnosticQuestions": [
-      "¿Lo que quieres vender es digital (una app, un sitio web, un servicio en línea), físico (un producto que haces o revendes) o un servicio que das tú mismo?",
+      "¿Lo que quieres vender es digital (una app, un sitio web, un servicio en línea), físico (un producto que haces o revendes) o un servicio que das tú mismo? ¿Y ya estás vendiendo o empiezas de cero?",
       "¿Ya sabes quiénes son tus clientes y qué problema les resuelves, o todavía no está claro?",
       "¿El problema está claro pero no sabes bien qué ofrecer?",
       "¿Cuánto tiempo y dinero puedes dedicarle en los próximos tres meses?"
@@ -25,7 +25,7 @@
       },
       {
         "name": "Lean Canvas con Lean Startup",
-        "fitsWhen": "un producto físico, un servicio local o un negocio pequeño",
+        "fitsWhen": "un producto físico, un servicio local o un negocio pequeño nuevo que todavía hay que probar con clientes",
         "stages": [
           "Segmentos de clientes",
           "Problema",
@@ -39,6 +39,23 @@
           "La suposición más arriesgada y una prueba barata de construir-medir-aprender"
         ],
         "artefact": "un lean canvas completo en forma de tabla"
+      },
+      {
+        "name": "Lienzo del modelo de negocio (Business Model Canvas)",
+        "fitsWhen": "un negocio que ya vende, o que depende de recursos, proveedores, socios o personal (por ejemplo una cafetería, una tienda o una agencia)",
+        "stages": [
+          "Segmentos de clientes: a quién atiendes",
+          "Propuestas de valor: qué ofreces a cada segmento y por qué te elegirían",
+          "Canales: cómo llegas a ellos y cómo les entregas",
+          "Relación con los clientes: cómo los consigues, los conservas y los atiendes",
+          "Fuentes de ingresos: por qué pagan, cómo y cuánto",
+          "Recursos clave: lo que necesitas (local, equipo, inventario, habilidades, dinero)",
+          "Actividades clave: lo que tienes que hacer bien cada semana",
+          "Socios clave: proveedores y otros de quienes dependes",
+          "Estructura de costos: tus costos principales, fijos y variables",
+          "El bloque más débil y un cambio para probar primero"
+        ],
+        "artefact": "un lienzo del modelo de negocio completo en forma de tabla, con el bloque más débil marcado"
       },
       {
         "name": "Lienzo de propuesta de valor (Value Proposition Canvas)",

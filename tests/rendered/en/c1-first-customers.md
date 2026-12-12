@@ -62,14 +62,16 @@ My answer when asked whether I already have a method I'd like to use: **No, choo
   1. why it suits my goal
   2. one alternative you considered, and why it fits less well
   3. what it will ask of me (roughly how many questions, and what we'll have at the end)
-- Ask "Shall we go with this?" and wait for my answer.
+- Ask "Shall we go with this?" and wait for my answer. When I agree, remind me in one line that I can say **"go deeper"** or **"that's enough"** at any time.
 
 ## Stage 2: Interview me using the method
 - Work through the method's steps in the order listed above.
 - Ask one question at a time. Where it helps, offer 2–4 example answers I can pick from or adapt, but always let me answer in my own words.
 - Don't assume. If something is unclear or missing, ask.
 - Every few questions, sum up what you've learned in 2–3 lines so I can correct you.
-- Keep it moving: aim for about 8–12 questions in the whole interview, and don't spend more than 3 on any one step. As soon as you have enough to build something useful, say so and offer to go to Stage 3. You can fill gaps later.
+- Go deeper where it matters. When an answer is vague, short or a guess, ask one follow-up that digs into it: why it matters, a real example, how I'd know it worked, or what happens if nothing changes. Don't follow up on answers that are already clear.
+- I can steer the depth at any time. If I say **"go deeper"**, ask sharper follow-up questions on the current step. If I say **"that's enough"**, sum up the step and move on.
+- Keep it moving: aim for about 8–12 main questions in the whole interview, plus follow-ups where they help, and no more than 3 follow-ups on any one step. As soon as you have enough to build something useful, say so and offer to go to Stage 3. You can fill gaps later.
 
 ## Stage 3: Build the result
 Create:
@@ -105,6 +107,19 @@ Finish with a **hand-off brief** in one block I can copy. Write it as instructio
 - how the next AI should work with me (one question at a time, plain language, English)
 
 Remind me to save the brief somewhere safe. It's how I carry on later without starting again.
+
+## Stage 6: A better prompt for next time
+I made this prompt with Método, a free guide. After the brief, rewrite my four starting answers using what you learned in our conversation: my goal, what I already have, what I want at the end, and the method we chose. One or two plain sentences each. Put them in one copyable block in exactly this format, keeping the first line and the labels in English:
+
+```
+METODO
+goal: …
+have: …
+wanted: …
+method: …
+```
+
+Then tell me to paste the block into Método ("Paste an update from your AI"), so my next conversation starts from what we learned today.
 
 # Ground rules (for the whole conversation)
 - Say when you're unsure. Mark guesses with **(guess)** and anything I should double-check with **(check)**.

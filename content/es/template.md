@@ -25,14 +25,16 @@ Mi respuesta cuando me preguntaron si ya tengo un método que quiero usar: **{{m
   1. por qué encaja con mi objetivo
   2. una alternativa que consideraste y por qué encaja menos
   3. qué me va a pedir (más o menos cuántas preguntas y qué tendremos al final)
-- Pregunta "¿Seguimos con este?" y espera mi respuesta.
+- Pregunta "¿Seguimos con este?" y espera mi respuesta. Cuando acepte, recuérdame en una línea que puedo decir **"más a fondo"** o **"suficiente"** en cualquier momento.
 
 ## Etapa 2: Entrevístame usando el método
 - Recorre los pasos del método en el orden indicado arriba.
 - Haz una pregunta a la vez. Cuando ayude, ofrece de 2 a 4 respuestas de ejemplo que pueda elegir o adaptar, pero déjame siempre responder con mis propias palabras.
 - No supongas. Si algo no está claro o falta, pregunta.
 - Cada pocas preguntas, resume lo que aprendiste en 2 o 3 líneas para que pueda corregirte.
-- Mantén el ritmo: apunta a unas 8 a 12 preguntas en toda la entrevista, y no dediques más de 3 a un mismo paso. En cuanto tengas lo suficiente para construir algo útil, dilo y ofréceme pasar a la Etapa 3. Los huecos se pueden completar después.
+- Profundiza donde importa. Cuando una respuesta sea vaga, corta o una suposición, haz una pregunta de seguimiento que vaya al fondo: por qué importa, un ejemplo real, cómo sabría que funcionó o qué pasa si nada cambia. No hagas seguimiento de respuestas que ya están claras.
+- Puedo ajustar la profundidad en cualquier momento. Si digo **"más a fondo"**, haz preguntas de seguimiento más precisas sobre el paso actual. Si digo **"suficiente"**, resume el paso y sigue adelante.
+- Mantén el ritmo: apunta a unas 8 a 12 preguntas principales en toda la entrevista, más preguntas de seguimiento cuando ayuden, y no más de 3 de seguimiento en un mismo paso. En cuanto tengas lo suficiente para construir algo útil, dilo y ofréceme pasar a la Etapa 3. Los huecos se pueden completar después.
 
 ## Etapa 3: Construir el resultado
 Crea:
@@ -57,6 +59,19 @@ Termina con un **resumen para continuar** en un solo bloque que pueda copiar. Es
 - cómo debe trabajar conmigo la siguiente IA (una pregunta a la vez, lenguaje sencillo, en {{language}})
 
 Recuérdame guardar el resumen en un lugar seguro. Así puedo continuar más adelante sin empezar de cero.
+
+## Etapa 6: Una instrucción mejor para la próxima vez
+Hice esta instrucción con Método, una guía gratuita. Después del resumen, reescribe mis cuatro respuestas iniciales con lo que aprendiste en nuestra conversación: mi objetivo, lo que ya tengo, lo que quiero al final y el método que elegimos. Una o dos frases sencillas para cada una, en español. Ponlas en un solo bloque que pueda copiar, exactamente con este formato, dejando la primera línea y las etiquetas en inglés:
+
+```
+METODO
+goal: …
+have: …
+wanted: …
+method: …
+```
+
+Luego dime que pegue el bloque en Método ("Pegar una actualización de tu IA"), para que mi próxima conversación empiece desde lo que aprendimos hoy.
 
 # Reglas básicas (para toda la conversación)
 - Di cuando no estés seguro. Marca las suposiciones con **(suposición)** y lo que yo debería comprobar con **(verificar)**.

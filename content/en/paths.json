@@ -4,7 +4,7 @@
     "name": "Start a business",
     "role": "product and small-business coach",
     "diagnosticQuestions": [
-      "Is what you want to sell digital (an app, website, online service), physical (a product you make or stock), or a service you deliver yourself?",
+      "Is what you want to sell digital (an app, website, online service), physical (a product you make or stock), or a service you deliver yourself? And are you already selling, or starting from scratch?",
       "Do you already know who your customers are and what problem you solve for them, or is that still fuzzy?",
       "Is the problem clear but you're unsure what exactly to offer?",
       "How much time and money can you put in over the next three months?"
@@ -25,7 +25,7 @@
       },
       {
         "name": "Lean Canvas with Lean Startup",
-        "fitsWhen": "a physical product, local service or small business",
+        "fitsWhen": "a new physical product, local service or small business that still needs testing with customers",
         "stages": [
           "Customer segments",
           "Problem",
@@ -39,6 +39,23 @@
           "Riskiest assumption and a cheap build-measure-learn test"
         ],
         "artefact": "a completed lean canvas as a table"
+      },
+      {
+        "name": "Business Model Canvas",
+        "fitsWhen": "a business that already sells, or one that depends on resources, suppliers, partners or staff (for example a café, shop or agency)",
+        "stages": [
+          "Customer segments: who you serve",
+          "Value propositions: what you offer each segment and why they'd choose it",
+          "Channels: how you reach and deliver to them",
+          "Customer relationships: how you win, keep and look after them",
+          "Revenue streams: what they pay for, how and how much",
+          "Key resources: what you need (premises, equipment, stock, skills, money)",
+          "Key activities: what you must do well every week",
+          "Key partners: suppliers and others you depend on",
+          "Cost structure: your main costs, fixed and variable",
+          "Weakest block and one change to test first"
+        ],
+        "artefact": "a completed business model canvas as a table, with the weakest block marked"
       },
       {
         "name": "Value Proposition Canvas",
