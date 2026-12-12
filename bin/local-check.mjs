@@ -14,7 +14,15 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const model = process.argv[2] || 'gpt-oss-120b';
 const lang = process.argv[3] || 'en';
 const FULL = process.argv.includes('--full');
-const cases = JSON.parse(readFileSync(join(root, `tests/cases.${lang}.json`), 'utf8'));
+const only = (process.argv.find((a) => a.startsWith('--cases=')) || '').slice(8).split(',').filter(Boolean);
+const cases = JSON.parse(readFileSync(join(root, `tests/cases.${lang}.json`), 'utf8')).filter((c) => !only.length || only.includes(c.id));
+// One question per reply, with lettered options and a "Something else" choice (the prompt's top rule).
+function askStats(text) {
+  const questions = (text.match(/\?\s*(\*\*)?\s*$/gm) || []).length;
+  const letters = (text.match(/^\s*[-*]?\s*\**[A-F]\)/gm) || []).length;
+  const other = /something else|otra cosa/i.test(text);
+  return { questions, letters, other };
+}
 const outDir = join(root, 'tests', 'local-runs', lang, model + (FULL ? '-full' : ''));
 mkdirSync(outDir, { recursive: true });
 
@@ -46,7 +54,7 @@ for (const c of cases) {
   const prompt = readFileSync(join(root, `tests/rendered/${lang}/${c.id}.md`), 'utf8');
   const messages = [{ role: 'user', content: prompt }];
   let log = `# ${c.id}\n\nExpect: ${c.expect}\n`;
-  let confirmedAt = -1, update = null, doneAt = -1, saidEnough = false;
+  let confirmedAt = -1, update = null, doneAt = -1, saidEnough = false, asked = 0, multi = 0, formatted = 0;
   for (let turn = 1; turn <= MAX_TURNS; turn++) {
     const ai = await chat(messages);
     messages.push({ role: 'assistant', content: ai });
@@ -54,6 +62,11 @@ for (const c of cases) {
     // Stop one AI turn after the method is confirmed, so we see Stage 2 begin.
     if (!FULL && confirmedAt > 0) break;
     if (FULL && parseUpdate(ai)) { update = parseUpdate(ai); doneAt = turn; break; }
+    if (!/stage 3|etapa 3/i.test(ai.slice(0, 200))) {
+      const st = askStats(ai); asked++;
+      if (st.questions > 1) multi++;
+      if (st.letters >= 3 && st.other) formatted++;
+    }
     let me;
     if (FULL && confirmedAt > 0 && turn === confirmedAt + 2) me = SAY.deeper;
     else if (FULL && confirmedAt > 0 && turn >= confirmedAt + 8 && !saidEnough) { me = SAY.enough; saidEnough = true; }
@@ -66,5 +79,6 @@ for (const c of cases) {
   writeFileSync(join(outDir, `${c.id}.md`), log);
   const depthReminder = /go deeper|más a fondo/i.test(messages.filter((m) => m.role === 'assistant').map((m) => m.content).join('\n'));
   console.log(`${c.id}: ${confirmedAt > 0 ? `method proposed at AI turn ${confirmedAt}` : 'no method proposed within limit'}` +
+    `; question replies: ${asked}, with more than one question: ${multi}, with lettered options + 'something else': ${formatted}` +
     (FULL ? `; depth commands mentioned: ${depthReminder ? 'yes' : 'NO'}; Stage 6 block: ${update ? `parsed at AI turn ${doneAt} → goal "${update.goal.slice(0, 60)}", method "${update.method}"` : 'NOT FOUND'}` : ''));
 }

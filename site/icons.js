@@ -12,6 +12,7 @@ const P = {
   unsure: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><path d="M12 17.2v.1"/>',
   idea: '<path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.4.3.5.7.5 1.1v1h6v-1c0-.4.2-.8.5-1.1A6 6 0 0 0 12 3Z"/>',
   ready: '<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',
+  newidea: '<path d="M3 21h18"/><path d="M5 21V10l5-4 5 4v11"/><path d="M9 21v-5h2v5"/><path d="M18 3v6M15 6h6"/>',
   selling: '<path d="M3 20h18"/><path d="M5 16l4-4 3 3 6-7"/><path d="M14 8h4v4"/>',
   steps: '<path d="M9 6h11"/><path d="M9 12h11"/><path d="M9 18h11"/><path d="M4 5.5l1 1 1.8-2"/><path d="M4 11.5l1 1 1.8-2"/><path d="M4 17.5l1 1 1.8-2"/>',
   messy: '<path d="M3 7c4 0 5 10 9 10s4-10 9-10"/><path d="M3 17c4 0 5-10 9-10s4 10 9 10"/>',

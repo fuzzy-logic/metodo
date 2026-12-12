@@ -37,23 +37,29 @@
       },
       {
         "id": "stage",
-        "question": "How far along are you?",
-        "short": "How far along I am",
+        "question": "Where are you starting from?",
+        "short": "Where I'm starting from",
         "options": [
           {
             "value": "idea",
-            "label": "Just an idea",
+            "label": "An idea, no business yet",
             "text": "nobody has paid for it yet"
           },
           {
             "value": "ready",
-            "label": "Ready to start selling",
+            "label": "Ready to launch a new business",
             "text": "I know what I'll offer"
           },
           {
+            "value": "newidea",
+            "label": "A business with a new idea to try",
+            "text": "a new product, service or market",
+            "testing": "I already run a business: help me test the new idea with the customers I already have first, and check it fits what the business already has (skills, equipment, brand, cash) and won't hurt what already works."
+          },
+          {
             "value": "selling",
-            "label": "Already selling",
-            "text": "I want to run it better or grow"
+            "label": "A business I want to run better or grow",
+            "text": "no new product, just improve what I sell"
           }
         ]
       }

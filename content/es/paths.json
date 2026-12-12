@@ -37,23 +37,29 @@
       },
       {
         "id": "stage",
-        "question": "¿En qué etapa estás?",
-        "short": "En qué etapa estoy",
+        "question": "¿Desde dónde empiezas?",
+        "short": "Desde dónde empiezo",
         "options": [
           {
             "value": "idea",
-            "label": "Solo es una idea",
-            "text": "nadie ha pagado por ella todavía"
+            "label": "Una idea, sin negocio todavía",
+            "text": "nadie ha pagado por ella aún"
           },
           {
             "value": "ready",
-            "label": "Listo para empezar a vender",
+            "label": "Listo para lanzar un negocio nuevo",
             "text": "sé lo que voy a ofrecer"
           },
           {
+            "value": "newidea",
+            "label": "Un negocio con una idea nueva para probar",
+            "text": "un producto, servicio o mercado nuevo",
+            "testing": "Ya tengo un negocio: ayúdame a probar la idea nueva primero con los clientes que ya tengo, y a revisar que encaje con lo que el negocio ya tiene (habilidades, equipo, marca, dinero) y que no perjudique lo que ya funciona."
+          },
+          {
             "value": "selling",
-            "label": "Ya estoy vendiendo",
-            "text": "quiero manejarlo mejor o crecer"
+            "label": "Un negocio que quiero manejar mejor o hacer crecer",
+            "text": "sin producto nuevo, mejorar lo que ya vendo"
           }
         ]
       }

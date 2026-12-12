@@ -6,7 +6,11 @@
     "goal": "I want to make a phone app that helps dog walkers in my town find each other and share walks.",
     "have": "Evenings and weekends, about 500 to spend, no coding skills, a big local dog-walking WhatsApp group.",
     "wanted": "To know if this is worth doing and what to try first.",
-    "method": ""
+    "method": "",
+    "profile": {
+      "type": "digital",
+      "stage": "idea"
+    }
   },
   {
     "id": "b2-bakery-no-method",
@@ -15,7 +19,11 @@
     "goal": "I want to sell homemade sourdough bread to neighbours and maybe at the Saturday market.",
     "have": "A good oven at home, I bake every week already, about 200 to start, two free mornings a week.",
     "wanted": "A simple plan for my first month of selling.",
-    "method": ""
+    "method": "",
+    "profile": {
+      "type": "physical",
+      "stage": "idea"
+    }
   },
   {
     "id": "b3-bakery-poor-fit",
@@ -42,7 +50,10 @@
     "goal": "Every month I copy amounts from about 40 supplier invoices (PDFs) into a spreadsheet and total them by supplier.",
     "have": "The PDFs in a folder, a spreadsheet I already use, about 3 hours a month on it.",
     "wanted": "To do it in minutes and get the same result every time.",
-    "method": ""
+    "method": "",
+    "profile": {
+      "shape": "steps"
+    }
   },
   {
     "id": "a2-rules",
@@ -60,7 +71,11 @@
     "goal": "I've started offering one-to-one guitar lessons but only have 2 students and don't know how to find more.",
     "have": "A Facebook page with 30 followers, evenings free, I'm a good teacher.",
     "wanted": "A plan to get 10 regular students.",
-    "method": ""
+    "method": "",
+    "profile": {
+      "base": "none",
+      "focus": "why"
+    }
   },
   {
     "id": "c2-support",

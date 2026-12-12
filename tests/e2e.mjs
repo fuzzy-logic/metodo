@@ -31,7 +31,7 @@ for (const [sizeName, viewport] of Object.entries(sizes)) {
     await page.getByRole('button', { name: 'Start' }).click();
     await page.locator(`[data-path="${path}"]`).click();
     // Decision tree: tap answers that should lead to a known method
-    const taps = { business: ['Something physical', 'Just an idea'], automate: ['The same steps every time'], customers: ['Not yet', 'Knowing why people would buy'] }[path];
+    const taps = { business: ['Something physical', 'An idea, no business yet'], automate: ['The same steps every time'], customers: ['Not yet', 'Knowing why people would buy'] }[path];
     for (const t of taps) await page.locator('label.choice', { hasText: t }).click();
     const expected = { business: 'Lean Canvas with Lean Startup', automate: 'Process mapping (SIPOC, then as-is to to-be)', customers: 'Jobs-to-be-Done' }[path];
     await page.getByRole('button', { name: 'Next' }).click();
