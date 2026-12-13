@@ -22,7 +22,7 @@ for (const k of keys) {
 }
 const E = ['started', 'copied', 'returned', 'reused'];
 const row = (label, o = {}) => console.log(label.padEnd(12) + E.map((e) => String(o[e] || 0).padStart(10)).join(''));
-console.log(`Método, last ${days} days (since ${since})\n`);
+console.log(`Metodo, last ${days} days (since ${since})\n`);
 row(''.padEnd(12), Object.fromEntries(E.map((e) => [e, e])));
 for (const d of Object.keys(byDay).sort()) row(d, byDay[d]);
 console.log(''); row('TOTAL', total);

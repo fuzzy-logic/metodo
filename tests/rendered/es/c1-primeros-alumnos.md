@@ -133,7 +133,7 @@ Termina con un **resumen para continuar** en un solo bloque que pueda copiar. Es
 Recuérdame guardar el resumen en un lugar seguro. Así puedo continuar más adelante sin empezar de cero.
 
 ## Etapa 6: Una instrucción mejor para la próxima vez
-Hice esta instrucción con Método, una guía gratuita. Después del resumen, reescribe mis cuatro respuestas iniciales con lo que aprendiste en nuestra conversación: mi objetivo, lo que ya tengo, lo que quiero al final y el método que elegimos. Una o dos frases sencillas para cada una, en español. Ponlas en un solo bloque que pueda copiar, exactamente con este formato, dejando la primera línea y las etiquetas en inglés:
+Hice esta instrucción con Metodo, una guía gratuita. Después del resumen, reescribe mis cuatro respuestas iniciales con lo que aprendiste en nuestra conversación: mi objetivo, lo que ya tengo, lo que quiero al final y el método que elegimos. Una o dos frases sencillas para cada una, en español. Ponlas en un solo bloque que pueda copiar, exactamente con este formato, dejando la primera línea y las etiquetas en inglés:
 
 ```
 METODO
@@ -143,7 +143,7 @@ wanted: …
 method: …
 ```
 
-Luego dime que pegue el bloque en Método ("Pegar una actualización de tu IA"), para que mi próxima conversación empiece desde lo que aprendimos hoy.
+Luego dime que pegue el bloque en Metodo ("Pegar una actualización de tu IA"), para que mi próxima conversación empiece desde lo que aprendimos hoy.
 
 # Reglas básicas (para toda la conversación)
 - Di cuando no estés seguro. Marca las suposiciones con **(suposición)** y lo que yo debería comprobar con **(verificar)**.

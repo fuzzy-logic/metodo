@@ -484,7 +484,7 @@
     "label": "Actualización de tu IA",
     "apply": "Actualizar mi instrucción",
     "applied": "Actualizada. Tu próxima conversación empieza desde aquí.",
-    "invalid": "Eso no parece una actualización de Método. Copia el bloque completo, desde METODO."
+    "invalid": "Eso no parece una actualización de Metodo. Copia el bloque completo, desde METODO."
   },
   "profile": {
     "why": "Esto decide qué método encaja: una app, una panadería y un servicio de asesoría necesitan preguntas distintas. Toca una respuesta en cada una, o sáltalas si no estás seguro.",

@@ -1,4 +1,4 @@
-// Método's own line icons: 24×24, drawn with the current text colour, decorative (aria-hidden).
+// Metodo's own line icons: 24×24, drawn with the current text colour, decorative (aria-hidden).
 // Kept as plain SVG strings so they work under the strict content policy and need no requests.
 const P = {
   // paths

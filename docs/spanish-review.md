@@ -1,6 +1,6 @@
 # Spanish review pack
 
-Método's Spanish version was drafted with AI and is already public (see DEC-019). A native speaker's review is still welcome. This page is for that reviewer. It tells you how to see the Spanish site, what the text is meant to sound like, and which word choices most need your judgement.
+Metodo's Spanish version was drafted with AI and is already public (see DEC-019). A native speaker's review is still welcome. This page is for that reviewer. It tells you how to see the Spanish site, what the text is meant to sound like, and which word choices most need your judgement.
 
 ## How to see it
 

@@ -6,7 +6,7 @@ I want to sell homemade sourdough bread to neighbours and maybe at the Saturday 
 
 # About my project
 - What I'm making: Something physical (food, crafts, products you make or stock)
-- How far along I am: Just an idea (nobody has paid for it yet)
+- Where I'm starting from: An idea, no business yet (nobody has paid for it yet)
 
 # What I already have
 A good oven at home, I bake every week already, about 200 to start, two free mornings a week.
@@ -154,7 +154,7 @@ Finish with a **hand-off brief** in one block I can copy. Write it as instructio
 Remind me to save the brief somewhere safe. It's how I carry on later without starting again.
 
 ## Stage 6: A better prompt for next time
-I made this prompt with Método, a free guide. After the brief, rewrite my four starting answers using what you learned in our conversation: my goal, what I already have, what I want at the end, and the method we chose. One or two plain sentences each. Put them in one copyable block in exactly this format, keeping the first line and the labels in English:
+I made this prompt with Metodo, a free guide. After the brief, rewrite my four starting answers using what you learned in our conversation: my goal, what I already have, what I want at the end, and the method we chose. One or two plain sentences each. Put them in one copyable block in exactly this format, keeping the first line and the labels in English:
 
 ```
 METODO
@@ -164,7 +164,7 @@ wanted: …
 method: …
 ```
 
-Then tell me to paste the block into Método ("Paste an update from your AI"), so my next conversation starts from what we learned today.
+Then tell me to paste the block into Metodo ("Paste an update from your AI"), so my next conversation starts from what we learned today.
 
 # Ground rules (for the whole conversation)
 - Say when you're unsure. Mark guesses with **(guess)** and anything I should double-check with **(check)**.

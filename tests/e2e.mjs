@@ -199,7 +199,7 @@ for (const [sizeName, viewport] of Object.entries(sizes)) {
   await ctx.close();
 }
 
-// Stage 6 round trip: paste the AI's METODO block back into Método
+// Stage 6 round trip: paste the AI's METODO block back into Metodo
 {
   const ctx = await browser.newContext({ viewport: sizes.phone, locale: 'en-GB' });
   const page = await ctx.newPage();

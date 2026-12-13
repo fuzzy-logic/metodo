@@ -1,4 +1,4 @@
-# Método
+# Metodo
 
 **Use AI like an expert, even if you've never used it.** A free, bilingual (English and Spanish) guide for people new to AI who have a real goal: starting a business, automating a chore, or winning and supporting customers.
 
@@ -6,7 +6,7 @@ Live at **https://metodo-ai.netlify.app**
 
 ## What it does
 
-Método is a short wizard. Each step explains why experts do it, shows an example and asks one question. At the end the learner has **one prompt** to paste into ChatGPT, Claude or Gemini (free tiers are fine). That prompt makes the AI:
+Metodo is a short wizard. Each step explains why experts do it, shows an example and asks one question. At the end the learner has **one prompt** to paste into ChatGPT, Claude or Gemini (free tiers are fine). That prompt makes the AI:
 
 1. **choose a proven method** that suits the goal (or check the learner's own), explain why, and ask before going on
 2. **interview the learner** one question at a time, using that method's steps

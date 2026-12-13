@@ -32,7 +32,7 @@ function testingSection(path, profile, parts) {
   return lines.length ? `## ${parts.testingHeading}\n${lines.map((x) => `- ${x}`).join('\n')}\n` : '';
 }
 
-/** The method Método suggests for these tap answers (first matching rule), or null. */
+/** The method Metodo suggests for these tap answers (first matching rule), or null. */
 export function suggestMethod(path, profile) {
   for (const rule of path?.suggest || []) {
     const ok = Object.entries(rule.when).every(([k, vals]) => vals.includes(profile?.[k]));

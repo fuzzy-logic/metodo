@@ -1,4 +1,4 @@
-// Método wizard. Plain ES module, no framework, no network calls except loading its own content files.
+// Metodo wizard. Plain ES module, no framework, no network calls except loading its own content files.
 import { renderPrompt, parseUpdate, suggestMethod } from '/src/render.mjs';
 import { icon } from '/icons.js';
 

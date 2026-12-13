@@ -484,7 +484,7 @@
     "label": "Update from your AI",
     "apply": "Update my prompt",
     "applied": "Updated. Your next conversation starts from here.",
-    "invalid": "That doesn't look like a Método update. Copy the whole block, starting with METODO."
+    "invalid": "That doesn't look like a Metodo update. Copy the whole block, starting with METODO."
   },
   "profile": {
     "why": "This decides which method fits: an app, a bakery and a coaching service need different questions. Tap one answer for each, or skip if you're not sure.",

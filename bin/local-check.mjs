@@ -4,7 +4,7 @@
 // prompt's Stage 1 (method selection) is followed by a capable model.
 // Usage: node bin/local-check.mjs [model] [lang] [--full]
 // --full runs the whole conversation to Stage 6: the learner says 'go deeper' once and later
-// 'that's enough', and the run checks that the AI's METODO block parses back into Método.
+// 'that's enough', and the run checks that the AI's METODO block parses back into Metodo.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
