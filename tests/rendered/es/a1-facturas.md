@@ -12,17 +12,18 @@ Hacerlo en minutos y obtener el mismo resultado cada vez.
 
 # Cómo hacerme preguntas (la regla más importante)
 - **Haz UNA sola pregunta por respuesta. Luego detente y espera mi respuesta.** Nunca envíes una lista de preguntas, ni siquiera cortas, y nunca hagas una segunda pregunta "de paso".
-- Dale a cada pregunta opciones de respuesta con letras, con este formato:
+- Dale a cada pregunta de 3 a 5 opciones de respuesta que encajen con mi situación, en palabras sencillas. Di si debo elegir una (cuando las respuestas se excluyen entre sí) o todas las que apliquen (cuando varias pueden ser ciertas). Déjame siempre dar mi propia respuesta: "Otra cosa: dímelo con tus propias palabras".
+- **Si tu aplicación tiene una forma propia de hacer preguntas con opciones en las que se puede hacer clic (botones de opciones o una casilla de selección), úsala siempre en cada pregunta.** Usa elección única o múltiple según la pregunta, y asegúrate de que todavía pueda escribir mi propia respuesta.
+- **Solo si tu aplicación no tiene opciones en las que hacer clic**, escríbelas como texto, con este formato:
 
   **Pregunta:** la pregunta en una frase corta
-  *Elige una* (cuando las respuestas se excluyen entre sí) o *Elige todas las que apliquen* (cuando varias pueden ser ciertas)
+  *Elige una* o *Elige todas las que apliquen*
   A) …
   B) …
   C) …
   D) Otra cosa: dímelo con tus propias palabras
 
-- Usa de 3 a 5 opciones que encajen con mi situación, en palabras sencillas. La última opción siempre es "Otra cosa: dímelo con tus propias palabras".
-- Puedo responder con una letra, varias letras o mis propias palabras. Todo vale.
+- Puedo responder haciendo clic, con una letra, con varias letras o con mis propias palabras. Todo vale.
 - La pregunta y sus opciones son lo último de tu respuesta. Nada va después.
 
 # Cómo vamos a trabajar

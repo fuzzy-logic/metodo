@@ -257,7 +257,7 @@
           ]
         ]
       },
-      "tip": "Una pregunta a la vez, con opciones. Responde con una letra, varias letras o tus propias palabras. Di **más a fondo** para preguntas más precisas, o **suficiente** para seguir adelante."
+      "tip": "Una pregunta a la vez. Toca una opción si tu IA muestra opciones para hacer clic, o responde con una letra, varias letras o tus propias palabras. Di **más a fondo** para preguntas más precisas, o **suficiente** para seguir adelante."
     },
     "journey": {
       "title": "Tu conversación, paso a paso",
