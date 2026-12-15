@@ -96,7 +96,7 @@ for (const [sizeName, viewport] of Object.entries(sizes)) {
     check(`${tag} sensitive-information rules only when tapped`, prompt.includes('# Sensitive information (strict rules)') === (path === 'problem') && (path !== 'problem' || prompt.includes('Never ask me to paste or upload real client data')));
     check(`${tag} prompt asks for testing with real people`, prompt.includes('## Test with real people') && (path === 'automate' || prompt.includes('**segments**')));
     if (path === 'business') check(`${tag} physical branch brings cheap physical tests`, prompt.includes('samples, tastings') && !prompt.includes('clickable prototype'));
-    check(`${tag} prompt demands one question at a time with options`, prompt.includes('Ask exactly ONE question per reply') && prompt.includes('Something else: tell me in your own words'));
+    check(`${tag} prompt demands one question at a time with options`, prompt.includes('Ask exactly ONE question per reply') && prompt.includes('Something else: tell me in your own words') && prompt.includes('clickable options (choice buttons or a selection box), always use it'));
     await page.getByRole('button', { name: 'Copy prompt' }).click();
     const clip = await page.evaluate(() => navigator.clipboard.readText());
     check(`${tag} copy puts prompt on clipboard`, clip === prompt);

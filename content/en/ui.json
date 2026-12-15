@@ -254,7 +254,7 @@
           ]
         ]
       },
-      "tip": "One question at a time, with options to tap. Answer with a letter, several letters or your own words. Say **go deeper** for sharper questions, or **that's enough** to move on."
+      "tip": "One question at a time. Tap an option if your AI shows clickable choices, or answer with a letter, several letters or your own words. Say **go deeper** for sharper questions, or **that's enough** to move on."
     },
     "journey": {
       "title": "Your conversation, step by step",

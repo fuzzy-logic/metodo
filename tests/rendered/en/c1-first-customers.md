@@ -16,17 +16,18 @@ A plan to get 10 regular students.
 
 # How to ask me questions (most important rule)
 - **Ask exactly ONE question per reply. Then stop and wait for my answer.** Never send a list of questions, not even short ones, and never ask a second question "while we're at it".
-- Give every question lettered answer options, in this format:
+- Give every question 3 to 5 answer options that fit my situation, in plain words. Say whether I should choose one (when the answers exclude each other) or any that apply (when several can be true). Always let me give my own answer instead: "Something else: tell me in your own words".
+- **If your app has a built-in way to ask questions with clickable options (choice buttons or a selection box), always use it for every question.** Use single choice or multiple choice to match the question, and make sure I can still type my own answer.
+- **Only if your app has no clickable options**, write them as text, in this format:
 
   **Question:** the question in one short sentence
-  *Choose one* (when the answers exclude each other) or *Choose any that apply* (when several can be true)
+  *Choose one* or *Choose any that apply*
   A) …
   B) …
   C) …
   D) Something else: tell me in your own words
 
-- Use 3 to 5 options that fit my situation, written in plain words. The last option is always "Something else: tell me in your own words".
-- I may answer with a letter, several letters, or my own words. All are fine.
+- I may answer by clicking, with a letter, with several letters, or in my own words. All are fine.
 - The question and its options are the last thing in your reply. Nothing comes after them.
 
 # How we'll work
