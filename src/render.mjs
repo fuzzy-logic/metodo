@@ -32,6 +32,16 @@ function testingSection(path, profile, parts) {
   return lines.length ? `## ${parts.testingHeading}\n${lines.map((x) => `- ${x}`).join('\n')}\n` : '';
 }
 
+// Strict rules for sensitive information, added by tap answers that carry them (problem path).
+function guardSection(path, profile, parts) {
+  const lines = [];
+  for (const q of path.profile || []) {
+    const opt = q.options.find((o) => o.value === profile?.[q.id]);
+    if (opt?.guard) lines.push(...opt.guard);
+  }
+  return lines.length ? `# ${parts.guardHeading}\n${lines.map((x) => `- ${x}`).join('\n')}\n\n` : '';
+}
+
 /** The method Metodo suggests for these tap answers (first matching rule), or null. */
 export function suggestMethod(path, profile) {
   for (const rule of path?.suggest || []) {
@@ -62,6 +72,7 @@ export function renderPrompt(content, answers) {
     goal: (answers.goal || '').trim() || parts.notSure,
     profile: profileSection(path, answers.profile, parts),
     testing: testingSection(path, answers.profile, parts),
+    guard: guardSection(path, answers.profile, parts),
     have: (answers.have || '').trim() || parts.notSure,
     wanted: (answers.wanted || '').trim() || parts.notSure,
     methodPreference: answers.method?.trim() || parts.noMethod,

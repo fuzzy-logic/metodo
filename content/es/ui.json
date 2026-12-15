@@ -63,6 +63,10 @@
       "customers": {
         "title": "Conseguir y atender clientes",
         "text": "Encuentra clientes, consérvalos y atiéndelos bien."
+      },
+      "problem": {
+        "title": "Resolver un problema o mejorar cómo trabajamos",
+        "text": "Arregla algo que no funciona: cómo fluye el trabajo, cómo se guardan los archivos, quién hace qué."
       }
     }
   },
@@ -73,7 +77,8 @@
     "examples": {
       "business": "Quiero vender pan de masa madre hecho en casa a mis vecinos y en la feria del sábado.",
       "automate": "Cada mes copio los montos de unas 40 facturas de proveedores a una hoja de cálculo.",
-      "customers": "Doy clases de guitarra y quiero conseguir más alumnos regulares."
+      "customers": "Doy clases de guitarra y quiero conseguir más alumnos regulares.",
+      "problem": "Nuestro equipo de consultoría quiere reorganizar cómo guardamos y compartimos los archivos de proyectos y los datos de clientes."
     },
     "lessons": [
       "l1"
@@ -85,7 +90,8 @@
     "examples": {
       "business": "Dos mañanas libres a la semana, unos 200 para invertir, un buen horno, sin sitio web.",
       "automate": "Las facturas en PDF en una carpeta, una hoja de Excel, unas 3 horas al mes dedicadas a esto.",
-      "customers": "Dos alumnos, una página de Facebook con 30 seguidores, las tardes libres."
+      "customers": "Dos alumnos, una página de Facebook con 30 seguidores, las tardes libres.",
+      "problem": "Una unidad compartida que creció durante 5 años, 8 personas, sin reglas de nombres, y contratos con clientes que tienen cláusulas sobre datos."
     },
     "lessons": [
       "l1"
@@ -110,7 +116,8 @@
     "examples": {
       "business": "Un plan sencillo para mi primer mes de ventas.",
       "automate": "Hacerlo en minutos y obtener el mismo resultado cada vez.",
-      "customers": "Un plan para conseguir 10 alumnos regulares."
+      "customers": "Un plan para conseguir 10 alumnos regulares.",
+      "problem": "Una estructura de carpetas clara, reglas de nombres y quién puede ver qué, que todos usen de verdad."
     },
     "lessons": [
       "l4",
@@ -225,6 +232,28 @@
           [
             "ai",
             "Vamos más a fondo. ¿Qué les impedía aprender esas canciones solos? Elige una: A) Los videos iban muy rápido  B) Nadie los corregía  C) No tenían tiempo de practicar  D) Otra cosa"
+          ]
+        ],
+        "problem": [
+          [
+            "ai",
+            "Archivos, carpetas y quién ve qué: yo usaría una revisión de la arquitectura de la información. ¿Seguimos con esto? A) Sí  B) Muéstrame otra opción  C) Otra cosa"
+          ],
+          [
+            "you",
+            "A"
+          ],
+          [
+            "ai",
+            "Primero, una regla de seguridad: describe tus archivos, nunca pegues documentos reales de clientes. ¿Qué guardas de cada cliente? Elige todas las que apliquen: A) Propuestas y contratos  B) Datos que te envía el cliente  C) Tus propios informes y presentaciones  D) Otra cosa: dímelo con tus propias palabras"
+          ],
+          [
+            "you",
+            "A, B y C"
+          ],
+          [
+            "ai",
+            "¿Quién debería poder abrir los datos de un cliente? Elige una: A) Todo el equipo  B) Solo las personas de ese proyecto  C) Una persona designada por cliente  D) Otra cosa"
           ]
         ]
       },
@@ -491,7 +520,8 @@
     "titles": {
       "business": "Cuéntame de tu idea",
       "automate": "Cuéntame de la tarea",
-      "customers": "Cuéntame de tus clientes"
+      "customers": "Cuéntame de tus clientes",
+      "problem": "Cuéntame sobre el problema"
     }
   }
 }

@@ -5,7 +5,7 @@ import { getStore } from '@netlify/blobs';
 
 const EVENTS = new Set(['started', 'copied', 'returned', 'reused']);
 const LANGS = new Set(['en', 'es']);
-const PATHS = new Set(['business', 'automate', 'customers', '-']);
+const PATHS = new Set(['business', 'automate', 'customers', 'problem', '-']);
 
 export default async (req) => {
   if (req.method !== 'POST') return new Response(null, { status: 405 });

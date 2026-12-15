@@ -16,6 +16,7 @@ const goals = {
   business: 'I want to sell homemade sourdough bread to neighbours.',
   automate: 'Every month I copy amounts from 40 invoices into a spreadsheet.',
   customers: 'I teach guitar and want more regular students.',
+  problem: 'Our team wants to reorganise how we store project files and client data.',
 };
 
 for (const [sizeName, viewport] of Object.entries(sizes)) {
@@ -31,9 +32,9 @@ for (const [sizeName, viewport] of Object.entries(sizes)) {
     await page.getByRole('button', { name: 'Start' }).click();
     await page.locator(`[data-path="${path}"]`).click();
     // Decision tree: tap answers that should lead to a known method
-    const taps = { business: ['Something physical', 'An idea, no business yet'], automate: ['The same steps every time'], customers: ['Not yet', 'Knowing why people would buy'] }[path];
+    const taps = { business: ['Something physical', 'An idea, no business yet'], automate: ['The same steps every time'], customers: ['Not yet', 'Knowing why people would buy'], problem: ['My team', 'How information is organised', 'client data, personal details'] }[path];
     for (const t of taps) await page.locator('label.choice', { hasText: t }).click();
-    const expected = { business: 'Lean Canvas with Lean Startup', automate: 'Process mapping (SIPOC, then as-is to to-be)', customers: 'Jobs-to-be-Done' }[path];
+    const expected = { business: 'Lean Canvas with Lean Startup', automate: 'Process mapping (SIPOC, then as-is to to-be)', customers: 'Jobs-to-be-Done', problem: 'Information architecture review' }[path];
     await page.getByRole('button', { name: 'Next' }).click();
 
     // Goal is required
@@ -91,7 +92,8 @@ for (const [sizeName, viewport] of Object.entries(sizes)) {
     check(`${tag} method preference in prompt`, path === 'business'
       ? prompt.includes('**Lean Canvas with Lean Startup**\n') || prompt.includes(': **Lean Canvas with Lean Startup**')
       : prompt.includes(`: **${expected}**`));
-    check(`${tag} prompt carries the tap answers`, prompt.includes(path === 'automate' ? 'What the task is like: The same steps every time' : path === 'business' ? "What I'm making: Something physical" : 'Customers so far: Not yet'));
+    check(`${tag} prompt carries the tap answers`, prompt.includes({ automate: 'What the task is like: The same steps every time', business: "What I'm making: Something physical", customers: 'Customers so far: Not yet', problem: 'Kind of problem: How information is organised' }[path]));
+    check(`${tag} sensitive-information rules only when tapped`, prompt.includes('# Sensitive information (strict rules)') === (path === 'problem') && (path !== 'problem' || prompt.includes('Never ask me to paste or upload real client data')));
     check(`${tag} prompt asks for testing with real people`, prompt.includes('## Test with real people') && (path === 'automate' || prompt.includes('**segments**')));
     if (path === 'business') check(`${tag} physical branch brings cheap physical tests`, prompt.includes('samples, tastings') && !prompt.includes('clickable prototype'));
     check(`${tag} prompt demands one question at a time with options`, prompt.includes('Ask exactly ONE question per reply') && prompt.includes('Something else: tell me in your own words'));

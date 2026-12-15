@@ -24,6 +24,16 @@ const P = {
   reach: '<path d="M3 10v4h3l7 4V6L6 10Z"/><path d="M16.5 9a4 4 0 0 1 0 6"/><path d="M19 6.5a7.5 7.5 0 0 1 0 11"/>',
   grow: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
   support: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/><path d="m6 6 3.5 3.5M14.5 14.5 18 18M18 6l-3.5 3.5M9.5 14.5 6 18"/>',
+  problem: '<path d="M10 3h4v3a2 2 0 1 0 4 0V3h3v7h-3a2 2 0 1 0 0 4h3v7h-7v-3a2 2 0 1 0-4 0v3H3v-7h3a2 2 0 1 0 0-4H3V3h7Z"/>',
+  me: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/>',
+  team: '<circle cx="8" cy="9" r="3"/><circle cx="16.5" cy="9.5" r="2.5"/><path d="M2.5 20c0-3.2 2.5-5.5 5.5-5.5s5.5 2.3 5.5 5.5"/><path d="M15 14.6c3 .1 5.5 2.2 5.5 5.4"/>',
+  org: '<rect x="4" y="3" width="10" height="18" rx="1"/><path d="M14 9h6v12h-6"/><path d="M7.5 7h3M7.5 11h3M7.5 15h3M17 13h0M17 17h0"/>',
+  flow: '<rect x="2.5" y="4" width="6" height="5" rx="1"/><rect x="15.5" y="4" width="6" height="5" rx="1"/><rect x="9" y="15" width="6" height="5" rx="1"/><path d="M8.5 6.5h7"/><path d="M18.5 9v3.5H12V15"/>',
+  info: '<path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2h8.5A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5Z"/><path d="M7 12h10M7 15.5h6"/>',
+  decisions: '<path d="M12 3v18"/><path d="M12 7H5l-2 2.5L5 12h7"/><path d="M12 10h7l2 2.5-2 2.5h-7"/>',
+  recurring: '<path d="M4 12a8 8 0 0 1 14-5.3"/><path d="M18 3v4h-4"/><path d="M20 12a8 8 0 0 1-14 5.3"/><path d="M6 21v-4h4"/><path d="M12 9v3.5M12 15.5v.1"/>',
+  yes: '<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2.5"/>',
+  no: '<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 7.6-1.7"/>',
   // lessons
   l1: '<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.6 2.7-6 6-6 1.4 0 2.6.4 3.6 1.1"/><path d="M16.5 13.5a2 2 0 1 1 2.8 1.8c-.4.2-.8.6-.8 1.1v.4"/><path d="M18.5 19.2v.1"/>',
   l2: '<path d="M4 5h11a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path d="M19 9h1a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v3l-4-3h-3"/>',
@@ -47,7 +57,7 @@ const P = {
 };
 // Method ids map to the lesson-style icons that suit them.
 const ALIAS = { pom: 'digital', lean: 'l3', bmc: 'l4', vpc: 'why', dt: 'idea', map: 'steps', 'lean-a': 'messy', rules: 'rules',
-  jtbd: 'why', journey: 'reach', aarrr: 'grow', blueprint: 'support', method: 'l3', interview: 'chat' };
+  jtbd: 'why', journey: 'reach', aarrr: 'grow', blueprint: 'support', ia: 'info', flow: 'flow', a3: 'recurring', change: 'team', dd: 'unsure', method: 'l3', interview: 'chat' };
 
 export function icon(name, cls = 'icon') {
   const d = P[name] || P[ALIAS[name]];

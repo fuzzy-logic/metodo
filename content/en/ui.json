@@ -60,6 +60,10 @@
       "customers": {
         "title": "Win and support customers",
         "text": "Find customers, keep them, and look after them well."
+      },
+      "problem": {
+        "title": "Solve a problem or improve how we work",
+        "text": "Fix something that isn't working: how work flows, how files are kept, who does what."
       }
     }
   },
@@ -70,7 +74,8 @@
     "examples": {
       "business": "I want to sell homemade sourdough bread to neighbours and at the Saturday market.",
       "automate": "Every month I copy amounts from about 40 supplier invoices into a spreadsheet.",
-      "customers": "I teach guitar and want to find more regular students."
+      "customers": "I teach guitar and want to find more regular students.",
+      "problem": "Our consulting team wants to reorganise how we store and share project files and client data."
     },
     "lessons": [
       "l1"
@@ -82,7 +87,8 @@
     "examples": {
       "business": "Two free mornings a week, about 200 to spend, a good oven, no website.",
       "automate": "The invoices as PDFs in a folder, an Excel sheet, about 3 hours a month on this.",
-      "customers": "Two students, a Facebook page with 30 followers, evenings free."
+      "customers": "Two students, a Facebook page with 30 followers, evenings free.",
+      "problem": "A shared drive that grew over 5 years, 8 people, no naming rules, and client contracts with data clauses."
     },
     "lessons": [
       "l1"
@@ -107,7 +113,8 @@
     "examples": {
       "business": "A simple plan for my first month of selling.",
       "automate": "To do it in minutes and get the same result every time.",
-      "customers": "A plan to get 10 regular students."
+      "customers": "A plan to get 10 regular students.",
+      "problem": "A clear folder structure, naming rules and who can see what, that everyone will actually use."
     },
     "lessons": [
       "l4",
@@ -222,6 +229,28 @@
           [
             "ai",
             "Let's dig deeper. What had stopped them learning those songs alone? Choose one: A) Videos went too fast  B) No one to correct them  C) No time to practise  D) Something else"
+          ]
+        ],
+        "problem": [
+          [
+            "ai",
+            "Files, folders and who sees what: I'd use an information architecture review. Shall we go with this? A) Yes  B) Show me another option  C) Something else"
+          ],
+          [
+            "you",
+            "A"
+          ],
+          [
+            "ai",
+            "First, a safety rule: describe your files, never paste real client documents. What do you keep for each client? Choose any that apply: A) Proposals and contracts  B) Data the client sends you  C) Your own reports and slides  D) Something else: tell me in your own words"
+          ],
+          [
+            "you",
+            "A, B and C"
+          ],
+          [
+            "ai",
+            "Who should be able to open a client's data? Choose one: A) Everyone on the team  B) Only people on that project  C) One named person per client  D) Something else"
           ]
         ]
       },
@@ -491,7 +520,8 @@
     "titles": {
       "business": "Tell me about your idea",
       "automate": "Tell me about the task",
-      "customers": "Tell me about your customers"
+      "customers": "Tell me about your customers",
+      "problem": "Tell me about the problem"
     }
   }
 }
