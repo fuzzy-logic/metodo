@@ -51,6 +51,7 @@ for (const l of langs) {
     for (const q of P.profile || []) for (const o of q.options) {
       const out = renderPrompt(c, { path, goal: 'x', profile: { [q.id]: o.value } });
       if (!out.includes(o.label)) fail(`${l} ${path}: tap answer '${o.value}' missing from prompt`);
+      for (const g of o.guard || []) if (!out.includes(g)) fail(`${l} ${path}: sensitive-information rule for '${o.value}' missing from prompt`);
       if (o.testing && !out.includes(o.testing)) fail(`${l} ${path}: testing advice for '${o.value}' missing from prompt`);
     }
     for (const r of P.suggest || []) if (!P.methods.some((m) => m.id === r.method)) fail(`${l} ${path}: suggest rule names unknown method ${r.method}`);

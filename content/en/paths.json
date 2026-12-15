@@ -548,5 +548,261 @@
       "Push me to talk to real customers and test ideas with them early and often: short conversations, small experiments, and watching what people do rather than only what they say.",
       "Help me split customers into **segments** (groups with different needs, situations or budgets), and decide which one to focus on first. Say why."
     ]
+  },
+  "problem": {
+    "name": "Solve a problem or improve how we work",
+    "role": "problem-solving and operations coach",
+    "profile": [
+      {
+        "id": "who",
+        "question": "Who does it affect?",
+        "short": "Who it affects",
+        "options": [
+          {
+            "value": "me",
+            "label": "Just me",
+            "text": "my own work"
+          },
+          {
+            "value": "team",
+            "label": "My team",
+            "text": "a few people who work together"
+          },
+          {
+            "value": "org",
+            "label": "The whole organisation",
+            "text": "several teams or departments"
+          },
+          {
+            "value": "customers",
+            "label": "Our customers too",
+            "text": "they feel the problem"
+          }
+        ]
+      },
+      {
+        "id": "kind",
+        "question": "What kind of problem is it?",
+        "short": "Kind of problem",
+        "options": [
+          {
+            "value": "flow",
+            "label": "How work flows",
+            "text": "handoffs, waiting, things falling through the cracks"
+          },
+          {
+            "value": "info",
+            "label": "How information is organised",
+            "text": "files, folders, documents, who can see what"
+          },
+          {
+            "value": "decisions",
+            "label": "Decisions and responsibilities",
+            "text": "nobody's sure who does or decides what"
+          },
+          {
+            "value": "recurring",
+            "label": "Something keeps going wrong",
+            "text": "the same mistake or delay again and again"
+          },
+          {
+            "value": "unsure",
+            "label": "Not sure yet",
+            "text": "something isn't working"
+          }
+        ]
+      },
+      {
+        "id": "sensitive",
+        "question": "Does it involve sensitive information?",
+        "short": "Sensitive information",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes",
+            "text": "client data, personal details, contracts",
+            "guard": [
+              "This involves sensitive information. Never ask me to paste or upload real client data, personal details, contracts or confidential documents, and stop me if I start to. Work only from descriptions of the structure: kinds of documents, folder layouts, roles and rules.",
+              "When an example would help, make one up and say it's made up.",
+              "Before I choose any tool or move any files, remind me to check our contracts, client agreements and data-protection duties, and who in my organisation must approve. You can't tell me what the law requires: say when I need a professional."
+            ]
+          },
+          {
+            "value": "no",
+            "label": "No",
+            "text": "nothing confidential"
+          },
+          {
+            "value": "unsure",
+            "label": "Not sure",
+            "text": "I'd like help checking",
+            "guard": [
+              "I'm not sure whether this involves sensitive information. Early on, help me check (for example client data, personal details, contracts or financial records). Until we know, don't ask me to paste real documents or data: work from descriptions and made-up examples."
+            ]
+          }
+        ]
+      }
+    ],
+    "suggest": [
+      {
+        "when": {
+          "kind": [
+            "info"
+          ]
+        },
+        "method": "ia"
+      },
+      {
+        "when": {
+          "kind": [
+            "flow"
+          ]
+        },
+        "method": "flow"
+      },
+      {
+        "when": {
+          "kind": [
+            "decisions"
+          ]
+        },
+        "method": "change"
+      },
+      {
+        "when": {
+          "kind": [
+            "recurring"
+          ]
+        },
+        "method": "a3"
+      },
+      {
+        "when": {
+          "kind": [
+            "unsure"
+          ]
+        },
+        "method": "dd"
+      },
+      {
+        "when": {
+          "who": [
+            "org"
+          ]
+        },
+        "method": "change"
+      }
+    ],
+    "diagnosticQuestions": [
+      "What's the problem, in a sentence or two, and how do you notice it?",
+      "Who does it affect, and how often?",
+      "Is it about how work flows, how information is organised, who decides what, or something that keeps going wrong?",
+      "Does it involve client data, personal details or anything confidential?"
+    ],
+    "outputs": [
+      "a clear problem statement and what success looks like",
+      "the result of the method we chose (see the shortlist)",
+      "a short action plan: who does what, by when",
+      "how we'll know it worked"
+    ],
+    "repeatable": "light",
+    "testing": [
+      "Before rolling a fix out to everyone, help me try it small, with a few of the people affected, for a week or two, and plan what to check so we know it works.",
+      "If different groups are affected differently (roles, teams, kinds of client), help me split them into **segments** and decide which group to start with. Say why."
+    ],
+    "methods": [
+      {
+        "id": "ia",
+        "name": "Information architecture review",
+        "fitsWhen": "files, folders, naming, who can see what, and how long things are kept",
+        "stages": [
+          "Inventory: the kinds of information you have (by type, never contents) and where each lives today",
+          "People and tasks: who needs to find, add or change what, and when",
+          "Structure: a folder and naming scheme people can guess without asking",
+          "Access: who can see and change each area, starting from the least access needed",
+          "Lifecycle: what's kept, archived or deleted, and when (with contract and legal duties to check)",
+          "Move plan: how to switch over without losing anything, and how to keep it tidy"
+        ],
+        "artefact": "a proposed folder structure, naming rules and an access table by role",
+        "digDeeper": [
+          "a real example of something hard to find, and why",
+          "who should never see which kinds of information",
+          "what happens to files when a project or client relationship ends"
+        ]
+      },
+      {
+        "id": "flow",
+        "name": "Process mapping (as-is to to-be)",
+        "fitsWhen": "work that gets stuck between people or steps",
+        "stages": [
+          "Scope: who's involved, where the work starts and where it ends",
+          "As-is: each step, who does it, how long it takes, what goes wrong",
+          "Pain points: handoffs, waiting, rework and things that get lost",
+          "To-be: the improved process",
+          "What changes for each person"
+        ],
+        "artefact": "a process map table (as-is and to-be)",
+        "digDeeper": [
+          "the last time something fell through the cracks, step by step",
+          "where work waits, and for how long",
+          "who has to chase whom"
+        ]
+      },
+      {
+        "id": "a3",
+        "name": "A3 problem solving with 5 Whys",
+        "fitsWhen": "a known problem that keeps coming back",
+        "stages": [
+          "Background: why it matters",
+          "Current state: what happens now, with numbers if possible",
+          "Goal: what good looks like, in a way you can measure",
+          "Root cause: ask why five times (5 Whys)",
+          "Countermeasures: fixes for the root cause, not the symptoms",
+          "Plan: who does what by when",
+          "Follow-up: how we'll check it worked"
+        ],
+        "artefact": "a one-page A3 report as a table",
+        "digDeeper": [
+          "the last time it happened, step by step",
+          "how often it happens and what it costs (time, money, mistakes)",
+          "the deepest 'why' you can find, not the first"
+        ]
+      },
+      {
+        "id": "change",
+        "name": "Stakeholder and change mapping",
+        "fitsWhen": "a fix that depends on many people changing their habits, or unclear roles",
+        "stages": [
+          "Stakeholders: who's affected, who decides, who could block it",
+          "For each: what they gain, lose and worry about",
+          "Roles: who is responsible, who approves, who's kept informed",
+          "The change: the smallest first step, and who goes first",
+          "Support: training, reminders, and how to hear about problems early"
+        ],
+        "artefact": "a stakeholder table and a simple rollout plan",
+        "digDeeper": [
+          "who will resist, and what they'd lose",
+          "who people already listen to",
+          "what made past changes stick or fail"
+        ]
+      },
+      {
+        "id": "dd",
+        "name": "Double Diamond",
+        "fitsWhen": "a fuzzy problem where the real cause isn't clear yet",
+        "stages": [
+          "Discover: what really happens, from the people affected",
+          "Define: one clear problem statement and what success looks like",
+          "Develop: several possible fixes, without judging",
+          "Deliver: pick one, try it small, check it worked"
+        ],
+        "artefact": "a one-page problem statement with the options compared",
+        "digDeeper": [
+          "who feels the problem most, and how often",
+          "a real recent example, step by step",
+          "what's been tried already, and why it didn't stick"
+        ]
+      }
+    ]
   }
 }

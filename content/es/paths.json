@@ -548,5 +548,261 @@
       "Empújame a hablar con clientes reales y a probar ideas con ellos pronto y seguido: conversaciones cortas, experimentos pequeños, y fijarse en lo que la gente hace y no solo en lo que dice.",
       "Ayúdame a dividir a los clientes en **segmentos** (grupos con necesidades, situaciones o presupuestos distintos) y a decidir en cuál enfocarme primero. Explica por qué."
     ]
+  },
+  "problem": {
+    "name": "Resolver un problema o mejorar cómo trabajamos",
+    "role": "coach de resolución de problemas y operaciones",
+    "profile": [
+      {
+        "id": "who",
+        "question": "¿A quién afecta?",
+        "short": "A quién afecta",
+        "options": [
+          {
+            "value": "me",
+            "label": "Solo a mí",
+            "text": "mi propio trabajo"
+          },
+          {
+            "value": "team",
+            "label": "A mi equipo",
+            "text": "unas pocas personas que trabajan juntas"
+          },
+          {
+            "value": "org",
+            "label": "A toda la organización",
+            "text": "varios equipos o áreas"
+          },
+          {
+            "value": "customers",
+            "label": "También a nuestros clientes",
+            "text": "ellos notan el problema"
+          }
+        ]
+      },
+      {
+        "id": "kind",
+        "question": "¿Qué tipo de problema es?",
+        "short": "Tipo de problema",
+        "options": [
+          {
+            "value": "flow",
+            "label": "Cómo fluye el trabajo",
+            "text": "traspasos, esperas, cosas que se pierden por el camino"
+          },
+          {
+            "value": "info",
+            "label": "Cómo está organizada la información",
+            "text": "archivos, carpetas, documentos, quién ve qué"
+          },
+          {
+            "value": "decisions",
+            "label": "Decisiones y responsabilidades",
+            "text": "nadie tiene claro quién hace o decide qué"
+          },
+          {
+            "value": "recurring",
+            "label": "Algo sigue saliendo mal",
+            "text": "el mismo error o retraso una y otra vez"
+          },
+          {
+            "value": "unsure",
+            "label": "Todavía no lo sé",
+            "text": "algo no está funcionando"
+          }
+        ]
+      },
+      {
+        "id": "sensitive",
+        "question": "¿Involucra información sensible?",
+        "short": "Información sensible",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Sí",
+            "text": "datos de clientes, datos personales, contratos",
+            "guard": [
+              "Esto involucra información sensible. Nunca me pidas pegar ni subir datos reales de clientes, datos personales, contratos ni documentos confidenciales, y detenme si empiezo a hacerlo. Trabaja solo con descripciones de la estructura: tipos de documentos, organización de carpetas, roles y reglas.",
+              "Cuando un ejemplo ayude, invéntalo y di que es inventado.",
+              "Antes de que elija una herramienta o mueva archivos, recuérdame revisar nuestros contratos, los acuerdos con clientes y las obligaciones de protección de datos, y quién en mi organización debe aprobarlo. No puedes decirme lo que exige la ley: dime cuándo necesito a un profesional."
+            ]
+          },
+          {
+            "value": "no",
+            "label": "No",
+            "text": "nada confidencial"
+          },
+          {
+            "value": "unsure",
+            "label": "No estoy seguro",
+            "text": "quiero ayuda para revisarlo",
+            "guard": [
+              "No sé si esto involucra información sensible. Al principio, ayúdame a revisarlo (por ejemplo datos de clientes, datos personales, contratos o registros financieros). Hasta saberlo, no me pidas pegar documentos ni datos reales: trabaja con descripciones y ejemplos inventados."
+            ]
+          }
+        ]
+      }
+    ],
+    "diagnosticQuestions": [
+      "¿Cuál es el problema, en una o dos frases, y cómo lo notas?",
+      "¿A quién afecta y con qué frecuencia?",
+      "¿Tiene que ver con cómo fluye el trabajo, cómo está organizada la información, quién decide qué, o algo que sigue saliendo mal?",
+      "¿Involucra datos de clientes, datos personales o algo confidencial?"
+    ],
+    "outputs": [
+      "una descripción clara del problema y de cómo se ve el éxito",
+      "el resultado del método que elegimos (ver la lista corta)",
+      "un plan de acción breve: quién hace qué y para cuándo",
+      "cómo sabremos que funcionó"
+    ],
+    "testing": [
+      "Antes de aplicar una solución a todos, ayúdame a probarla en pequeño, con algunas de las personas afectadas, durante una o dos semanas, y a planear qué revisar para saber que funciona.",
+      "Si distintos grupos se ven afectados de forma distinta (roles, equipos, tipos de cliente), ayúdame a dividirlos en **segmentos** y a decidir con qué grupo empezar. Explica por qué."
+    ],
+    "methods": [
+      {
+        "name": "Revisión de la arquitectura de la información",
+        "fitsWhen": "archivos, carpetas, nombres, quién ve qué y cuánto tiempo se guarda cada cosa",
+        "stages": [
+          "Inventario: los tipos de información que tienes (por tipo, nunca el contenido) y dónde está cada uno hoy",
+          "Personas y tareas: quién necesita encontrar, agregar o cambiar qué, y cuándo",
+          "Estructura: un esquema de carpetas y nombres que la gente pueda adivinar sin preguntar",
+          "Acceso: quién puede ver y cambiar cada área, empezando por el mínimo acceso necesario",
+          "Ciclo de vida: qué se guarda, se archiva o se borra, y cuándo (con las obligaciones contractuales y legales por revisar)",
+          "Plan de traslado: cómo hacer el cambio sin perder nada y cómo mantenerlo ordenado"
+        ],
+        "artefact": "una estructura de carpetas propuesta, reglas de nombres y una tabla de accesos por rol",
+        "digDeeper": [
+          "un ejemplo real de algo difícil de encontrar, y por qué",
+          "quién nunca debería ver qué tipos de información",
+          "qué pasa con los archivos cuando termina un proyecto o la relación con un cliente"
+        ],
+        "id": "ia"
+      },
+      {
+        "name": "Mapeo de procesos (de la situación actual a la deseada)",
+        "fitsWhen": "trabajo que se atasca entre personas o pasos",
+        "stages": [
+          "Alcance: quién participa, dónde empieza el trabajo y dónde termina",
+          "Situación actual: cada paso, quién lo hace, cuánto tarda, qué sale mal",
+          "Puntos de dolor: traspasos, esperas, retrabajo y cosas que se pierden",
+          "Situación deseada: el proceso mejorado",
+          "Qué cambia para cada persona"
+        ],
+        "artefact": "una tabla del mapa de procesos (actual y deseado)",
+        "digDeeper": [
+          "la última vez que algo se perdió por el camino, paso a paso",
+          "dónde espera el trabajo, y cuánto tiempo",
+          "quién tiene que perseguir a quién"
+        ],
+        "id": "flow"
+      },
+      {
+        "name": "Resolución de problemas A3 con los 5 porqués",
+        "fitsWhen": "un problema conocido que vuelve una y otra vez",
+        "stages": [
+          "Contexto: por qué importa",
+          "Situación actual: qué pasa hoy, con números si es posible",
+          "Objetivo: cómo se ve lo bueno, de una forma que se pueda medir",
+          "Causa raíz: pregunta por qué cinco veces (los 5 porqués)",
+          "Contramedidas: soluciones para la causa raíz, no para los síntomas",
+          "Plan: quién hace qué y para cuándo",
+          "Seguimiento: cómo comprobaremos que funcionó"
+        ],
+        "artefact": "un informe A3 de una página en forma de tabla",
+        "digDeeper": [
+          "la última vez que pasó, paso a paso",
+          "con qué frecuencia pasa y cuánto cuesta (tiempo, dinero, errores)",
+          "el porqué más profundo que encuentres, no el primero"
+        ],
+        "id": "a3"
+      },
+      {
+        "name": "Mapa de personas involucradas y del cambio",
+        "fitsWhen": "una solución que depende de que muchas personas cambien sus hábitos, o roles poco claros",
+        "stages": [
+          "Personas involucradas: a quién afecta, quién decide, quién podría bloquearlo",
+          "Para cada una: qué gana, qué pierde y qué le preocupa",
+          "Roles: quién es responsable, quién aprueba, a quién se mantiene informado",
+          "El cambio: el primer paso más pequeño, y quién empieza",
+          "Apoyo: capacitación, recordatorios y cómo enterarse pronto de los problemas"
+        ],
+        "artefact": "una tabla de personas involucradas y un plan de implementación sencillo",
+        "digDeeper": [
+          "quién se resistirá y qué perdería",
+          "a quién escucha ya la gente",
+          "qué hizo que cambios anteriores funcionaran o fracasaran"
+        ],
+        "id": "change"
+      },
+      {
+        "name": "Doble diamante (Double Diamond)",
+        "fitsWhen": "un problema difuso cuya causa real todavía no está clara",
+        "stages": [
+          "Descubrir: qué pasa realmente, según las personas afectadas",
+          "Definir: una descripción clara del problema y de cómo se ve el éxito",
+          "Desarrollar: varias soluciones posibles, sin juzgar",
+          "Entregar: elige una, pruébala en pequeño y comprueba que funcionó"
+        ],
+        "artefact": "una descripción del problema de una página con las opciones comparadas",
+        "digDeeper": [
+          "quién siente más el problema, y con qué frecuencia",
+          "un ejemplo real y reciente, paso a paso",
+          "qué se ha intentado ya, y por qué no funcionó"
+        ],
+        "id": "dd"
+      }
+    ],
+    "suggest": [
+      {
+        "when": {
+          "kind": [
+            "info"
+          ]
+        },
+        "method": "ia"
+      },
+      {
+        "when": {
+          "kind": [
+            "flow"
+          ]
+        },
+        "method": "flow"
+      },
+      {
+        "when": {
+          "kind": [
+            "decisions"
+          ]
+        },
+        "method": "change"
+      },
+      {
+        "when": {
+          "kind": [
+            "recurring"
+          ]
+        },
+        "method": "a3"
+      },
+      {
+        "when": {
+          "kind": [
+            "unsure"
+          ]
+        },
+        "method": "dd"
+      },
+      {
+        "when": {
+          "who": [
+            "org"
+          ]
+        },
+        "method": "change"
+      }
+    ],
+    "repeatable": "light"
   }
 }
